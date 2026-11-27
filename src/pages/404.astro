@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { localePath, t } from '../i18n/ui';
+---
+
+<Base lang="en" path="/404/" title={t('en', '404.title')}>
+  <section class="container section">
+    <h1>{t('en', '404.title')}</h1>
+    <p><a class="btn btn-primary" href={localePath('en', '/')}>{t('en', '404.back')}</a></p>
+  </section>
+</Base>

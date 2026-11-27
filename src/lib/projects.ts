@@ -1,0 +1,78 @@
+import { getCollection, type CollectionEntry } from 'astro:content';
+import type { Lang } from '../i18n/ui';
+
+export const MISSING = 'DA COMPLETARE';
+
+export type Project = CollectionEntry<'projects'>;
+export type ProjectIt = CollectionEntry<'projectsIt'>;
+
+/** true se il valore manca o è ancora "DA COMPLETARE" */
+export function isMissing(v: unknown): boolean {
+  return v === undefined || v === null || v === '' || v === MISSING;
+}
+
+/**
+ * Progetti visibili: in sviluppo (npm run dev) anche le bozze,
+ * sul sito pubblicato solo quelli con draft: false.
+ * Blocca la pubblicazione se un progetto non-bozza contiene ancora "DA COMPLETARE".
+ */
+export async function getProjects(): Promise<Project[]> {
+  const all = await getCollection('projects');
+  const translations = await getCollection('projectsIt');
+
+  for (const p of all) {
+    if (p.data.draft) continue;
+    const it = translations.find((t) => t.id === p.id);
+    const text = JSON.stringify(p.data) + (p.body ?? '') + JSON.stringify(it?.data ?? {}) + (it?.body ?? '');
+    if (text.includes(MISSING)) {
+      throw new Error(
+        `Il progetto "${p.id}" ha draft: false ma contiene ancora "${MISSING}". ` +
+          `Completa i dati o rimetti draft: true.`,
+      );
+    }
+  }
+
+  return all
+    .filter((p) => import.meta.env.DEV || !p.data.draft)
+    .sort((a, b) => b.data.date.localeCompare(a.data.date));
+}
+
+export async function getTranslation(id: string): Promise<ProjectIt | undefined> {
+  const all = await getCollection('projectsIt');
+  return all.find((e) => e.id === id);
+}
+
+/** Usa la traduzione se presente e non vuota, altrimenti l'inglese. */
+function pick<T extends string | undefined>(translated: string | undefined, fallback: T): string | T {
+  return translated && translated.trim() !== '' ? translated : fallback;
+}
+
+/** Testi del progetto nella lingua richiesta (l'italiano ricade sull'inglese se manca). */
+export function localize(p: Project, it: ProjectIt | undefined, lang: Lang) {
+  const tr = lang === 'it' ? it?.data : undefined;
+  return {
+    title: pick(tr?.title, p.data.title),
+    summary: pick(tr?.summary, p.data.summary),
+    coverAlt: pick(tr?.coverAlt, p.data.coverAlt),
+    lessons: pick(tr?.lessons, p.data.lessons),
+    postProcessing: pick(tr?.postProcessing, p.data.postProcessing),
+    process: p.data.process.map((step, i) => ({
+      ...step,
+      title: pick(tr?.process?.[i]?.title, step.title),
+      text: pick(tr?.process?.[i]?.text, step.text),
+      imageAlt: pick(tr?.process?.[i]?.imageAlt, step.imageAlt),
+    })),
+    gallery: p.data.gallery.map((g, i) => ({ ...g, alt: pick(tr?.gallery?.[i]?.alt, g.alt) })),
+  };
+}
+
+/** Nel sito pubblicato non deve mai comparire "DA COMPLETARE". */
+export function assertComplete(label: string, value: unknown) {
+  if (import.meta.env.PROD && JSON.stringify(value ?? '').includes(MISSING)) {
+    throw new Error(`${label} contiene ancora "${MISSING}": completalo prima di pubblicare.`);
+  }
+}
+
+export function materialsOf(p: Project): string[] {
+  return [...new Set(p.data.print.materials.map((m) => m.type).filter((t) => !isMissing(t)))];
+}

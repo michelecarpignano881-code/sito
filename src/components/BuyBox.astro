@@ -1,0 +1,38 @@
+---
+import { SITE } from '../config/site';
+import { t, type Lang } from '../i18n/ui';
+import type { Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+  title: string;
+  lang: Lang;
+}
+const { project, title, lang } = Astro.props;
+const { makerworld, printedOnRequest } = project.data;
+const showPrinted = printedOnRequest && SITE.contactEmail;
+const mailto = showPrinted
+  ? `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(`${t(lang, 'buy.subject')}: ${title}`)}`
+  : '';
+---
+
+{
+  (makerworld || showPrinted) && (
+    <aside class="buybox">
+      <h2>{t(lang, 'buy.title')}</h2>
+      {makerworld && (
+        <a class="btn btn-primary" href={makerworld} target="_blank" rel="noopener">
+          {t(lang, 'buy.files')} ↗
+        </a>
+      )}
+      {showPrinted && (
+        <>
+          <a class="btn btn-secondary" href={mailto}>
+            {t(lang, 'buy.printed')}
+          </a>
+          <p class="muted small">{t(lang, 'buy.printed.note')}</p>
+        </>
+      )}
+    </aside>
+  )
+}

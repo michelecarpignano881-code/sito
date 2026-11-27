@@ -1,0 +1,35 @@
+---
+import { SITE } from '../config/site';
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const socials = [
+  { href: SITE.makerworldProfile, label: 'MakerWorld' },
+  { href: SITE.instagram, label: 'Instagram' },
+  { href: SITE.linkedin, label: 'LinkedIn' },
+  { href: SITE.github, label: 'GitHub' },
+].filter((s) => s.href);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {year} {SITE.author} · {t(lang, 'footer.rights')}</p>
+    {
+      socials.length > 0 && (
+        <ul class="socials">
+          {socials.map((s) => (
+            <li>
+              <a href={s.href} rel="noopener" target="_blank">
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</footer>

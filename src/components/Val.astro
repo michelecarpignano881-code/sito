@@ -1,0 +1,10 @@
+---
+// Mostra un valore; se è "DA COMPLETARE" lo evidenzia (visibile solo nelle bozze in locale).
+import { MISSING } from '../lib/projects';
+interface Props {
+  v?: string | number | null;
+}
+const { v } = Astro.props;
+---
+
+{v === MISSING ? <span class="missing">{MISSING}</span> : <>{v}</>}

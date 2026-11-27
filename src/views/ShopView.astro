@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { SITE } from '../config/site';
+import { t, type Lang } from '../i18n/ui';
+import { getProjects } from '../lib/projects';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const projects = await getProjects();
+const translations = await getCollection('projectsIt');
+const files = projects.filter((p) => p.data.makerworld);
+const printed = SITE.contactEmail ? projects.filter((p) => p.data.printedOnRequest) : [];
+const tr = (id: string) => translations.find((x) => x.id === id);
+---
+
+<Base lang={lang} path="/shop/" title={t(lang, 'shop.title')} description={t(lang, 'shop.intro')}>
+  <section class="container section">
+    <h1>{t(lang, 'shop.title')}</h1>
+    <p class="lead">{t(lang, 'shop.intro')}</p>
+    {
+      SITE.makerworldProfile && (
+        <p>
+          <a class="btn btn-primary" href={SITE.makerworldProfile} target="_blank" rel="noopener">
+            {t(lang, 'shop.profile')} ↗
+          </a>
+        </p>
+      )
+    }
+
+    <h2>{t(lang, 'shop.files')}</h2>
+    {
+      files.length === 0 ? (
+        <p class="muted">{t(lang, 'shop.empty')}</p>
+      ) : (
+        <div class="grid">{files.map((p) => <ProjectCard project={p} it={tr(p.id)} lang={lang} />)}</div>
+      )
+    }
+
+    <h2>{t(lang, 'shop.printed')}</h2>
+    {
+      printed.length === 0 ? (
+        <p class="muted">{t(lang, 'shop.empty')}</p>
+      ) : (
+        <div class="grid">{printed.map((p) => <ProjectCard project={p} it={tr(p.id)} lang={lang} />)}</div>
+      )
+    }
+  </section>
+</Base>

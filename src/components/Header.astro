@@ -1,0 +1,43 @@
+---
+import { SITE } from '../config/site';
+import { localePath, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  path: string;
+}
+const { lang, path } = Astro.props;
+const other: Lang = lang === 'en' ? 'it' : 'en';
+const links = [
+  { href: '/projects/', label: t(lang, 'nav.projects') },
+  { href: '/shop/', label: t(lang, 'nav.shop') },
+  { href: '/about/', label: t(lang, 'nav.about') },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={localePath(lang, '/')}>
+      <span class="brand-mark" aria-hidden="true">MC</span>
+      <span class="brand-name">{SITE.name}</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {
+          links.map((l) => (
+            <li>
+              <a href={localePath(lang, l.href)} aria-current={path.startsWith(l.href) ? 'page' : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a class="lang-switch" href={localePath(other, path)} hreflang={other} lang={other}>
+            {t(lang, 'lang.switch')}
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

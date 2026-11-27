@@ -1,0 +1,177 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import BuyBox from '../components/BuyBox.astro';
+import Val from '../components/Val.astro';
+import { localePath, t, type Lang, type UIKey } from '../i18n/ui';
+import { isMissing, localize, type Project, type ProjectIt } from '../lib/projects';
+
+interface Props {
+  project: Project;
+  it?: ProjectIt;
+  lang: Lang;
+}
+const { project, it, lang } = Astro.props;
+const d = project.data;
+const text = localize(project, it, lang);
+
+// Testo libero: italiano se presente e non vuoto, altrimenti inglese
+const useIt = lang === 'it' && it && (it.body ?? '').replace(/<!--[\s\S]*?-->/g, '').trim() !== '';
+const { Content } = await render(useIt ? it! : project);
+
+const materials = d.print.materials
+  .map((m) => [m.type, m.brand, m.color].filter((x) => !isMissing(x)).join(' · '))
+  .filter(Boolean)
+  .join(', ');
+
+const designRows: [UIKey, string | undefined][] = [
+  ['spec.software', d.design.software.join(', ') || undefined],
+  ['spec.designTime', d.design.designTime],
+];
+const printRows: [UIKey, string | undefined][] = [
+  ['spec.printer', d.print.printer],
+  ['spec.materials', materials || (d.print.materials.length ? 'DA COMPLETARE' : undefined)],
+  ['spec.nozzle', d.print.nozzle],
+  ['spec.layerHeight', d.print.layerHeight],
+  ['spec.infill', d.print.infill],
+  ['spec.supports', d.print.supports],
+  ['spec.printTime', d.print.printTime],
+  ['spec.filamentUsed', d.print.filamentUsed],
+  ['spec.parts', d.print.parts],
+  ['spec.dimensions', d.print.dimensions],
+  ['spec.postProcessing', text.postProcessing],
+];
+const visible = (rows: [UIKey, string | undefined][]) => rows.filter(([, v]) => v !== undefined && v !== '');
+---
+
+<Base
+  lang={lang}
+  path={`/projects/${project.id}/`}
+  title={text.title}
+  description={text.summary}
+  image={d.cover?.src}
+>
+  <article class="container section project">
+    <a class="back" href={localePath(lang, '/projects/')}>← {t(lang, 'project.back')}</a>
+    {d.draft && <p class="draft-banner">{t(lang, 'project.draft')}</p>}
+
+    <header class="project-head">
+      <p class="eyebrow">
+        {d.category} · {t(lang, `status.${d.status}`)} · <Val v={d.date} />
+      </p>
+      <h1><Val v={text.title} /></h1>
+      <p class="lead"><Val v={text.summary} /></p>
+      {d.tags.length > 0 && <ul class="chips">{d.tags.map((tag) => <li>{tag}</li>)}</ul>}
+    </header>
+
+    {
+      d.cover && (
+        <Image
+          class="project-cover"
+          src={d.cover}
+          alt={text.coverAlt}
+          widths={[640, 1200, 1800]}
+          sizes="(max-width: 1100px) 100vw, 1100px"
+          loading="eager"
+        />
+      )
+    }
+
+    <div class="project-layout">
+      <div class="project-main">
+        {
+          text.process.length > 0 && (
+            <section>
+              <h2>{t(lang, 'project.process')}</h2>
+              <ol class="timeline">
+                {text.process.map((step) => (
+                  <li class="step">
+                    <p class="step-phase">{t(lang, `phase.${step.phase}`)}</p>
+                    <h3>
+                      <Val v={step.title} />
+                    </h3>
+                    <p>
+                      <Val v={step.text} />
+                    </p>
+                    {step.image && (
+                      <Image src={step.image} alt={step.imageAlt ?? ''} widths={[480, 960]} sizes="(max-width: 800px) 100vw, 700px" />
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )
+        }
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        {
+          text.lessons && (
+            <section>
+              <h2>{t(lang, 'project.lessons')}</h2>
+              <p>
+                <Val v={text.lessons} />
+              </p>
+            </section>
+          )
+        }
+
+        {
+          text.gallery.length > 0 && (
+            <section>
+              <h2>{t(lang, 'project.gallery')}</h2>
+              <div class="gallery">
+                {text.gallery.map((g) => (
+                  <a href={g.src.src} target="_blank" rel="noopener">
+                    <Image src={g.src} alt={g.alt} widths={[400, 800]} sizes="(max-width: 700px) 50vw, 360px" />
+                  </a>
+                ))}
+              </div>
+            </section>
+          )
+        }
+      </div>
+
+      <aside class="project-side">
+        <BuyBox project={project} title={text.title} lang={lang} />
+
+        <section class="specs">
+          <h2>{t(lang, 'project.specs')}</h2>
+          <h3>{t(lang, 'project.design')}</h3>
+          <dl>
+            {
+              visible(designRows).map(([k, v]) => (
+                <>
+                  <dt>{t(lang, k)}</dt>
+                  <dd>
+                    <Val v={v} />
+                  </dd>
+                </>
+              ))
+            }
+            <dt>{d.design.original ? t(lang, 'project.original') : t(lang, 'project.remixOf')}</dt>
+            <dd>
+              {d.design.remixOf ? <a href={d.design.remixOf} target="_blank" rel="noopener">link ↗</a> : '✓'}
+            </dd>
+          </dl>
+          <h3>{t(lang, 'project.print')}</h3>
+          <dl>
+            {
+              visible(printRows).map(([k, v]) => (
+                <>
+                  <dt>{t(lang, k)}</dt>
+                  <dd>
+                    <Val v={v} />
+                  </dd>
+                </>
+              ))
+            }
+          </dl>
+        </section>
+      </aside>
+    </div>
+  </article>
+</Base>

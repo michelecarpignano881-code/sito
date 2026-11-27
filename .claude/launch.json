@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "sito",
+      "runtimeExecutable": "/private/tmp/claude-501/-Users-michelecarpignano-Desktop-CARPI-LAB-Sito/b3aa8615-5551-4291-9651-dddbfe6b693a/scratchpad/node/node-v26.13.1-darwin-arm64/bin/node",
+      "runtimeArgs": ["node_modules/astro/astro.js", "dev"],
+      "port": 4321
+    }
+  ]
+}

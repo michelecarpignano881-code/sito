@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { t, type Lang } from '../i18n/ui';
+import { getProjects, materialsOf } from '../lib/projects';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const projects = await getProjects();
+const translations = await getCollection('projectsIt');
+const categories = [...new Set(projects.map((p) => p.data.category))].sort();
+const materials = [...new Set(projects.flatMap(materialsOf))].sort();
+---
+
+<Base lang={lang} path="/projects/" title={t(lang, 'projects.title')} description={t(lang, 'projects.intro')}>
+  <section class="container section">
+    <h1>{t(lang, 'projects.title')}</h1>
+    <p class="lead">{t(lang, 'projects.intro')}</p>
+
+    {
+      projects.length > 0 && (
+        <div class="filters" data-filters>
+          <label>
+            {t(lang, 'projects.filter.category')}
+            <select data-filter="category">
+              <option value="">{t(lang, 'projects.filter.all')}</option>
+              {categories.map((c) => (
+                <option value={c}>{c}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {t(lang, 'projects.filter.material')}
+            <select data-filter="material">
+              <option value="">{t(lang, 'projects.filter.all')}</option>
+              {materials.map((m) => (
+                <option value={m}>{m}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+      )
+    }
+
+    {
+      projects.length === 0 ? (
+        <p class="muted">{t(lang, 'projects.empty')}</p>
+      ) : (
+        <div class="grid" data-grid>
+          {projects.map((p) => (
+            <ProjectCard project={p} it={translations.find((x) => x.id === p.id)} lang={lang} />
+          ))}
+        </div>
+      )
+    }
+  </section>
+</Base>
+
+<script>
+  const root = document.querySelector('[data-filters]');
+  if (root) {
+    const cat = root.querySelector<HTMLSelectElement>('[data-filter="category"]')!;
+    const mat = root.querySelector<HTMLSelectElement>('[data-filter="material"]')!;
+    const cards = document.querySelectorAll<HTMLElement>('[data-grid] .card');
+    const apply = () => {
+      cards.forEach((card) => {
+        const okCat = !cat.value || card.dataset.category === cat.value;
+        const okMat = !mat.value || (card.dataset.materials ?? '').split('|').includes(mat.value);
+        card.hidden = !(okCat && okMat);
+      });
+    };
+    cat.addEventListener('change', apply);
+    mat.addEventListener('change', apply);
+  }
+</script>

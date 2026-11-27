@@ -1,0 +1,22 @@
+// Impostazioni generali del sito. Modifica qui nome, contatti e profili.
+// Lascia una stringa vuota '' per nascondere un link.
+
+export const SITE = {
+  name: 'Michele Carpignano Lab',
+  author: 'Michele Carpignano',
+
+  // Email per le richieste di stampe. Se vuota, il pulsante "Request a print"
+  // non compare. DA COMPLETARE
+  contactEmail: '',
+
+  // Profilo MakerWorld (pagina con tutti i tuoi modelli). DA COMPLETARE
+  makerworldProfile: '',
+
+  // Altri profili (facoltativi)
+  instagram: '',
+  linkedin: '',
+  github: '',
+
+  // CV in PDF per i colloqui: metti il file in public/cv.pdf e scrivi '/cv.pdf'
+  cvPath: '',
+};

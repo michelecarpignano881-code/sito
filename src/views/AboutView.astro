@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Val from '../components/Val.astro';
+import { SITE } from '../config/site';
+import { t, type Lang } from '../i18n/ui';
+import { assertComplete } from '../lib/projects';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const entry = (await getEntry('about', lang)) ?? (await getEntry('about', 'en'));
+if (!entry) throw new Error('Manca src/content/about/en.md');
+assertComplete(`src/content/about/${entry.id}.md`, { ...entry.data, body: entry.body });
+const { Content } = await render(entry);
+const a = entry.data;
+---
+
+<Base lang={lang} path="/about/" title={t(lang, 'about.title')} description={a.headline}>
+  <section class="container section about">
+    <div class="about-head">
+      {a.photo && <Image src={a.photo} alt={SITE.author} width={320} class="about-photo" />}
+      <div>
+        <h1><Val v={a.title} /></h1>
+        <p class="lead"><Val v={a.headline} /></p>
+        <div class="actions">
+          {SITE.cvPath && <a class="btn btn-primary" href={SITE.cvPath} download>{t(lang, 'about.cv')}</a>}
+          {
+            SITE.contactEmail && (
+              <a class="btn btn-secondary" href={`mailto:${SITE.contactEmail}`}>
+                {t(lang, 'about.contact')}
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="prose"><Content /></div>
+
+    {
+      a.skills.length > 0 && (
+        <>
+          <h2>Skills</h2>
+          <ul class="chips">{a.skills.map((s) => <li><Val v={s} /></li>)}</ul>
+        </>
+      )
+    }
+    {
+      a.tools.length > 0 && (
+        <>
+          <h2>{lang === 'it' ? 'Strumenti e macchine' : 'Tools & machines'}</h2>
+          <ul class="chips">{a.tools.map((s) => <li><Val v={s} /></li>)}</ul>
+        </>
+      )
+    }
+  </section>
+</Base>

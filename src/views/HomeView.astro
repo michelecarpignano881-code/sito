@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { SITE } from '../config/site';
+import { localePath, t, type Lang } from '../i18n/ui';
+import { getProjects } from '../lib/projects';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const projects = await getProjects();
+const translations = await getCollection('projectsIt');
+const featured = projects.filter((p) => p.data.featured).slice(0, 6);
+const shown = featured.length > 0 ? featured : projects.slice(0, 6);
+const heading = featured.length > 0 ? t(lang, 'home.featured') : t(lang, 'home.latest');
+---
+
+<Base lang={lang} path="/" description={t(lang, 'home.tagline')}>
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">3D design · Prototyping · 3D printing</p>
+      <h1>{SITE.name}</h1>
+      <p class="lead">{t(lang, 'home.tagline')}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={localePath(lang, '/projects/')}>{t(lang, 'home.cta.projects')}</a>
+        <a class="btn btn-secondary" href={localePath(lang, '/about/')}>{t(lang, 'home.cta.about')}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section">
+    <h2>{heading}</h2>
+    {
+      shown.length === 0 ? (
+        <p class="muted">{t(lang, 'projects.empty')}</p>
+      ) : (
+        <div class="grid">
+          {shown.map((p) => (
+            <ProjectCard project={p} it={translations.find((x) => x.id === p.id)} lang={lang} />
+          ))}
+        </div>
+      )
+    }
+  </section>
+</Base>

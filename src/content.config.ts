@@ -1,0 +1,120 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+// ---------------------------------------------------------------------------
+// SCHEDA PROGETTO
+// Ogni progetto è una cartella: src/content/projects/<slug>/
+//   index.md   → scheda completa in inglese (dati tecnici + testi)
+//   it.md      → traduzione italiana (solo testi, i dati tecnici restano in index.md)
+//   images/    → foto e render
+// Modello commentato: templates/scheda-progetto.md
+// ---------------------------------------------------------------------------
+
+const folderId = ({ entry }: { entry: string }) => entry.split('/')[0];
+
+const PHASES = ['idea', 'design', 'prototype', 'test', 'print', 'post', 'final'] as const;
+
+const projects = defineCollection({
+  loader: glob({ pattern: '*/index.md', base: './src/content/projects', generateId: folderId }),
+  schema: ({ image }) =>
+    z.object({
+      // --- Identità ---
+      title: z.string(),
+      summary: z.string(), // 1-2 frasi, usata anche come descrizione per Google
+      date: z.string(), // AAAA-MM-GG (o AAAA-MM)
+      status: z.enum(['completed', 'in-progress', 'prototype']).default('completed'),
+      category: z.string(),
+      tags: z.array(z.string()).default([]),
+      featured: z.boolean().default(false), // in evidenza in home (portfolio / colloqui)
+      draft: z.boolean().default(true), // true = non pubblicato
+
+      // --- Immagini ---
+      cover: image().optional(),
+      coverAlt: z.string().default(''),
+      gallery: z.array(z.object({ src: image(), alt: z.string() })).default([]),
+
+      // --- Progettazione ---
+      design: z
+        .object({
+          software: z.array(z.string()).default([]),
+          designTime: z.string().optional(),
+          original: z.boolean().default(true),
+          remixOf: z.string().url().optional(),
+        })
+        .default({}),
+
+      // --- Stampa ---
+      print: z
+        .object({
+          printer: z.string().optional(),
+          materials: z
+            .array(z.object({ type: z.string(), brand: z.string().optional(), color: z.string().optional() }))
+            .default([]),
+          nozzle: z.string().optional(),
+          layerHeight: z.string().optional(),
+          infill: z.string().optional(),
+          supports: z.string().optional(),
+          printTime: z.string().optional(),
+          filamentUsed: z.string().optional(),
+          parts: z.string().optional(),
+          dimensions: z.string().optional(),
+        })
+        .default({}),
+      postProcessing: z.string().optional(),
+
+      // --- Fasi di creazione ---
+      process: z
+        .array(
+          z.object({
+            phase: z.enum(PHASES),
+            title: z.string(),
+            text: z.string(),
+            image: image().optional(),
+            imageAlt: z.string().optional(),
+          }),
+        )
+        .default([]),
+
+      lessons: z.string().optional(),
+
+      // --- Vendita ---
+      // makerworld: SOLO se Michele lo indica esplicitamente per questo progetto.
+      makerworld: z
+        .string()
+        .url()
+        .refine((u) => u.includes('makerworld.com'), 'Deve essere un link makerworld.com')
+        .optional(),
+      printedOnRequest: z.boolean().default(false), // "Richiedi il pezzo stampato"
+    }),
+});
+
+const projectsIt = defineCollection({
+  loader: glob({ pattern: '*/it.md', base: './src/content/projects', generateId: folderId }),
+  schema: z.object({
+    title: z.string().optional(),
+    summary: z.string().optional(),
+    coverAlt: z.string().optional(),
+    // stesso ordine delle fasi in index.md
+    process: z
+      .array(z.object({ title: z.string().optional(), text: z.string().optional(), imageAlt: z.string().optional() }))
+      .optional(),
+    gallery: z.array(z.object({ alt: z.string() })).optional(),
+    postProcessing: z.string().optional(),
+    lessons: z.string().optional(),
+  }),
+});
+
+// Pagina "About / Chi sono": src/content/about/en.md e it.md
+const about = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/about' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      headline: z.string(),
+      photo: image().optional(),
+      skills: z.array(z.string()).default([]),
+      tools: z.array(z.string()).default([]),
+    }),
+});
+
+export const collections = { projects, projectsIt, about };

@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import { localePath, t, type Lang } from '../i18n/ui';
+import { localize, materialsOf, type Project, type ProjectIt } from '../lib/projects';
+
+interface Props {
+  project: Project;
+  it?: ProjectIt;
+  lang: Lang;
+}
+const { project, it, lang } = Astro.props;
+const text = localize(project, it, lang);
+const d = project.data;
+const materials = materialsOf(project);
+---
+
+<article
+  class="card"
+  data-category={d.category}
+  data-materials={materials.join('|')}
+>
+  <a href={localePath(lang, `/projects/${project.id}/`)} class="card-link">
+    <div class="card-media">
+      {
+        d.cover ? (
+          <Image src={d.cover} alt={text.coverAlt} widths={[400, 800]} sizes="(max-width: 700px) 100vw, 400px" />
+        ) : (
+          <div class="placeholder" aria-hidden="true">
+            {text.title.slice(0, 1)}
+          </div>
+        )
+      }
+      {d.draft && <span class="badge badge-draft">DRAFT</span>}
+      {d.makerworld && <span class="badge badge-mw">MakerWorld</span>}
+    </div>
+    <div class="card-body">
+      <p class="card-meta">
+        {d.category} · {t(lang, `status.${d.status}`)}
+      </p>
+      <h3>{text.title}</h3>
+      <p class="card-summary">{text.summary}</p>
+      {materials.length > 0 && (
+        <ul class="chips">
+          {materials.map((m) => <li>{m}</li>)}
+        </ul>
+      )}
+    </div>
+  </a>
+</article>
