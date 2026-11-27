@@ -160,4 +160,8 @@ nav a:hover, nav a[aria-current='page'] { color: var(--text); }
 
 /* About */
 .about-head { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
+.machines { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 1rem; }
+.machine { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; text-align: center; }
+.machine img { margin: 0 auto 0.6rem; max-height: 260px; width: auto; }
+.machine figcaption { display: grid; gap: 0.2rem; }
 .about-photo { border-radius: 50%; width: 180px; height: 180px; object-fit: cover; }

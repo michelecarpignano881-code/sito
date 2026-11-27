@@ -113,7 +113,17 @@ const about = defineCollection({
       headline: z.string(),
       photo: image().optional(),
       skills: z.array(z.string()).default([]),
-      tools: z.array(z.string()).default([]),
+      machines: z
+        .array(
+          z.object({
+            name: z.string(),
+            image: image().optional(),
+            imageAlt: z.string().optional(),
+            credit: z.string().optional(), // es. "Image: Bambu Lab" se la foto non è tua
+          }),
+        )
+        .default([]),
+      tools: z.array(z.string()).default([]), // software
     }),
 });
 

@@ -7,7 +7,7 @@ export const SITE = {
 
   // Email per le richieste di stampe. Se vuota, il pulsante "Request a print"
   // non compare. DA COMPLETARE
-  contactEmail: '',
+  contactEmail: 'michelecarpignano881@gmail.com',
 
   // Profilo MakerWorld (pagina con tutti i tuoi modelli). DA COMPLETARE
   makerworldProfile: '',

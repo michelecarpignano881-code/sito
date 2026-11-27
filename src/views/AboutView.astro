@@ -49,9 +49,27 @@ const a = entry.data;
       )
     }
     {
+      a.machines.length > 0 && (
+        <>
+          <h2>{t(lang, 'about.machines')}</h2>
+          <div class="machines">
+            {a.machines.map((m) => (
+              <figure class="machine">
+                {m.image && <Image src={m.image} alt={m.imageAlt ?? m.name} widths={[300, 600]} sizes="300px" />}
+                <figcaption>
+                  <strong>{m.name}</strong>
+                  {m.credit && <span class="muted small">{m.credit}</span>}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </>
+      )
+    }
+    {
       a.tools.length > 0 && (
         <>
-          <h2>{lang === 'it' ? 'Strumenti e macchine' : 'Tools & machines'}</h2>
+          <h2>{t(lang, 'about.software')}</h2>
           <ul class="chips">{a.tools.map((s) => <li><Val v={s} /></li>)}</ul>
         </>
       )
