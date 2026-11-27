@@ -50,11 +50,6 @@ const projects = defineCollection({
           materials: z
             .array(z.object({ type: z.string(), brand: z.string().optional(), color: z.string().optional() }))
             .default([]),
-          nozzle: z.string().optional(),
-          layerHeight: z.string().optional(),
-          infill: z.string().optional(),
-          supports: z.string().optional(),
-          printTime: z.string().optional(),
           filamentUsed: z.string().optional(),
           parts: z.string().optional(),
           dimensions: z.string().optional(),
@@ -75,7 +70,6 @@ const projects = defineCollection({
         )
         .default([]),
 
-      lessons: z.string().optional(),
 
       // --- Vendita ---
       // makerworld: SOLO se Michele lo indica esplicitamente per questo progetto.
@@ -100,7 +94,6 @@ const projectsIt = defineCollection({
       .optional(),
     gallery: z.array(z.object({ alt: z.string() })).optional(),
     postProcessing: z.string().optional(),
-    lessons: z.string().optional(),
   }),
 });
 

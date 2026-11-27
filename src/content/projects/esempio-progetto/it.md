@@ -15,7 +15,6 @@ process:
 gallery: []
 #  - alt: ""
 postProcessing: ""
-lessons: ""
 ---
 
 <!-- Traduzione del testo libero di index.md (se presente). -->

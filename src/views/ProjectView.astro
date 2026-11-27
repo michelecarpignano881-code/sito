@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import BuyBox from '../components/BuyBox.astro';
@@ -32,16 +32,17 @@ const designRows: [UIKey, string | undefined][] = [
 const printRows: [UIKey, string | undefined][] = [
   ['spec.printer', d.print.printer],
   ['spec.materials', materials || (d.print.materials.length ? 'DA COMPLETARE' : undefined)],
-  ['spec.nozzle', d.print.nozzle],
-  ['spec.layerHeight', d.print.layerHeight],
-  ['spec.infill', d.print.infill],
-  ['spec.supports', d.print.supports],
-  ['spec.printTime', d.print.printTime],
   ['spec.filamentUsed', d.print.filamentUsed],
   ['spec.parts', d.print.parts],
   ['spec.dimensions', d.print.dimensions],
   ['spec.postProcessing', text.postProcessing],
 ];
+// Versioni grandi (1600 px) per la galleria a schermo intero
+const big = (src: ImageMetadata) => getImage({ src, width: Math.min(1600, src.width), format: 'webp' }).then((r) => r.src);
+const coverBig = d.cover ? await big(d.cover) : undefined;
+const galleryBig = await Promise.all(text.gallery.map((g) => big(g.src)));
+const stepBig = await Promise.all(text.process.map((s) => (s.image ? big(s.image) : Promise.resolve(undefined))));
+
 const visible = (rows: [UIKey, string | undefined][]) => rows.filter(([, v]) => v !== undefined && v !== '');
 ---
 
@@ -52,6 +53,7 @@ const visible = (rows: [UIKey, string | undefined][]) => rows.filter(([, v]) => 
   description={text.summary}
   image={d.cover?.src}
 >
+  <div class="read-progress" data-read-progress aria-hidden="true"></div>
   <article class="container section project">
     <a class="back" href={localePath(lang, '/projects/')}>← {t(lang, 'project.back')}</a>
     {d.draft && <p class="draft-banner">{t(lang, 'project.draft')}</p>}
@@ -67,6 +69,7 @@ const visible = (rows: [UIKey, string | undefined][]) => rows.filter(([, v]) => 
 
     {
       d.cover && (
+        <a class="project-cover-link" href={coverBig} data-lightbox>
         <Image
           class="project-cover"
           src={d.cover}
@@ -75,6 +78,7 @@ const visible = (rows: [UIKey, string | undefined][]) => rows.filter(([, v]) => 
           sizes="(max-width: 1100px) 100vw, 1100px"
           loading="eager"
         />
+        </a>
       )
     }
 
@@ -85,7 +89,7 @@ const visible = (rows: [UIKey, string | undefined][]) => rows.filter(([, v]) => 
             <section>
               <h2>{t(lang, 'project.process')}</h2>
               <ol class="timeline">
-                {text.process.map((step) => (
+                {text.process.map((step, i) => (
                   <li class="step">
                     <p class="step-phase">{t(lang, `phase.${step.phase}`)}</p>
                     <h3>
@@ -95,7 +99,9 @@ const visible = (rows: [UIKey, string | undefined][]) => rows.filter(([, v]) => 
                       <Val v={step.text} />
                     </p>
                     {step.image && (
-                      <Image src={step.image} alt={step.imageAlt ?? ''} widths={[480, 960]} sizes="(max-width: 800px) 100vw, 700px" />
+                      <a class="zoomable" href={stepBig[i]} data-lightbox>
+                        <Image src={step.image} alt={step.imageAlt ?? ''} widths={[480, 960]} sizes="(max-width: 800px) 100vw, 700px" />
+                      </a>
                     )}
                   </li>
                 ))}
@@ -109,23 +115,12 @@ const visible = (rows: [UIKey, string | undefined][]) => rows.filter(([, v]) => 
         </div>
 
         {
-          text.lessons && (
-            <section>
-              <h2>{t(lang, 'project.lessons')}</h2>
-              <p>
-                <Val v={text.lessons} />
-              </p>
-            </section>
-          )
-        }
-
-        {
           text.gallery.length > 0 && (
             <section>
               <h2>{t(lang, 'project.gallery')}</h2>
               <div class="gallery">
-                {text.gallery.map((g) => (
-                  <a href={g.src.src} target="_blank" rel="noopener">
+                {text.gallery.map((g, i) => (
+                  <a href={galleryBig[i]} data-lightbox>
                     <Image src={g.src} alt={g.alt} widths={[400, 800]} sizes="(max-width: 700px) 50vw, 360px" />
                   </a>
                 ))}

@@ -39,11 +39,6 @@ print:
     - type: "DA COMPLETARE"          # es. PLA, PETG, TPU, ASA
       brand: "DA COMPLETARE"
       color: "DA COMPLETARE"
-  nozzle: "DA COMPLETARE"            # es. "0.4 mm"
-  layerHeight: "DA COMPLETARE"       # es. "0.2 mm"
-  infill: "DA COMPLETARE"            # es. "15% gyroid"
-  supports: "DA COMPLETARE"          # es. "None" / "Tree, build plate only"
-  printTime: "DA COMPLETARE"         # es. "3 h 40 min"
   filamentUsed: "DA COMPLETARE"      # es. "85 g"
   parts: "DA COMPLETARE"             # numero di pezzi, es. "3"
   dimensions: "DA COMPLETARE"        # es. "120 × 80 × 45 mm"
@@ -67,7 +62,6 @@ process:
     title: "DA COMPLETARE"
     text: "DA COMPLETARE"
 
-lessons: "DA COMPLETARE"             # cosa hai imparato (molto utile ai colloqui)
 
 # --- VENDITA ---
 # makerworld: SOLO se Michele dice esplicitamente che questo progetto è su MakerWorld.

@@ -23,24 +23,27 @@ const materials = [...new Set(projects.flatMap(materialsOf))].sort();
     {
       projects.length > 0 && (
         <div class="filters" data-filters>
-          <label>
-            {t(lang, 'projects.filter.category')}
-            <select data-filter="category">
-              <option value="">{t(lang, 'projects.filter.all')}</option>
-              {categories.map((c) => (
-                <option value={c}>{c}</option>
-              ))}
-            </select>
-          </label>
-          <label>
-            {t(lang, 'projects.filter.material')}
-            <select data-filter="material">
-              <option value="">{t(lang, 'projects.filter.all')}</option>
-              {materials.map((m) => (
-                <option value={m}>{m}</option>
-              ))}
-            </select>
-          </label>
+          {[
+            { key: 'category', label: t(lang, 'projects.filter.category'), values: categories },
+            { key: 'material', label: t(lang, 'projects.filter.material'), values: materials },
+          ]
+            .filter((g) => g.values.length > 1)
+            .map((g) => (
+              <div class="filter-group" role="group" aria-label={g.label} data-filter={g.key}>
+                <span class="filter-label">{g.label}</span>
+                <button type="button" class="chip-btn" data-value="" aria-pressed="true">
+                  {t(lang, 'projects.filter.all')}
+                </button>
+                {g.values.map((v) => (
+                  <button type="button" class="chip-btn" data-value={v} aria-pressed="false">
+                    {v}
+                  </button>
+                ))}
+              </div>
+            ))}
+          <p class="filter-count" aria-live="polite" data-count data-one={t(lang, 'projects.count.one')} data-many={t(lang, 'projects.count.many')}>
+            {projects.length} {projects.length === 1 ? t(lang, 'projects.count.one') : t(lang, 'projects.count.many')}
+          </p>
         </div>
       )
     }
@@ -60,19 +63,42 @@ const materials = [...new Set(projects.flatMap(materialsOf))].sort();
 </Base>
 
 <script>
-  const root = document.querySelector('[data-filters]');
+  const root = document.querySelector<HTMLElement>('[data-filters]');
   if (root) {
-    const cat = root.querySelector<HTMLSelectElement>('[data-filter="category"]')!;
-    const mat = root.querySelector<HTMLSelectElement>('[data-filter="material"]')!;
-    const cards = document.querySelectorAll<HTMLElement>('[data-grid] .card');
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-grid] .card'));
+    const counter = root.querySelector<HTMLElement>('[data-count]')!;
+    const chosen: Record<string, string> = { category: '', material: '' };
+
     const apply = () => {
+      let shown = 0;
       cards.forEach((card) => {
-        const okCat = !cat.value || card.dataset.category === cat.value;
-        const okMat = !mat.value || (card.dataset.materials ?? '').split('|').includes(mat.value);
-        card.hidden = !(okCat && okMat);
+        const okCat = !chosen.category || card.dataset.category === chosen.category;
+        const okMat = !chosen.material || (card.dataset.materials ?? '').split('|').includes(chosen.material);
+        const ok = okCat && okMat;
+        if (ok) shown++;
+        if (ok && card.hidden) {
+          card.hidden = false;
+          card.classList.add('is-hiding');
+          requestAnimationFrame(() => requestAnimationFrame(() => card.classList.remove('is-hiding')));
+        } else if (!ok && !card.hidden) {
+          card.classList.add('is-hiding');
+          setTimeout(() => {
+            card.hidden = true;
+            card.classList.remove('is-hiding');
+          }, 200);
+        }
       });
+      counter.textContent = `${shown} ${shown === 1 ? counter.dataset.one : counter.dataset.many}`;
     };
-    cat.addEventListener('change', apply);
-    mat.addEventListener('change', apply);
+
+    root.querySelectorAll<HTMLElement>('[data-filter]').forEach((group) => {
+      group.addEventListener('click', (ev) => {
+        const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>('.chip-btn');
+        if (!btn) return;
+        group.querySelectorAll('.chip-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        chosen[group.dataset.filter!] = btn.dataset.value ?? '';
+        apply();
+      });
+    });
   }
 </script>

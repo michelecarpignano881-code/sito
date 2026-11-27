@@ -54,7 +54,6 @@ export function localize(p: Project, it: ProjectIt | undefined, lang: Lang) {
     title: pick(tr?.title, p.data.title),
     summary: pick(tr?.summary, p.data.summary),
     coverAlt: pick(tr?.coverAlt, p.data.coverAlt),
-    lessons: pick(tr?.lessons, p.data.lessons),
     postProcessing: pick(tr?.postProcessing, p.data.postProcessing),
     process: p.data.process.map((step, i) => ({
       ...step,
