@@ -13,8 +13,8 @@ export const SITE = {
   makerworldProfile: '',
 
   // Altri profili (facoltativi)
-  instagram: '',
-  linkedin: '',
+  instagram: 'https://www.instagram.com/michele_carpignano.zip/',
+  linkedin: 'https://www.linkedin.com/in/michele-carpignano',
   github: '',
 
   // CV in PDF per i colloqui: metti il file in public/cv.pdf e scrivi '/cv.pdf'

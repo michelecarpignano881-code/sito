@@ -37,6 +37,22 @@ const a = entry.data;
           }
         </div>
         <CopyEmail lang={lang} />
+        {
+          (SITE.linkedin || SITE.instagram) && (
+            <ul class="about-socials">
+              {SITE.linkedin && (
+                <li>
+                  <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+                </li>
+              )}
+              {SITE.instagram && (
+                <li>
+                  <a href={SITE.instagram} target="_blank" rel="noopener">Instagram ↗</a>
+                </li>
+              )}
+            </ul>
+          )
+        }
       </div>
     </div>
 
