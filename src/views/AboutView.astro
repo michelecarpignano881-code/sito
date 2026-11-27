@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Val from '../components/Val.astro';
+import CopyEmail from '../components/CopyEmail.astro';
 import { SITE } from '../config/site';
 import { t, type Lang } from '../i18n/ui';
 import { assertComplete } from '../lib/projects';
@@ -35,6 +36,7 @@ const a = entry.data;
             )
           }
         </div>
+        <CopyEmail lang={lang} />
       </div>
     </div>
 

@@ -160,6 +160,10 @@ nav a:hover, nav a[aria-current='page'] { color: var(--text); }
 
 /* About */
 .about-head { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
+.copy-email { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin: 0.8rem 0 0; font-size: 0.95rem; }
+.copy-email-address { font-family: var(--mono); user-select: all; overflow-wrap: anywhere; }
+.copy-email-btn { font: inherit; font-size: 0.85rem; padding: 0.25rem 0.7rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.copy-email-btn:hover { border-color: var(--accent); }
 .machines { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 1rem; }
 .machine { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; text-align: center; }
 .machine img { margin: 0 auto 0.6rem; max-height: 260px; width: auto; }

@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../config/site';
+import CopyEmail from './CopyEmail.astro';
 import { t, type Lang } from '../i18n/ui';
 import type { Project } from '../lib/projects';
 
@@ -31,6 +32,7 @@ const mailto = showPrinted
             {t(lang, 'buy.printed')}
           </a>
           <p class="muted small">{t(lang, 'buy.printed.note')}</p>
+          <CopyEmail lang={lang} />
         </>
       )}
     </aside>

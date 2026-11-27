@@ -52,8 +52,6 @@ Supported digital training for primary and lower-secondary school students, help
 
 ## Education
 
-**Degree programme in Materials Science and Chemistry** (in progress) — University of Turin · 2024 – present
-
 **Higher technical diploma in Additive Manufacturing and Prototyping** (innovation of mechanical processes and products) — Fondazione ITS per la Mobilità sostenibile Aerospazio / Meccatronica del Piemonte · October 2022 – July 2024\
 Final project work: idea generation for reducing the cost of company products.
 

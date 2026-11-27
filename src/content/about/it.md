@@ -52,8 +52,6 @@ Ho supportato la formazione digitale di studenti della scuola primaria e seconda
 
 ## Formazione
 
-**Corso di laurea in Scienze dei Materiali e Chimica** (in corso) — Università degli Studi di Torino · 2024 – oggi
-
 **Diploma di alta specializzazione tecnica in Additive Manufacturing e Prototipazione** (innovazione di processi e prodotti meccanici) — Fondazione ITS per la Mobilità sostenibile Aerospazio / Meccatronica del Piemonte · ottobre 2022 – luglio 2024\
 Project work finale: generazione di idee per ridurre il costo dei prodotti aziendali.
 

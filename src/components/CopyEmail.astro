@@ -1,0 +1,51 @@
+---
+// Indirizzo email visibile con tasto "Copia": funziona anche per chi non ha un programma di posta.
+import { SITE } from '../config/site';
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+{
+  SITE.contactEmail && (
+    <p class="copy-email">
+      <span class="copy-email-address">{SITE.contactEmail}</span>
+      <button
+        type="button"
+        class="copy-email-btn"
+        data-copy={SITE.contactEmail}
+        data-label={t(lang, 'contact.copy')}
+        data-done={t(lang, 'contact.copied')}
+      >
+        {t(lang, 'contact.copy')}
+      </button>
+    </p>
+  )
+}
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.copy-email-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        // Ripiego per browser che bloccano gli appunti: seleziona il testo
+        const span = btn.parentElement?.querySelector('.copy-email-address');
+        if (span) {
+          const range = document.createRange();
+          range.selectNodeContents(span);
+          const sel = window.getSelection();
+          sel?.removeAllRanges();
+          sel?.addRange(range);
+          document.execCommand('copy');
+        }
+      }
+      btn.textContent = btn.dataset.done ?? '';
+      setTimeout(() => (btn.textContent = btn.dataset.label ?? ''), 2000);
+    });
+  });
+</script>
