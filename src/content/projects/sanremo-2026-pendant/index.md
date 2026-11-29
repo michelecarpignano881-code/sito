@@ -7,14 +7,14 @@
 # =====================================================================
 
 # --- IDENTITÀ ---
-title: "Sanremo 2026 3D Printed Pendant Necklace"
-summary: "3D printed Sanremo 2026 pendant with raised lettering and the phrase \"canta che ti passa\". A light-hearted tribute for necklaces, bracelets or keychains."
+title: "Sanremo 2026 Pendant"
+summary: "3D printed Sanremo 2026 pendant with raised lettering and the phrase \"canta che ti passa\". A light-hearted tribute to the 2026 edition of the Italian music festival, for necklaces, bracelets or keychains."
 date: "2026-01-26"                  # data di pubblicazione su MakerWorld, confermata da Michele
 status: completed
 category: "jewelry"
 tags: [sanremo, "2026", jewelry, necklace, pendant, gift, music festival]
 featured: false
-draft: true
+draft: false
 
 # --- IMMAGINI ---
 cover: ./images/cover.png
@@ -59,4 +59,4 @@ makerworld: "https://makerworld.com/en/models/2303921-sanremo-2026-pendant-neckl
 printedOnRequest: false
 ---
 
-The pendant can be printed in PLA, PETG or resin. The published MakerWorld print profile uses two PLA colors on two plates.
+The pendant can be printed in PLA or PETG. The published MakerWorld print profile uses two PLA colors on two plates.

@@ -7,7 +7,7 @@ status: completed
 category: "gifts"
 tags: [party favors, gift, graduation, ballot box, piggy bank]
 featured: true
-draft: true
+draft: false
 
 # --- IMAGES ---
 cover: ./images/photo-01.png
@@ -66,7 +66,7 @@ process:
     text: "The labels on the box are made by hand. In the photos they show the graduate's name, the date, the emblem of the Italian Republic and a drawn, laminated envelope glued next to the slot."
   - phase: final
     title: "The finished favor"
-    text: "The model is made of two printed pieces, a box and a lid, that fit together to form the ballot box. Both are printed in red. The box has the slot on top. The lid is the panel carrying the white quote, with a finger tab; it slides out along guides in a frame on the side opposite the slot and is the front of the favor. In the cover photo the lid is partly pulled out, showing red sugared almonds in a clear bag."
+    text: "The model is made of two printed pieces, a box and a lid, that fit together to form the ballot box. Both are printed in red. The box has the slot on top. The lid is the panel carrying the white quote, with a finger tab; it slides out along guides."
 
 
 # --- SALES ---
