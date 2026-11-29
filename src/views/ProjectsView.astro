@@ -23,6 +23,23 @@ const materials = [...new Set(projects.flatMap(materialsOf))].sort();
     {
       projects.length > 0 && (
         <div class="filters" data-filters>
+          <div class="search-row">
+            <label class="search-box">
+              <span class="sr-only">{t(lang, 'projects.search')}</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" /><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></svg>
+              <input type="search" data-search placeholder={t(lang, 'projects.search.ph')} autocomplete="off" />
+              <kbd aria-hidden="true">/</kbd>
+            </label>
+            <label class="sort-box">
+              <span>{t(lang, 'projects.sort')}</span>
+              <select data-sort>
+                <option value="code">{t(lang, 'projects.sort.code')}</option>
+                <option value="new">{t(lang, 'projects.sort.new')}</option>
+                <option value="old">{t(lang, 'projects.sort.old')}</option>
+                <option value="az">{t(lang, 'projects.sort.az')}</option>
+              </select>
+            </label>
+          </div>
           {[
             { key: 'category', label: t(lang, 'projects.filter.category'), values: categories },
             { key: 'material', label: t(lang, 'projects.filter.material'), values: materials },
@@ -52,11 +69,17 @@ const materials = [...new Set(projects.flatMap(materialsOf))].sort();
       projects.length === 0 ? (
         <p class="muted">{t(lang, 'projects.empty')}</p>
       ) : (
-        <div class="grid" data-grid>
-          {projects.map((p) => (
-            <ProjectCard project={p} it={translations.find((x) => x.id === p.id)} lang={lang} />
-          ))}
-        </div>
+        <>
+          <div class="grid" data-grid>
+            {projects.map((p) => (
+              <ProjectCard project={p} it={translations.find((x) => x.id === p.id)} lang={lang} />
+            ))}
+          </div>
+          <div class="no-results" data-none hidden>
+            <p>{t(lang, 'projects.none')}</p>
+            <button type="button" class="btn btn-secondary" data-reset>{t(lang, 'projects.reset')}</button>
+          </div>
+        </>
       )
     }
   </section>
@@ -68,13 +91,36 @@ const materials = [...new Set(projects.flatMap(materialsOf))].sort();
     const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-grid] .card'));
     const counter = root.querySelector<HTMLElement>('[data-count]')!;
     const chosen: Record<string, string> = { category: '', material: '' };
+    const grid = document.querySelector<HTMLElement>('[data-grid]')!;
+    const search = root.querySelector<HTMLInputElement>('[data-search]')!;
+    const sort = root.querySelector<HTMLSelectElement>('[data-sort]')!;
+    const none = document.querySelector<HTMLElement>('[data-none]')!;
+    const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    const order = () => {
+      const by = sort.value;
+      const sorted = [...cards].sort((a, b) => {
+        if (by === 'az') return (a.dataset.title ?? '').localeCompare(b.dataset.title ?? '');
+        if (by === 'code') return (a.dataset.code ?? '').localeCompare(b.dataset.code ?? '');
+        // le date mancanti ("DA COMPLETARE") vanno sempre in fondo
+        const isDate = (x: string) => /^\d{4}-\d{2}-\d{2}$/.test(x);
+        const da = a.dataset.date ?? '';
+        const db = b.dataset.date ?? '';
+        if (isDate(da) !== isDate(db)) return isDate(da) ? -1 : 1;
+        return by === 'old' ? da.localeCompare(db) : db.localeCompare(da);
+      });
+      sorted.forEach((c) => grid.append(c));
+    };
 
     const apply = () => {
       let shown = 0;
+      const words = norm(search.value).split(/\s+/).filter(Boolean);
       cards.forEach((card) => {
         const okCat = !chosen.category || card.dataset.category === chosen.category;
         const okMat = !chosen.material || (card.dataset.materials ?? '').split('|').includes(chosen.material);
-        const ok = okCat && okMat;
+        const hay = norm(card.dataset.search ?? '');
+        const okText = words.every((w) => hay.includes(w));
+        const ok = okCat && okMat && okText;
         if (ok) shown++;
         if (ok && card.hidden) {
           card.hidden = false;
@@ -89,7 +135,43 @@ const materials = [...new Set(projects.flatMap(materialsOf))].sort();
         }
       });
       counter.textContent = `${shown} ${shown === 1 ? counter.dataset.one : counter.dataset.many}`;
+      none.hidden = shown > 0;
+      // ricorda la ricerca nell'indirizzo, così si può condividere
+      const u = new URL(location.href);
+      if (search.value.trim()) u.searchParams.set('q', search.value.trim());
+      else u.searchParams.delete('q');
+      history.replaceState(null, '', u);
     };
+
+    search.addEventListener('input', apply);
+    sort.addEventListener('change', order);
+    document.addEventListener('keydown', (ev) => {
+      const tag = (ev.target as HTMLElement).tagName;
+      if (ev.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) {
+        ev.preventDefault();
+        search.focus();
+      }
+      if (ev.key === 'Escape' && document.activeElement === search) {
+        search.value = '';
+        apply();
+      }
+    });
+    document.querySelector('[data-reset]')?.addEventListener('click', () => {
+      search.value = '';
+      chosen.category = '';
+      chosen.material = '';
+      root.querySelectorAll<HTMLElement>('[data-filter]').forEach((g) =>
+        g.querySelectorAll('.chip-btn').forEach((b, i) => b.setAttribute('aria-pressed', String(i === 0))),
+      );
+      apply();
+      search.focus();
+    });
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) {
+      search.value = q;
+      apply();
+    }
+    order();
 
     root.querySelectorAll<HTMLElement>('[data-filter]').forEach((group) => {
       group.addEventListener('click', (ev) => {

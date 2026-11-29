@@ -10,11 +10,6 @@ skills:
   - "Idea-generation workshops"
   - "Teamwork in multidisciplinary teams"
   - "Hands-on teaching (learning by doing)"
-machines:
-  - name: "Bambu Lab X1 Carbon + AMS"
-    image: ./images/bambu-lab-x1c-ams.png
-    imageAlt: "Bambu Lab X1 Carbon 3D printer with the AMS multi-material unit on top"
-    credit: "Image: Bambu Lab"
 tools:
   - "Autodesk Fusion 360"
   - "SolidWorks"

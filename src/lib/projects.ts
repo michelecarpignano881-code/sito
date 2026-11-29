@@ -34,7 +34,13 @@ export async function getProjects(): Promise<Project[]> {
 
   return all
     .filter((p) => import.meta.env.DEV || !p.data.draft)
-    .sort((a, b) => b.data.date.localeCompare(a.data.date));
+    // ordine del codice MC: pubblicati dal più vecchio (MC-01), bozze in fondo
+    .sort(
+      (a, b) =>
+        Number(a.data.draft) - Number(b.data.draft) ||
+        a.data.date.localeCompare(b.data.date) ||
+        a.id.localeCompare(b.id),
+    );
 }
 
 export async function getTranslation(id: string): Promise<ProjectIt | undefined> {
@@ -74,4 +80,17 @@ export function assertComplete(label: string, value: unknown) {
 
 export function materialsOf(p: Project): string[] {
   return [...new Set(p.data.print.materials.map((m) => m.type).filter((t) => !isMissing(t)))];
+}
+
+/**
+ * Codice fisso del progetto (MC-01, MC-02…): numerato in ordine di data,
+ * dal più vecchio, contando solo i progetti pubblicati. Le bozze non hanno codice.
+ */
+export async function projectCode(p: Project): Promise<string | undefined> {
+  if (p.data.draft) return undefined;
+  const published = (await getCollection('projects'))
+    .filter((x) => !x.data.draft)
+    .sort((a, b) => a.data.date.localeCompare(b.data.date) || a.id.localeCompare(b.id));
+  const i = published.findIndex((x) => x.id === p.id);
+  return i < 0 ? undefined : `MC-${String(i + 1).padStart(2, '0')}`;
 }

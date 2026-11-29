@@ -106,6 +106,17 @@ const about = defineCollection({
       headline: z.string(),
       photo: image().optional(),
       skills: z.array(z.string()).default([]),
+      tools: z.array(z.string()).default([]), // software
+    }),
+});
+
+// Pagina "Lab / Laboratorio": src/content/lab/en.md e it.md
+const lab = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/lab' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      intro: z.string(),
       machines: z
         .array(
           z.object({
@@ -116,8 +127,16 @@ const about = defineCollection({
           }),
         )
         .default([]),
-      tools: z.array(z.string()).default([]), // software
+      // Materiali di stampa che uso: solo quelli confermati da Michele
+      materials: z
+        .array(
+          z.object({
+            name: z.string(), // es. "PLA"
+            brand: z.string().optional(), // es. "Bambu Lab" (solo se confermata)
+          }),
+        )
+        .default([]),
     }),
 });
 
-export const collections = { projects, projectsIt, about };
+export const collections = { projects, projectsIt, about, lab };

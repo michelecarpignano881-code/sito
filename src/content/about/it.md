@@ -10,11 +10,6 @@ skills:
   - "Workshop di generazione di idee"
   - "Lavoro in team multidisciplinari"
   - "Didattica pratica (learning by doing)"
-machines:
-  - name: "Bambu Lab X1 Carbon + AMS"
-    image: ./images/bambu-lab-x1c-ams.png
-    imageAlt: "Stampante 3D Bambu Lab X1 Carbon con l'unità multimateriale AMS montata sopra"
-    credit: "Immagine: Bambu Lab"
 tools:
   - "Autodesk Fusion 360"
   - "SolidWorks"

@@ -20,7 +20,9 @@ const heading = featured.length > 0 ? t(lang, 'home.featured') : t(lang, 'home.l
 
 <Base lang={lang} path="/" description={t(lang, 'home.tagline')}>
   <section class="hero">
-    <div class="container">
+    <div class="container hero-sheet">
+      <span class="corner-b" aria-hidden="true"></span>
+      <p class="dim-line" aria-hidden="true"><span>idea → mm</span></p>
       <p class="eyebrow">3D design · Prototyping · 3D printing</p>
       <h1 class="print-title"><span class="layers">{SITE.name}</span></h1>
       <p class="lead">{t(lang, 'home.tagline')}</p>
@@ -31,6 +33,11 @@ const heading = featured.length > 0 ? t(lang, 'home.featured') : t(lang, 'home.l
       <ul class="process-strip" aria-label={t(lang, 'project.process')}>
         {phases.map((ph) => <li><span>{t(lang, `phase.${ph}`)}</span></li>)}
       </ul>
+      <div class="title-block" aria-hidden="true">
+        <div><b>Lab</b>MC · 3D</div>
+        <div><b>Sheet</b>01 / 01</div>
+        <div><b>Units</b>mm</div>
+      </div>
     </div>
   </section>
 

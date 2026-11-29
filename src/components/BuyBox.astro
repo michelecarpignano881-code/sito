@@ -12,9 +12,8 @@ interface Props {
 const { project, title, lang } = Astro.props;
 const { makerworld, printedOnRequest } = project.data;
 const showPrinted = printedOnRequest && SITE.contactEmail;
-const mailto = showPrinted
-  ? `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(`${t(lang, 'buy.subject')}: ${title}`)}`
-  : '';
+const subject = `${t(lang, 'buy.subject')}: ${title}`;
+const mailto = showPrinted ? `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(subject)}` : '';
 ---
 
 {
@@ -28,9 +27,87 @@ const mailto = showPrinted
       )}
       {showPrinted && (
         <>
-          <a class="btn btn-secondary" href={mailto}>
-            {t(lang, 'buy.printed')}
-          </a>
+          <details class="request">
+            <summary class="btn btn-secondary">{t(lang, 'req.open')}</summary>
+            {/* Il modulo non invia nulla: prepara solo un'email nel programma di posta del visitatore */}
+            <form
+              class="request-form"
+              data-request
+              data-to={SITE.contactEmail}
+              data-subject={subject}
+              data-title={title}
+              data-intro={t(lang, 'req.body.intro')}
+              data-page={t(lang, 'req.body.page')}
+              data-l-qty={t(lang, 'req.qty')}
+              data-l-custom={t(lang, 'req.custom')}
+              data-l-notes={t(lang, 'req.notes')}
+              data-l-delivery={t(lang, 'req.delivery')}
+              data-l-ship={t(lang, 'req.ship')}
+              data-l-agree={t(lang, 'req.agree')}
+              data-l-dest={t(lang, 'req.dest')}
+            >
+              <label>
+                <span>{t(lang, 'req.qty')}</span>
+                <div class="qty">
+                  <button type="button" data-step="-1" aria-label="−1">−</button>
+                  <input name="qty" type="number" min="1" max="999" value="1" inputmode="numeric" />
+                  <button type="button" data-step="1" aria-label="+1">+</button>
+                </div>
+              </label>
+              <label>
+                <span>{t(lang, 'req.custom')}</span>
+                <input name="custom" type="text" maxlength="120" placeholder={t(lang, 'req.custom.ph')} />
+              </label>
+              <fieldset class="delivery">
+                <legend>{t(lang, 'req.delivery')}</legend>
+                <div class="segmented">
+                  <label>
+                    <input type="radio" name="delivery" value="ship" checked />
+                    <span>📦 {t(lang, 'req.ship')}</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="delivery" value="agree" />
+                    <span>🤝 {t(lang, 'req.agree')}</span>
+                  </label>
+                </div>
+                <div class="ship-fields" data-ship-fields>
+                  <label>
+                    <span>{t(lang, 'req.city')}</span>
+                    <input name="city" type="text" maxlength="80" autocomplete="address-level2" placeholder={t(lang, 'req.city.ph')} />
+                  </label>
+                  <label>
+                    <span>{t(lang, 'req.country')}</span>
+                    <input name="country" type="text" maxlength="60" autocomplete="country-name" value={lang === 'it' ? 'Italia' : ''} />
+                  </label>
+                  <p class="muted small">{t(lang, 'req.ship.note')}</p>
+                </div>
+              </fieldset>
+              <label>
+                <span>{t(lang, 'req.notes')}</span>
+                <textarea name="notes" rows="3" maxlength="800"></textarea>
+              </label>
+              <label>
+                <span>{t(lang, 'req.name')}</span>
+                <input name="name" type="text" maxlength="80" autocomplete="name" />
+              </label>
+              <button type="submit" class="btn btn-primary">{t(lang, 'req.send')} ✉</button>
+              <p class="muted small">{t(lang, 'req.hint')}</p>
+              <div class="request-ready" data-ready hidden aria-live="polite">
+                <p>{t(lang, 'req.ready')}</p>
+                <div class="request-ways">
+                  <a class="btn btn-secondary" data-way="mail" href="#">✉ {t(lang, 'req.mailapp')}</a>
+                  <a class="btn btn-secondary" data-way="gmail" href="#" target="_blank" rel="noopener">{t(lang, 'req.gmail')} ↗</a>
+                  <button type="button" class="btn btn-secondary" data-way="copy" data-label={t(lang, 'req.copy')} data-done={t(lang, 'req.copied')}>
+                    {t(lang, 'req.copy')}
+                  </button>
+                </div>
+                <p class="muted small">{t(lang, 'req.to')}: <span class="copy-email-address">{SITE.contactEmail}</span></p>
+              </div>
+            </form>
+          </details>
+          <noscript>
+            <a class="btn btn-secondary" href={mailto}>{t(lang, 'buy.printed')}</a>
+          </noscript>
           <p class="muted small">{t(lang, 'buy.printed.note')}</p>
           <CopyEmail lang={lang} />
         </>
@@ -38,3 +115,77 @@ const mailto = showPrinted
     </aside>
   )
 }
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-request]').forEach((form) => {
+    const qty = form.querySelector<HTMLInputElement>('input[name="qty"]')!;
+    form.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const n = Math.min(999, Math.max(1, (parseInt(qty.value, 10) || 1) + Number(b.dataset.step)));
+        qty.value = String(n);
+        qty.classList.remove('bump');
+        void qty.offsetWidth;
+        qty.classList.add('bump');
+      }),
+    );
+    // Mostra i campi della destinazione solo se si sceglie la spedizione
+    const shipFields = form.querySelector<HTMLElement>('[data-ship-fields]')!;
+    const syncDelivery = () => {
+      const ship = form.querySelector<HTMLInputElement>('input[name="delivery"]:checked')?.value === 'ship';
+      shipFields.hidden = !ship;
+    };
+    form.querySelectorAll('input[name="delivery"]').forEach((r) => r.addEventListener('change', syncDelivery));
+    syncDelivery();
+
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const d = form.dataset;
+      const f = new FormData(form);
+      const val = (k: string) => String(f.get(k) ?? '').trim();
+      const lines = [
+        d.intro,
+        `"${d.title}"`,
+        `${d.page}: ${location.href}`,
+        '',
+        `${d.lQty}: ${val('qty') || '1'}`,
+      ];
+      const clean = (l = '') => l.replace(/\s*\(.*\)\s*$/, ''); // toglie "(facoltativo)" e simili
+      if (val('custom')) lines.push(`${clean(d.lCustom)}: ${val('custom')}`);
+      if (val('delivery') === 'ship') {
+        const dest = [val('city'), val('country')].filter(Boolean).join(', ');
+        lines.push(`${d.lDelivery}: ${d.lShip}${dest ? ` — ${d.lDest}: ${dest}` : ''}`);
+      } else {
+        lines.push(`${d.lDelivery}: ${d.lAgree}`);
+      }
+      if (val('notes')) lines.push('', `${clean(d.lNotes)}:`, val('notes'));
+      if (val('name')) lines.push('', val('name'));
+      const subject = d.subject ?? '';
+      const body = lines.join('\n');
+      const mail = `mailto:${d.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(d.to ?? '')}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      // Mostra sempre le alternative: il mailto non funziona se il visitatore non ha un programma di posta
+      const ready = form.querySelector<HTMLElement>('[data-ready]')!;
+      ready.querySelector<HTMLAnchorElement>('[data-way="mail"]')!.href = mail;
+      ready.querySelector<HTMLAnchorElement>('[data-way="gmail"]')!.href = gmail;
+      const copy = ready.querySelector<HTMLButtonElement>('[data-way="copy"]')!;
+      copy.onclick = async () => {
+        const text = `${d.to}\n${subject}\n\n${body}`;
+        try {
+          await navigator.clipboard.writeText(text);
+          copy.textContent = copy.dataset.done ?? '';
+          setTimeout(() => (copy.textContent = copy.dataset.label ?? ''), 2000);
+        } catch {
+          window.prompt('', text);
+        }
+      };
+      ready.hidden = false;
+      ready.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+
+      // Prova ad aprire subito il programma di posta
+      const a = document.createElement('a');
+      a.href = mail;
+      a.click();
+    });
+  });
+</script>

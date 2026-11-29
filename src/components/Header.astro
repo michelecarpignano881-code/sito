@@ -10,6 +10,7 @@ const { lang, path } = Astro.props;
 const other: Lang = lang === 'en' ? 'it' : 'en';
 const links = [
   { href: '/projects/', label: t(lang, 'nav.projects') },
+  { href: '/lab/', label: t(lang, 'nav.lab') },
   { href: '/shop/', label: t(lang, 'nav.shop') },
   { href: '/about/', label: t(lang, 'nav.about') },
 ];

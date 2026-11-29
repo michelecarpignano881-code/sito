@@ -65,6 +65,10 @@ const visible = (rows: [UIKey, string | undefined][]) => rows.filter(([, v]) => 
       <h1><Val v={text.title} /></h1>
       <p class="lead"><Val v={text.summary} /></p>
       {d.tags.length > 0 && <ul class="chips">{d.tags.map((tag) => <li>{tag}</li>)}</ul>}
+      <button type="button" class="share-btn" data-share data-title={text.title} data-done={t(lang, 'share.done')}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" /><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4" /></svg>
+        <span>{t(lang, 'share.btn')}</span>
+      </button>
     </header>
 
     {

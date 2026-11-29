@@ -67,24 +67,6 @@ const a = entry.data;
       )
     }
     {
-      a.machines.length > 0 && (
-        <>
-          <h2>{t(lang, 'about.machines')}</h2>
-          <div class="machines">
-            {a.machines.map((m) => (
-              <figure class="machine">
-                {m.image && <Image src={m.image} alt={m.imageAlt ?? m.name} widths={[300, 600]} sizes="300px" />}
-                <figcaption>
-                  <strong>{m.name}</strong>
-                  {m.credit && <span class="muted small">{m.credit}</span>}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </>
-      )
-    }
-    {
       a.tools.length > 0 && (
         <>
           <h2>{t(lang, 'about.software')}</h2>

@@ -70,7 +70,7 @@ function updateTimeline() {
 
 /* ---------- Comparsa allo scroll ---------- */
 const revealTargets = document.querySelectorAll<HTMLElement>(
-  'main .card, main .step, .specs, .buybox, .gallery a, .machine, .section > h2, .project-main > section > h2, .about .prose > *',
+  'main .card, main .step, .specs, .buybox, .gallery a, .machine, .material, .section > h2, .project-main > section > h2, .about .prose > *, .lab > h2',
 );
 if (!reduceMotion && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver(
@@ -199,5 +199,29 @@ if (lbLinks.length) {
     if (Math.abs(dx) > 50 && !single) show(index + (dx < 0 ? 1 : -1));
   });
 }
+
+/* ---------- Condividi il progetto ---------- */
+document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((btn) => {
+  const label = btn.querySelector('span')!;
+  const original = label.textContent ?? '';
+  btn.addEventListener('click', async () => {
+    const data = { title: btn.dataset.title ?? document.title, url: location.href };
+    try {
+      if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+        await navigator.share(data);
+        return;
+      }
+      await navigator.clipboard.writeText(location.href);
+      label.textContent = btn.dataset.done ?? '';
+      btn.classList.add('done');
+      setTimeout(() => {
+        label.textContent = original;
+        btn.classList.remove('done');
+      }, 2000);
+    } catch {
+      /* condivisione annullata o appunti non disponibili */
+    }
+  });
+});
 
 onScroll();

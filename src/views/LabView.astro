@@ -1,0 +1,63 @@
+---
+// Pagina "Laboratorio": le macchine e i filamenti per la stampa 3D
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { localePath, t, type Lang } from '../i18n/ui';
+import { assertComplete } from '../lib/projects';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const entry = (await getEntry('lab', lang)) ?? (await getEntry('lab', 'en'));
+if (!entry) throw new Error('Manca src/content/lab/en.md');
+assertComplete(`src/content/lab/${entry.id}.md`, entry.data);
+const l = entry.data;
+---
+
+<Base lang={lang} path="/lab/" title={l.title} description={l.intro}>
+  <section class="container section lab">
+    <h1>{l.title}</h1>
+    <p class="lead">{l.intro}</p>
+
+    {
+      l.machines.length > 0 && (
+        <>
+          <h2>{t(lang, 'about.machines')}</h2>
+          <div class="machines">
+            {l.machines.map((m) => (
+              <figure class="machine">
+                {m.image && <Image src={m.image} alt={m.imageAlt ?? m.name} widths={[300, 600]} sizes="300px" />}
+                <figcaption>
+                  <strong>{m.name}</strong>
+                  {m.credit && <span class="muted small">{m.credit}</span>}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </>
+      )
+    }
+
+    {
+      l.materials.length > 0 && (
+        <>
+          <h2>{t(lang, 'about.materials')}</h2>
+          <p class="muted materials-intro">{t(lang, 'about.materials.intro')}</p>
+          <ul class="materials">
+            {l.materials.map((m) => (
+              <li class="material">
+                <a href={`${localePath(lang, '/projects/')}?q=${encodeURIComponent(m.name)}`} aria-label={`${t(lang, 'lab.projects')} ${m.name}`}>
+                  <span class="material-name">{m.name}</span>
+                  <span class="material-brand">{[t(lang, 'about.filament'), m.brand].filter(Boolean).join(' · ')}</span>
+                  <span class="material-link">{t(lang, 'lab.projects')} {m.name} →</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+  </section>
+</Base>

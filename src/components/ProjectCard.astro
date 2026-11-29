@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { localePath, t, type Lang } from '../i18n/ui';
-import { localize, materialsOf, type Project, type ProjectIt } from '../lib/projects';
+import { localize, materialsOf, projectCode, type Project, type ProjectIt } from '../lib/projects';
 
 interface Props {
   project: Project;
@@ -12,12 +12,17 @@ const { project, it, lang } = Astro.props;
 const text = localize(project, it, lang);
 const d = project.data;
 const materials = materialsOf(project);
+const code = await projectCode(project);
 ---
 
 <article
   class="card"
   data-category={d.category}
   data-materials={materials.join('|')}
+  data-date={d.date}
+  data-code={code ?? 'zz'}
+  data-title={text.title.toLowerCase()}
+  data-search={[text.title, text.summary, d.category, ...d.tags, ...materials].join(' ').toLowerCase()}
 >
   <a href={localePath(lang, `/projects/${project.id}/`)} class="card-link">
     <div class="card-media">
@@ -35,7 +40,8 @@ const materials = materialsOf(project);
     </div>
     <div class="card-body">
       <p class="card-meta">
-        {d.category} · {t(lang, `status.${d.status}`)}
+        <span>{d.category} · {t(lang, `status.${d.status}`)}</span>
+        {code && <span class="card-code">{code}</span>}
       </p>
       <h3>{text.title}</h3>
       <p class="card-summary">{text.summary}</p>
