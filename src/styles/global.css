@@ -840,3 +840,75 @@ nav a { font-size: 0.95rem; font-weight: 500; }
 }
 nav a { white-space: nowrap; }
 @media (max-width: 560px) { nav ul { gap: 0.45rem; } nav a { font-size: 0.82rem; } }
+
+/* =====================================================================
+   Laboratorio: la stanza isometrica e il diario
+   ===================================================================== */
+.room { margin: 0; display: grid; gap: 0.6rem; }
+.room-stage {
+  position: relative; padding: clamp(0.5rem, 3vw, 2rem);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--soft);
+  overflow: hidden;
+}
+.room svg { display: block; width: 100%; height: auto; max-height: 520px; overflow: visible; }
+.room polygon, .room polyline { stroke-linejoin: round; }
+
+.r-floor { fill: color-mix(in srgb, var(--accent) 5%, var(--bg)); stroke: var(--tick); stroke-width: 1; }
+.r-grid { fill: none; stroke: color-mix(in srgb, var(--accent) 12%, transparent); stroke-width: 0.8; }
+.r-wall { stroke: var(--tick); stroke-width: 1; }
+.r-wall-back { fill: color-mix(in srgb, var(--text) 4%, var(--surface)); }
+.r-wall-left { fill: color-mix(in srgb, var(--text) 8%, var(--surface)); }
+
+.r-bench-top { fill: color-mix(in srgb, #c89b6d 70%, var(--surface)); stroke: var(--tick); }
+.r-bench-front { fill: color-mix(in srgb, #a9784b 70%, var(--surface)); stroke: var(--tick); }
+.r-bench-side { fill: color-mix(in srgb, #8d6239 70%, var(--surface)); stroke: var(--tick); }
+.r-shelf-top { fill: color-mix(in srgb, #c89b6d 60%, var(--surface)); stroke: var(--tick); }
+.r-shelf-front, .r-shelf-side { fill: color-mix(in srgb, #8d6239 60%, var(--surface)); stroke: var(--tick); }
+
+.m-top { fill: #e9e9ec; stroke: #9a9aa2; }
+.m-front { fill: #d4d4d8; stroke: #9a9aa2; }
+.m-side { fill: #b8b8be; stroke: #9a9aa2; }
+.m-window { fill: #1d1d22; stroke: #55555c; }
+.m-ams-top { fill: rgb(220 225 235 / 0.85); stroke: #9a9aa2; }
+.m-ams-front { fill: rgb(190 200 215 / 0.75); stroke: #9a9aa2; }
+.m-ams-side { fill: rgb(170 180 195 / 0.75); stroke: #9a9aa2; }
+.m-dot { stroke: rgb(0 0 0 / 0.25); stroke-width: 0.8; }
+.m-dot[style*='--k:0'] { fill: #d93b3b; }
+.m-dot[style*='--k:1'] { fill: #3b7bd9; }
+.m-dot[style*='--k:2'] { fill: #3fae5a; }
+.m-dot[style*='--k:3'] { fill: #f1f1f1; }
+
+.sp-back { fill: color-mix(in srgb, var(--text) 25%, var(--surface)); stroke: var(--tick); }
+.sp-front { fill: color-mix(in srgb, var(--text) 10%, var(--surface)); stroke: var(--tick); }
+.sp-wound { fill: var(--spool); stroke: color-mix(in srgb, var(--spool) 70%, #000); }
+.sp-hub { fill: var(--surface); stroke: var(--tick); }
+.r-tag { font: 600 11px var(--font); fill: var(--text); text-anchor: middle; }
+.r-plus { font: 300 28px var(--font); fill: var(--muted); text-anchor: middle; }
+.m-free, .sp-free { fill: transparent; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
+
+/* Oggetti: entrano uno alla volta, reagiscono al mouse */
+.room .obj { transform-box: fill-box; transform-origin: center bottom; transition: transform 0.25s var(--ease), filter 0.25s, opacity 0.5s var(--ease); }
+.js .room .obj { opacity: 0; transform: translateY(-14px); }
+.js .room.in .obj { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 110ms), calc(var(--i, 0) * 110ms), 0s, calc(var(--i, 0) * 110ms); }
+.room a.obj, .room .free { cursor: pointer; outline: none; }
+.js .room.in a.obj:hover, .js .room.in a.obj:focus-visible { transform: translateY(-5px); filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.2)); transition-delay: 0s; }
+.room .free:hover .m-free, .room .free:hover .sp-free, .room .free:focus-visible .m-free, .room .free:focus-visible .sp-free { stroke: var(--accent); }
+.room .machine-obj .m-dot { transition: transform 0.4s var(--ease); transform-box: fill-box; transform-origin: center; }
+.room .machine-obj:hover .m-dot { transform: scale(1.35); }
+.room .spool .sp-wound { transition: transform 0.8s var(--ease); transform-box: fill-box; transform-origin: center; }
+.room .spool:hover .sp-wound { transform: rotate(180deg); }
+
+.room-tip {
+  position: absolute; z-index: 2; margin: 0; transform: translate(-50%, calc(-100% - 8px)); pointer-events: none;
+  padding: 0.3rem 0.7rem; border-radius: 980px; font-size: 0.82rem; font-weight: 600; white-space: nowrap;
+  background: var(--text); color: var(--bg); box-shadow: var(--soft);
+}
+.room-tip[hidden] { display: none; }
+
+/* Diario */
+.diary-empty {
+  display: grid; justify-items: center; gap: 0.5rem; text-align: center; padding: 2.2rem 1.2rem;
+  border: 1.5px dashed var(--border); border-radius: var(--radius); color: var(--muted);
+}
+.diary-empty p { margin: 0; max-width: 42ch; }
+.diary-empty-icon { font-size: 2rem; }
