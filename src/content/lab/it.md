@@ -13,11 +13,4 @@ materials:
     brand: "Bambu Lab"
   - name: "TPU"
     brand: "Bambu Lab"
-# Diario: aggiungi le tappe qui sotto (data AAAA-MM-GG, titolo, testo, foto in ./images/)
-# - date: "2026-12-01"
-#   title: "..."
-#   text: "..."
-#   image: ./images/diario-01.jpg
-#   imageAlt: "..."
-diary: []
 ---

@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import Monogram from '../components/Monogram.astro';
+import Wordmark from '../components/Wordmark.astro';
 import { SITE } from '../config/site';
 import { localePath, t, type Lang } from '../i18n/ui';
 import { getProjects } from '../lib/projects';
@@ -19,24 +21,32 @@ const heading = featured.length > 0 ? t(lang, 'home.featured') : t(lang, 'home.l
 ---
 
 <Base lang={lang} path="/" description={t(lang, 'home.tagline')}>
-  <section class="hero">
-    <div class="container hero-sheet">
-      <span class="corner-b" aria-hidden="true"></span>
-      <p class="dim-line" aria-hidden="true"><span>idea → mm</span></p>
-      <p class="eyebrow">3D design · Prototyping · 3D printing</p>
-      <h1 class="print-title"><span class="layers">{SITE.name}</span></h1>
-      <p class="lead">{t(lang, 'home.tagline')}</p>
-      <div class="actions">
-        <a class="btn btn-primary" href={localePath(lang, '/projects/')}>{t(lang, 'home.cta.projects')}</a>
-        <a class="btn btn-secondary" href={localePath(lang, '/about/')}>{t(lang, 'home.cta.about')}</a>
+  <section class="hero blueprint">
+    <div class="container hero-inner">
+      <div class="hero-mark" aria-hidden="true">
+        <Monogram size={190} class="hero-logo" label="" axes />
       </div>
-      <ul class="process-strip" aria-label={t(lang, 'project.process')}>
-        {phases.map((ph) => <li><span>{t(lang, `phase.${ph}`)}</span></li>)}
-      </ul>
-      <div class="title-block" aria-hidden="true">
-        <div><b>Lab</b>MC · 3D</div>
-        <div><b>Sheet</b>01 / 01</div>
-        <div><b>Units</b>mm</div>
+      <div class="hero-text">
+        <p class="eyebrow">3D design · Prototyping · 3D printing</p>
+        <h1 class="hero-title">
+          <Wordmark width={560} class="hero-wordmark" label={SITE.name} />
+        </h1>
+        <svg class="hero-filament" viewBox="0 0 280 60" aria-hidden="true"><path d="M6 34 C 46 -6, 76 74, 126 30 S 206 -6, 274 36" fill="none" stroke-width="3.5" stroke-linecap="round"></path></svg>
+        <p class="lead">{t(lang, 'home.tagline')}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={localePath(lang, '/projects/')}>{t(lang, 'home.cta.projects')}</a>
+          <a class="btn btn-secondary" href={localePath(lang, '/about/')}>{t(lang, 'home.cta.about')}</a>
+        </div>
+        <ul class="process-strip" aria-label={t(lang, 'project.process')}>
+          {phases.map((ph) => <li><span>{t(lang, `phase.${ph}`)}</span></li>)}
+        </ul>
+      </div>
+      <!-- cartiglio: il riquadro dati del disegno -->
+      <div class="cartiglio hero-cartiglio" aria-hidden="true">
+        <div class="cg-title"><Monogram size={22} label="" /> {SITE.name}</div>
+        <div><b>{t(lang, 'cart.author')}</b>{SITE.author}</div>
+        <div><b>{t(lang, 'cart.scale')}</b>1:1</div>
+        <div><b>{t(lang, 'cart.sheet')}</b>1/1</div>
       </div>
     </div>
   </section>

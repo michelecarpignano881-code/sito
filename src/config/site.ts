@@ -2,7 +2,9 @@
 // Lascia una stringa vuota '' per nascondere un link.
 
 export const SITE = {
-  name: 'Michele Carpignano Lab',
+  // Nome del marchio (brand identity "Carpi Lab") e titolo completo per la home e i motori di ricerca
+  name: 'Carpi Lab',
+  fullName: 'Carpi Lab — Michele Carpignano',
   author: 'Michele Carpignano',
 
   // Email per le richieste di stampe. Se vuota, il pulsante "Request a print"

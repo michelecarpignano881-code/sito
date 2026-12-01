@@ -224,4 +224,73 @@ document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((btn) => {
   });
 });
 
+/* ---------- Suono del clic, come quello di un mouse ----------
+   Generato al volo con Web Audio (nessun file da scaricare):
+   uno scatto secco quando premi, uno più leggero quando rilasci.
+   Si può spegnere con il pulsante nell'intestazione; la scelta resta salvata. */
+let soundOn = true;
+try {
+  soundOn = localStorage.getItem('clickSound') !== 'off';
+} catch {
+  /* archivio non disponibile: suono attivo */
+}
+let audio: AudioContext | null = null;
+let clickBuffer: AudioBuffer | null = null;
+const getAudio = () => {
+  if (!audio) {
+    const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!Ctx) return null;
+    audio = new Ctx();
+    // 18 ms di rumore che si spegne subito: è lo "scatto" del microinterruttore
+    const len = Math.floor(audio.sampleRate * 0.018);
+    clickBuffer = audio.createBuffer(1, len, audio.sampleRate);
+    const data = clickBuffer.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 6);
+  }
+  if (audio.state === 'suspended') audio.resume();
+  return audio;
+};
+const playClick = (strength: number, pitch: number) => {
+  if (!soundOn) return;
+  const ctx = getAudio();
+  if (!ctx || !clickBuffer) return;
+  const src = ctx.createBufferSource();
+  src.buffer = clickBuffer;
+  src.playbackRate.value = pitch;
+  const band = ctx.createBiquadFilter();
+  band.type = 'bandpass';
+  band.frequency.value = 3200 * pitch;
+  band.Q.value = 1.4;
+  const gain = ctx.createGain();
+  gain.gain.value = strength;
+  src.connect(band).connect(gain).connect(ctx.destination);
+  src.start();
+};
+document.addEventListener('pointerdown', (ev) => {
+  if (ev.button !== 0 && ev.pointerType === 'mouse') return;
+  playClick(0.55, 1);
+}, { passive: true });
+document.addEventListener('pointerup', (ev) => {
+  if (ev.button !== 0 && ev.pointerType === 'mouse') return;
+  playClick(0.3, 1.25);
+}, { passive: true });
+
+document.querySelectorAll<HTMLButtonElement>('[data-sound-toggle]').forEach((btn) => {
+  const sync = () => {
+    btn.setAttribute('aria-pressed', String(soundOn));
+    btn.classList.toggle('muted', !soundOn);
+  };
+  sync();
+  btn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    try {
+      localStorage.setItem('clickSound', soundOn ? 'on' : 'off');
+    } catch {
+      /* archivio non disponibile */
+    }
+    sync();
+    if (soundOn) playClick(0.55, 1); // conferma che il suono è tornato
+  });
+});
+
 onScroll();

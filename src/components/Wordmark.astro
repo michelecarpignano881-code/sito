@@ -1,0 +1,25 @@
+---
+// Scritta del logo "CARPI LAB": disegnata a tratto unico con le proporzioni della scrittura
+// tecnica ISO 3098 tipo B, inclinata di 15° (dalla brand identity). Non è un font: è un disegno.
+// Colore dal CSS: --logo-fg.
+interface Props {
+  width?: number;
+  class?: string;
+  label?: string;
+}
+const { width = 320, class: cls = '', label = 'Carpi Lab' } = Astro.props;
+const height = Math.round((width * 12) / 63.9);
+---
+
+<svg class={`wordmark-svg ${cls}`} viewBox="-3.8 -1 63.9 12" width={width} height={height} role={label ? 'img' : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : 'true'}>
+  <g transform="skewX(-15)" fill="none" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+    <path class="wm-stroke" transform="translate(0.0 0)" d="M5.5 1.5 C4.8 0.5 4 0 3 0 C1.3 0 0 1.8 0 5 C0 8.2 1.3 10 3 10 C4 10 4.8 9.5 5.5 8.5"></path>
+    <path class="wm-stroke" transform="translate(7.7 0)" d="M0 10 L3 0 L6 10 M1 6.6 H5"></path>
+    <path class="wm-stroke" transform="translate(15.9 0)" d="M0 10 V0 H3.2 C4.6 0 5.5 0.9 5.5 2.6 C5.5 4.3 4.6 5.2 3.2 5.2 H0 M3 5.2 L5.5 10"></path>
+    <path class="wm-stroke" transform="translate(23.6 0)" d="M0 10 V0 H3.2 C4.6 0 5.5 0.9 5.5 2.6 C5.5 4.3 4.6 5.2 3.2 5.2 H0"></path>
+    <path class="wm-stroke" transform="translate(31.3 0)" d="M0 0 V10"></path>
+    <path class="wm-stroke" transform="translate(37.5 0)" d="M0 0 V10 H5"></path>
+    <path class="wm-stroke" transform="translate(44.7 0)" d="M0 10 L3 0 L6 10 M1 6.6 H5"></path>
+    <path class="wm-stroke" transform="translate(52.9 0)" d="M0 10 V0 H3 C4.3 0 5 0.7 5 2.3 C5 3.9 4.3 4.6 3 4.6 H0 M3 4.6 C4.6 4.6 5.5 5.4 5.5 7.3 C5.5 9.2 4.6 10 3 10 H0"></path>
+  </g>
+</svg>

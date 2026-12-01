@@ -136,18 +136,6 @@ const lab = defineCollection({
           }),
         )
         .default([]),
-      // Diario del laboratorio: le tappe con foto, aggiunte da Michele (mai inventate)
-      diary: z
-        .array(
-          z.object({
-            date: z.string(), // AAAA-MM-GG
-            title: z.string(),
-            text: z.string().optional(),
-            image: image().optional(),
-            imageAlt: z.string().optional(),
-          }),
-        )
-        .default([]),
     }),
 });
 

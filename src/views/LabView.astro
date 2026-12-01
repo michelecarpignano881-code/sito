@@ -15,8 +15,6 @@ const entry = (await getEntry('lab', lang)) ?? (await getEntry('lab', 'en'));
 if (!entry) throw new Error('Manca src/content/lab/en.md');
 assertComplete(`src/content/lab/${entry.id}.md`, entry.data);
 const l = entry.data;
-// tappe del diario dalla più vecchia alla più recente
-const diary = [...l.diary].sort((a, b) => a.date.localeCompare(b.date));
 ---
 
 <Base lang={lang} path="/lab/" title={l.title} description={l.intro}>
@@ -49,7 +47,7 @@ const diary = [...l.diary].sort((a, b) => a.date.localeCompare(b.date));
     {
       l.materials.length > 0 && (
         <>
-          <h2>{t(lang, 'about.materials')}</h2>
+          <h2 id="filamenti">{t(lang, 'about.materials')}</h2>
           <p class="muted materials-intro">{t(lang, 'about.materials.intro')}</p>
           <ul class="materials">
             {l.materials.map((m) => (
@@ -66,30 +64,5 @@ const diary = [...l.diary].sort((a, b) => a.date.localeCompare(b.date));
       )
     }
 
-    <h2>{t(lang, 'lab.diary')}</h2>
-    <p class="muted materials-intro">{t(lang, 'lab.diary.intro')}</p>
-    {
-      diary.length > 0 ? (
-        <ol class="timeline diary">
-          {diary.map((e) => (
-            <li class="step">
-              <p class="step-phase">{e.date}</p>
-              <h3>{e.title}</h3>
-              {e.text && <p>{e.text}</p>}
-              {e.image && (
-                <a class="zoomable" href={e.image.src} data-lightbox>
-                  <Image src={e.image} alt={e.imageAlt ?? e.title} widths={[480, 960]} sizes="(max-width: 800px) 100vw, 700px" />
-                </a>
-              )}
-            </li>
-          ))}
-        </ol>
-      ) : (
-        <div class="diary-empty">
-          <span class="diary-empty-icon" aria-hidden="true">📷</span>
-          <p>{t(lang, 'lab.diary.empty')}</p>
-        </div>
-      )
-    }
   </section>
 </Base>

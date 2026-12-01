@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../config/site';
+import Monogram from './Monogram.astro';
 import { t, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -17,7 +18,11 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>© {year} {SITE.author} · {t(lang, 'footer.rights')}</p>
+    <div class="cartiglio footer-cartiglio">
+      <div class="cg-title"><Monogram size={26} label="" /> {SITE.name}</div>
+      <div><b>{t(lang, 'cart.author')}</b>{SITE.author}</div>
+      <div><b>©</b>{year} · {t(lang, 'footer.rights')}</div>
+    </div>
     {
       socials.length > 0 && (
         <ul class="socials">

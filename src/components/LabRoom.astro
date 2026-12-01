@@ -3,6 +3,7 @@
 // Ogni macchina occupa un posto sul banco, ogni filamento una bobina sulla mensola.
 // I posti ancora vuoti sono tratteggiati: la stanza si riempie da sola quando aggiungi dati.
 import { localePath, t, type Lang } from '../i18n/ui';
+import Monogram from './Monogram.astro';
 
 interface Props {
   lang: Lang;
@@ -105,7 +106,33 @@ const shade = (i: number) => `color-mix(in srgb, var(--accent) ${[100, 65, 40, 8
 
 <figure class="room" data-room>
   <div class="room-stage">
-    <svg viewBox={viewBox} role="img" aria-label={t(lang, 'lab.room.label')}>
+    <div
+      class="room-3d"
+      data-room-3d
+      data-lab={JSON.stringify({
+        machines: machines.map((m, i) => ({ name: m.name, href: `#machine-${i}` })),
+        ams: {
+          tip: `AMS · ${t(lang, 'about.materials')}`,
+          href: '#filamenti',
+        },
+        labels: {
+          bookcase: t(lang, 'lab.room.bookcase'),
+          mosaic: t(lang, 'lab.room.mosaic'),
+          guitar: t(lang, 'lab.room.guitar'),
+          lamp: t(lang, 'lab.room.lamp'),
+        },
+        lang,
+        steps: (['overview', 'printer', 'ams', 'desk', 'wall', 'door', 'explore'] as const).map((k) => ({
+          key: k,
+          title: t(lang, `lab.tour.${k}.t`),
+          text: t(lang, `lab.tour.${k}.p`),
+          href: k === 'printer' && machines.length ? '#machine-0' : k === 'ams' ? '#filamenti' : undefined,
+        })),
+        open: t(lang, 'lab.tour.open'),
+      })}
+    >
+    </div>
+    <svg class="room-svg" viewBox={viewBox} role="img" aria-label={t(lang, 'lab.room.label')}>
       <!-- Pareti e pavimento -->
       <polygon class="r-wall r-wall-left" points={wallLeft} />
       <polygon class="r-wall r-wall-back" points={wallBack} />
@@ -177,11 +204,67 @@ const shade = (i: number) => `color-mix(in srgb, var(--accent) ${[100, 65, 40, 8
       }
     </svg>
     <p class="room-tip" data-room-tip hidden></p>
+    <!-- Tour guidato dallo scroll (visibile solo con la versione 3D) -->
+    <div class="room-loader" aria-hidden="true">
+      <span class="room-loader-logo"><Monogram size={58} label="" /></span>
+      <span class="room-loader-text">{t(lang, 'lab.tour.loading')}</span>
+      <span class="room-loader-bar"><span></span></span>
+    </div>
+    <div class="tour-ui" data-tour-ui hidden>
+      <div class="tour-caption" data-tour-caption aria-live="polite">
+        <span class="tour-count" data-tour-count></span>
+        <h3 data-tour-title></h3>
+        <p data-tour-text></p>
+        <a class="tour-link" data-tour-link hidden></a>
+      </div>
+      <div class="tour-tools">
+        <button type="button" class="tour-btn" data-tour-light data-day={t(lang, 'lab.tour.day')} data-night={t(lang, 'lab.tour.night')}>
+          {t(lang, 'lab.tour.night')}
+        </button>
+        <button type="button" class="tour-btn" data-tour-skip>{t(lang, 'lab.tour.skip')} ↓</button>
+      </div>
+      <div class="tour-progress" aria-hidden="true"><span data-tour-bar></span></div>
+    </div>
   </div>
-  <figcaption class="muted small">{t(lang, 'lab.room.hint')}</figcaption>
+  <figcaption class="muted small" data-hint3d={t(lang, 'lab.room.hint3d')}>{t(lang, 'lab.room.hint')}</figcaption>
 </figure>
 
 <script>
+  // Versione 3D realistica: si carica solo se il browser supporta WebGL.
+  // Altrimenti resta il disegno isometrico qui sopra.
+  const supportsWebGL = () => {
+    try {
+      const c = document.createElement('canvas');
+      return !!(c.getContext('webgl2') || c.getContext('webgl'));
+    } catch {
+      return false;
+    }
+  };
+  document.querySelectorAll<HTMLElement>('[data-room-3d]').forEach((host) => {
+    if (!supportsWebGL()) return;
+    const room = host.closest<HTMLElement>('[data-room]')!;
+    const load = async () => {
+      room.classList.add('loading-3d');
+      try {
+        const { mountLab3D } = await import('../scripts/lab3d');
+        mountLab3D(host, JSON.parse(host.dataset.lab ?? '{}'));
+        room.classList.add('has-3d');
+        const cap = room.querySelector<HTMLElement>('figcaption');
+        if (cap?.dataset.hint3d) cap.textContent = cap.dataset.hint3d;
+      } catch (err) {
+        console.warn('Stanza 3D non disponibile, resta il disegno', err);
+      }
+    };
+    // carica three.js solo quando la stanza sta per entrare nello schermo
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) {
+        io.disconnect();
+        load();
+      }
+    }, { rootMargin: '200px' });
+    io.observe(room);
+  });
+
   document.querySelectorAll<HTMLElement>('[data-room]').forEach((room) => {
     // Gli oggetti entrano nella stanza uno alla volta quando la stanza si vede
     const enter = () => room.classList.add('in');

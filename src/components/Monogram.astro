@@ -1,0 +1,37 @@
+---
+// Monogramma Carpi Lab (brand identity "disegno tecnico"): la C forata come una bobina,
+// la L inclinata, la coda di filamento e, se richieste, le linee d'asse a tratto-punto.
+// I colori vengono dalle variabili CSS, così funziona su ogni sfondo:
+//   --logo-fg  = colore del segno (Blu cianografia su chiaro, bianco su blu)
+//   --logo-cut = colore dello sfondo, usato per i fori e per staccare la L dalla C
+// Regole d'uso: non deformarlo, non ruotarlo, non cambiarne i colori.
+interface Props {
+  size?: number; // larghezza in px
+  class?: string;
+  label?: string; // testo alternativo; vuoto = decorativo
+  axes?: boolean; // linee d'asse a tratto-punto
+}
+const { size = 48, class: cls = '', label = 'Carpi Lab', axes = false } = Astro.props;
+---
+
+<svg
+  class={`monogram ${cls}`}
+  viewBox="0 0 200 200"
+  width={size}
+  height={size}
+  role={label ? 'img' : undefined}
+  aria-label={label || undefined}
+  aria-hidden={label ? undefined : 'true'}
+>
+  {axes && <path class="mg-axes" d="M100 12 V188 M12 100 H192" fill="none" stroke-width="2.4" stroke-dasharray="16 5 3 5"></path>}
+  <path class="mg-fg-stroke" d="M155.2 56.9 A70 70 0 1 0 155.2 143.1" fill="none" stroke-width="15" stroke-linecap="round"></path>
+  <circle class="mg-cut-fill" cx="70.4" cy="163.4" r="3.8"></circle>
+  <circle class="mg-cut-fill" cx="36.6" cy="129.6" r="3.8"></circle>
+  <circle class="mg-cut-fill" cx="36.6" cy="70.4" r="3.8"></circle>
+  <circle class="mg-cut-fill" cx="70.4" cy="36.6" r="3.8"></circle>
+  <path class="mg-fg-stroke" d="M157 148 C 170 162, 172 184, 194 186" fill="none" stroke-width="3.5" stroke-linecap="round"></path>
+  <g transform="matrix(1 0 -0.268 1 35.4 0)">
+    <path class="mg-cut-stroke" d="M90 70 V132 H128" fill="none" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"></path>
+    <path class="mg-fg-stroke" d="M90 70 V132 H128" fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path>
+  </g>
+</svg>

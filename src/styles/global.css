@@ -842,7 +842,7 @@ nav a { white-space: nowrap; }
 @media (max-width: 560px) { nav ul { gap: 0.45rem; } nav a { font-size: 0.82rem; } }
 
 /* =====================================================================
-   Laboratorio: la stanza isometrica e il diario
+   Laboratorio: la stanza isometrica
    ===================================================================== */
 .room { margin: 0; display: grid; gap: 0.6rem; }
 .room-stage {
@@ -905,10 +905,529 @@ nav a { white-space: nowrap; }
 }
 .room-tip[hidden] { display: none; }
 
-/* Diario */
-.diary-empty {
-  display: grid; justify-items: center; gap: 0.5rem; text-align: center; padding: 2.2rem 1.2rem;
-  border: 1.5px dashed var(--border); border-radius: var(--radius); color: var(--muted);
+
+
+/* Stanza 3D */
+.room-3d { display: none; }
+.room.has-3d .room-stage { padding: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 6%, var(--surface)), var(--surface)); }
+.room.has-3d .room-3d { display: block; }
+.room.has-3d .room-svg { display: none; }
+.room-3d canvas { display: block; touch-action: none; cursor: grab; opacity: 0; transition: opacity 0.8s var(--ease); }
+.room-3d.ready canvas { opacity: 1; }
+.room-3d canvas:active { cursor: grabbing; }
+.room.has-3d .room-tip { transform: translate(-50%, calc(-100% - 14px)); }
+
+/* =====================================================================
+   Stanza 3D: tour guidato dallo scroll (stile "esperienza immersiva")
+   ===================================================================== */
+/* La figura diventa alta: mentre la scorri, la stanza resta ferma sullo schermo */
+.room.has-3d.tour { height: 620vh; margin-inline: calc(50% - 50vw); width: 100vw; }
+.room.has-3d.tour .room-stage {
+  position: sticky; top: 68px; height: calc(100svh - 84px); margin-inline: 16px;
+  border-radius: var(--radius); overflow: hidden;
 }
-.diary-empty p { margin: 0; max-width: 42ch; }
-.diary-empty-icon { font-size: 2rem; }
+.room.has-3d.tour .room-3d, .room.has-3d.tour .room-3d canvas { height: 100%; }
+.room.has-3d.tour > figcaption { position: sticky; top: calc(100svh - 40px); margin-inline: 16px; opacity: 0; transition: opacity 0.4s; }
+.room.has-3d.tour.exploring > figcaption { opacity: 1; }
+.room.tour:not(.exploring) .room-3d canvas { touch-action: pan-y; cursor: default; }
+
+/* Didascalia grande in basso a sinistra, contatore e barra di avanzamento */
+.tour-ui[hidden] { display: none; }
+.tour-ui { position: absolute; inset: 0; pointer-events: none; }
+.tour-caption {
+  position: absolute; left: clamp(16px, 4vw, 48px); bottom: clamp(24px, 6vh, 64px); max-width: min(520px, calc(100% - 32px));
+  color: #fff; text-shadow: 0 2px 18px rgb(0 0 0 / 0.45); pointer-events: auto;
+}
+.tour-caption > * { opacity: 0; transform: translateY(14px); }
+.tour-caption.in > * { opacity: 1; transform: none; transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+.tour-caption.in > :nth-child(2) { transition-delay: 0.06s; }
+.tour-caption.in > :nth-child(3) { transition-delay: 0.12s; }
+.tour-caption.in > :nth-child(4) { transition-delay: 0.18s; }
+.tour-count { display: block; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.12em; opacity: 0.85; }
+.tour-caption h3 { margin: 0.2rem 0 0.4rem; font-size: clamp(2rem, 6vw, 4.2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.tour-caption p { margin: 0; font-size: clamp(0.95rem, 1.6vw, 1.1rem); max-width: 42ch; }
+.tour-link {
+  display: inline-block; margin-top: 0.9rem; padding: 0.5rem 1.1rem; border-radius: 980px;
+  background: #fff; color: #111; font-weight: 600; text-decoration: none; text-shadow: none;
+  transition: transform 0.2s var(--ease);
+}
+.tour-link:hover { transform: scale(1.04); }
+.tour-link[hidden] { display: none; }
+.tour-tools { position: absolute; top: 14px; right: 14px; display: flex; gap: 0.5rem; pointer-events: auto; }
+.tour-btn {
+  font: inherit; font-size: 0.85rem; font-weight: 500; cursor: pointer; padding: 0.45rem 0.95rem; border-radius: 980px;
+  border: 1px solid rgb(255 255 255 / 0.5); background: rgb(20 20 24 / 0.45); color: #fff; backdrop-filter: blur(8px);
+  transition: background 0.2s, transform 0.2s var(--ease);
+}
+.tour-btn:hover { transform: scale(1.04); background: rgb(20 20 24 / 0.65); }
+.tour-btn.on { background: #fff; color: #111; }
+.tour-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgb(255 255 255 / 0.25); }
+.tour-progress span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+.room.exploring .tour-caption { opacity: 0.0; pointer-events: none; transition: opacity 0.4s; }
+.room.exploring .tour-skip, .room.exploring [data-tour-skip] { display: none; }
+/* Il fondo dietro la stanza: scuro, così le scritte bianche si leggono */
+.room.has-3d.tour .room-stage { background: radial-gradient(120% 90% at 50% 30%, #2b3246, #0f1117); }
+
+/* Schermata di caricamento con il logo */
+.room-loader { display: none; }
+.room.loading-3d:not(.has-3d) .room-loader, .room.has-3d .room-3d:not(.ready) ~ .room-loader {
+  display: grid; place-items: center; align-content: center; gap: 0.8rem;
+  position: absolute; inset: 0; z-index: 3; background: #0f1117; color: #fff;
+}
+.room-loader-logo {
+  display: grid; place-items: center; width: 72px; height: 72px; border-radius: 20px;
+  background: var(--accent); font-weight: 800; font-size: 1.6rem; animation: loader-pulse 1.4s var(--ease) infinite;
+}
+.room-loader-text { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
+.room-loader-bar { width: 140px; height: 3px; border-radius: 3px; background: rgb(255 255 255 / 0.2); overflow: hidden; }
+.room-loader-bar span { display: block; height: 100%; width: 40%; background: #fff; animation: loader-bar 1.1s ease-in-out infinite; }
+@keyframes loader-pulse { 50% { transform: scale(1.08); } }
+@keyframes loader-bar { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+.room-stage { position: relative; }
+@media (max-width: 560px) {
+  .tour-tools { top: 10px; right: 10px; }
+  .tour-btn { padding: 0.35rem 0.75rem; font-size: 0.78rem; }
+}
+
+/* Pulsante del suono del clic */
+.sound-toggle .icon-sound-off { display: none; }
+.sound-toggle.muted .icon-sound-on { display: none; }
+.sound-toggle.muted .icon-sound-off { display: block; }
+.sound-toggle.muted { color: var(--muted); }
+@media (max-width: 560px) {
+  nav ul { gap: 0.35rem; }
+  nav a { font-size: 0.78rem; }
+  .theme-toggle { width: 26px; height: 26px; }
+  .theme-toggle svg { width: 15px; height: 15px; }
+  .lang-switch { padding: 0.08rem 0.4rem; font-size: 0.72rem; }
+}
+
+/* =====================================================================
+   BRAND IDENTITY CARPI LAB
+   Colori: Blu Carpi #2350A8 · Inchiostro #13204A · Azzurro pillola #C9D6F2
+           Rosso bobina #B8352B (accento, max 10%) · Ghiaccio #F3F6FC · Bianco
+   Font:   Fredoka (titoli, logo, numeri) · Nunito (testi)
+   Elementi: filo di filamento, pillole inclinate a −14°, pattern del monogramma
+   ===================================================================== */
+:root {
+  --brand-blue: #2350A8;
+  --brand-ink: #13204A;
+  --brand-pill: #C9D6F2;
+  --brand-red: #B8352B;
+  --brand-ice: #F3F6FC;
+  --bg: var(--brand-ice);
+  --surface: #ffffff;
+  --text: var(--brand-ink);
+  --muted: #4A5578;
+  --border: #DDE3F0;
+  --accent: var(--brand-blue);
+  --accent-text: #ffffff;
+  --accent-soft: #E3EAF8;
+  --pill: var(--brand-pill);
+  --red: var(--brand-red);
+  --ink: var(--brand-ink);
+  --tick: rgb(19 32 74 / 0.18);
+  --grid-line: rgb(35 80 168 / 0.06);
+  --font: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  --logo-fg: var(--brand-blue);
+  --logo-cut: var(--bg);
+  --soft: 0 1px 2px rgb(19 32 74 / 0.05), 0 10px 30px rgb(19 32 74 / 0.08);
+  --soft-hover: 0 2px 4px rgb(19 32 74 / 0.06), 0 20px 46px rgb(19 32 74 / 0.14);
+}
+/* Tema scuro del brand: fondo inchiostro, blu più chiaro per restare leggibile */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0C1330;
+    --surface: #141E44;
+    --text: #EEF2FB;
+    --muted: #A9B3CF;
+    --border: #26325E;
+    --accent: #86A6EE;
+    --accent-text: #0C1330;
+    --accent-soft: #1E2C5E;
+    --pill: #2A3D7A;
+    --red: #E06A5F;
+    --ink: #7D8AB5;
+    --tick: rgb(238 242 251 / 0.18);
+    --grid-line: rgb(134 166 238 / 0.07);
+    --logo-fg: #ffffff;
+    --soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 30px rgb(0 0 0 / 0.35);
+    --soft-hover: 0 2px 4px rgb(0 0 0 / 0.4), 0 20px 46px rgb(0 0 0 / 0.5);
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #0C1330;
+  --surface: #141E44;
+  --text: #EEF2FB;
+  --muted: #A9B3CF;
+  --border: #26325E;
+  --accent: #86A6EE;
+  --accent-text: #0C1330;
+  --accent-soft: #1E2C5E;
+  --pill: #2A3D7A;
+  --red: #E06A5F;
+  --ink: #7D8AB5;
+  --tick: rgb(238 242 251 / 0.18);
+  --grid-line: rgb(134 166 238 / 0.07);
+  --logo-fg: #ffffff;
+  --soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 30px rgb(0 0 0 / 0.35);
+  --soft-hover: 0 2px 4px rgb(0 0 0 / 0.4), 0 20px 46px rgb(0 0 0 / 0.5);
+}
+
+/* Monogramma: colori dalle variabili, così si adatta allo sfondo */
+.monogram { display: block; flex: none; overflow: visible; }
+.monogram .mg-fg-stroke { stroke: var(--logo-fg); }
+.monogram .mg-cut-fill { fill: var(--logo-cut); }
+.monogram .mg-cut-stroke { stroke: var(--logo-cut); }
+
+/* Tipografia del brand */
+body { font-family: var(--font); background-image: none; }
+h1, h2, h3, .brand-name, .eyebrow, .step-phase, .card-meta, .tour-caption h3, .material-name, .specs h2, .buybox h2 {
+  font-family: var(--font-display);
+}
+h1 { font-weight: 700; letter-spacing: -0.01em; }
+h2, h3 { font-weight: 700; letter-spacing: 0; }
+.eyebrow, .step-phase, .card-meta, .specs h3 { font-weight: 500; letter-spacing: 0.12em; }
+.section > h2, .project-main > section > h2, .about > h2, .lab > h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
+/* titoli di sezione: pillola a −14° al posto della linea */
+.section > h2::before, .project-main > section > h2::before, .about > h2::before, .lab > h2::before {
+  display: block; content: ''; width: 34px; height: 13px; border-radius: 980px; background: var(--accent);
+  transform: rotate(-14deg); flex: none;
+}
+.section > h2::after, .project-main > section > h2::after, .about > h2::after, .lab > h2::after { background: var(--border); }
+.btn, .chip-btn, .share-btn, .tour-btn, .tour-link { font-family: var(--font); font-weight: 700; }
+
+/* Intestazione: monogramma + "Carpi Lab" */
+.site-header { --logo-cut: color-mix(in srgb, var(--bg) 88%, transparent); }
+.brand { gap: 0.55rem; }
+.brand-logo { width: 44px; height: auto; transition: transform 0.4s var(--ease); }
+.brand:hover .brand-logo { transform: translateY(-2px); }
+.brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: 0; text-transform: none; }
+
+/* Hero: monogramma, scritta CARPI LAB con le lettere che "ballano" come nel logo orizzontale,
+   filo di filamento e pillole inclinate */
+.hero { background: var(--bg); background-image: none; border-bottom: 0; padding-block: 4.5rem 3.5rem; }
+.hero::before { display: none; }
+.hero-inner { position: relative; z-index: 1; }
+.hero-logo { width: clamp(84px, 12vw, 120px); height: auto; margin-bottom: 0.6rem; }
+.wordmark { margin: 0.1em 0 0; font-size: clamp(3rem, 11vw, 6.4rem); line-height: 1; color: var(--accent); white-space: nowrap; }
+.wordmark .layers { display: inline-flex; gap: 0.32em; align-items: baseline; }
+.wm-word { display: inline-flex; }
+.wm-bold { font-weight: 700; }
+.wm-medium { font-weight: 500; }
+.wm-l { display: inline-block; transition: transform 0.35s var(--ease); }
+.wm-0 { transform: rotate(-8deg); }
+.wm-1 { transform: translateY(-0.075em) rotate(6deg); }
+.wm-2 { transform: translateY(0.03em) rotate(-5deg); }
+.wm-3 { transform: translateY(-0.06em) rotate(7deg); }
+.wm-4 { transform: translateY(0.015em) rotate(-6deg); }
+.wm-5 { transform: translateY(-0.045em) rotate(8deg); }
+.wm-6 { transform: translateY(0.03em) rotate(-7deg); }
+.wm-7 { transform: translateY(-0.06em) rotate(6deg); }
+.wordmark:hover .wm-l { transform: translateY(-0.08em) rotate(0deg); }
+.js .print-title.wordmark::after { left: 0; right: 0; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+.hero-filament { display: block; width: min(280px, 60%); height: auto; margin: 0.4rem 0 0.2rem; }
+.hero-filament path { stroke: var(--accent); stroke-dasharray: 420; stroke-dashoffset: 420; }
+.js .hero-filament path { animation: filament-draw 1.6s var(--ease) 1.4s forwards; }
+html:not(.js) .hero-filament path { stroke-dashoffset: 0; }
+@keyframes filament-draw { to { stroke-dashoffset: 0; } }
+.hero-pills { position: absolute; right: max(16px, calc(50% - 560px)); top: 50%; width: min(42vw, 420px); height: 320px; transform: translateY(-50%); pointer-events: none; z-index: 0; }
+.pill { position: absolute; width: 46%; height: 17%; border-radius: 980px; transform: rotate(-14deg); }
+.pill-soft { background: var(--pill); }
+.pill-blue { background: var(--accent); }
+.pill-red { background: var(--red); }
+.pill:nth-child(1) { left: 0; top: 4%; }
+.pill:nth-child(2) { left: 48%; top: 0; }
+.pill:nth-child(3) { left: 14%; top: 36%; }
+.pill:nth-child(4) { left: 54%; top: 40%; }
+.pill:nth-child(5) { left: 32%; top: 70%; }
+.js .pill { opacity: 0; animation: pill-in 0.8s var(--ease) forwards; }
+.js .pill:nth-child(1) { animation-delay: 0.3s; }
+.js .pill:nth-child(2) { animation-delay: 0.42s; }
+.js .pill:nth-child(3) { animation-delay: 0.54s; }
+.js .pill:nth-child(4) { animation-delay: 0.66s; }
+.js .pill:nth-child(5) { animation-delay: 0.78s; }
+@keyframes pill-in { from { opacity: 0; transform: translate(30px, -12px) rotate(-14deg); } to { opacity: 1; transform: rotate(-14deg); } }
+@media (max-width: 860px) {
+  .hero-pills { opacity: 0.35; width: 70vw; right: -10vw; }
+}
+/* resti dello stile "tavola tecnica" che non servono più */
+.hero-sheet::before, .hero-sheet::after, .corner-b, .dim-line, .title-block { display: none !important; }
+
+/* Fasi del processo in home: pillole del brand */
+.process-strip span { font-family: var(--font); font-weight: 700; border-color: var(--border); background: var(--surface); }
+.process-strip span.active, .process-strip span:hover { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+
+/* Card: badge e codici con il colore del brand */
+.card-code { font-family: var(--font-display); color: var(--accent); }
+.chips li { background: var(--accent-soft); color: var(--text); }
+
+/* Piè di pagina con il monogramma e il pattern del brand */
+.site-footer {
+  position: relative; overflow: hidden; font-family: var(--font); background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.footer-brand { display: flex; align-items: center; gap: 0.6rem; }
+.site-footer { --logo-cut: var(--surface); }
+
+/* Stanza 3D: fondo e caricamento con i colori del brand */
+.room.has-3d.tour .room-stage { background: radial-gradient(120% 90% at 50% 30%, #23366e, #13204A); }
+.room-loader { --logo-fg: #ffffff; --logo-cut: var(--brand-blue); }
+.room.loading-3d:not(.has-3d) .room-loader, .room.has-3d .room-3d:not(.ready) ~ .room-loader { background: var(--brand-ink); }
+.room-loader-logo { width: 96px; height: 96px; border-radius: 26px; background: var(--brand-blue); }
+.room-loader-logo .monogram { width: 66px; height: auto; }
+.room-loader-text { font-family: var(--font-display); }
+.tour-progress span { background: var(--brand-pill); }
+/* pillole decorative: solo dove c'è spazio accanto al testo */
+@media (max-width: 1100px) {
+  .hero-pills { width: 34vw; height: 240px; top: 30%; opacity: 0.55; }
+}
+@media (max-width: 860px) {
+  .hero-pills { top: 14px; right: -6vw; width: 46vw; height: 150px; transform: none; opacity: 0.4; }
+}
+
+/* =====================================================================
+   BRAND IDENTITY CARPI LAB — "DISEGNO TECNICO / CIANOGRAFIA"
+   (sostituisce l'identità precedente; le regole qui sotto vincono su quelle sopra)
+   Colori: Blu cianografia #2350A8 · Bianco tratto #FFFFFF · Azzurro griglia #8FB0E8
+           Carta da lucido #F4F1E8 · Grafite #1B1F2A · Rosso revisione #D2412F (max 5%)
+   Font:   osifont (ISO 3098), sostituito per ora da B612 / B612 Mono
+   Elementi: griglia 20 px, filo di filamento, linee d'asse tratto-punto, quote rosse, cartiglio
+   Forme: spigoli vivi, bordi grafite 1,5 px
+   ===================================================================== */
+:root {
+  --bp-blue: #2350A8;
+  --bp-grid: #8FB0E8;
+  --bp-paper: #F4F1E8;
+  --bp-graphite: #1B1F2A;
+  --bp-red: #D2412F;
+  --bg: var(--bp-paper);
+  --surface: #ffffff;
+  --text: var(--bp-graphite);
+  --muted: #5A6070;
+  --border: var(--bp-graphite);
+  --hairline: rgb(27 31 42 / 0.18);
+  --accent: var(--bp-blue);
+  --accent-text: #ffffff;
+  --accent-soft: #E4EBF8;
+  --pill: var(--bp-grid);
+  --red: var(--bp-red);
+  --ink: var(--bp-graphite);
+  --tick: rgb(27 31 42 / 0.3);
+  --grid-color: rgb(35 80 168 / 0.07);
+  --font: 'osifont', 'B612', system-ui, sans-serif;
+  --font-display: 'osifont', 'B612', system-ui, sans-serif;
+  --mono: 'osifont', 'B612 Mono', ui-monospace, monospace;
+  --logo-fg: var(--bp-blue);
+  --logo-cut: var(--bg);
+  --radius: 0px;
+  --soft: none;
+  --soft-hover: 4px 4px 0 var(--accent);
+}
+/* Tema scuro = la cianografia: fondo blu, tratto bianco, griglia azzurra */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: var(--bp-blue);
+    --surface: #1F4896;
+    --text: #ffffff;
+    --muted: #D3DEF5;
+    --border: rgb(255 255 255 / 0.85);
+    --hairline: rgb(255 255 255 / 0.25);
+    --accent: #ffffff;
+    --accent-text: var(--bp-blue);
+    --accent-soft: rgb(255 255 255 / 0.12);
+    --pill: var(--bp-grid);
+    --red: #FF9C8C;
+    --ink: #ffffff;
+    --tick: rgb(255 255 255 / 0.4);
+    --grid-color: rgb(255 255 255 / 0.09);
+    --logo-fg: #ffffff;
+    --soft-hover: 4px 4px 0 var(--bp-grid);
+  }
+}
+:root[data-theme='dark'] {
+  --bg: var(--bp-blue);
+  --surface: #1F4896;
+  --text: #ffffff;
+  --muted: #D3DEF5;
+  --border: rgb(255 255 255 / 0.85);
+  --hairline: rgb(255 255 255 / 0.25);
+  --accent: #ffffff;
+  --accent-text: var(--bp-blue);
+  --accent-soft: rgb(255 255 255 / 0.12);
+  --pill: var(--bp-grid);
+  --red: #FF9C8C;
+  --ink: #ffffff;
+  --tick: rgb(255 255 255 / 0.4);
+  --grid-color: rgb(255 255 255 / 0.09);
+  --logo-fg: #ffffff;
+  --soft-hover: 4px 4px 0 var(--bp-grid);
+}
+
+/* Fondo: carta da lucido (o blu) con la griglia da 20 px */
+body {
+  font-family: var(--font);
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid-color) 1px, transparent 1px), linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.monogram .mg-axes { stroke: var(--logo-fg); opacity: 0.75; }
+.wordmark-svg { display: block; overflow: visible; }
+.wordmark-svg .wm-stroke { stroke: var(--logo-fg); }
+
+/* Tipografia: titoli in grassetto corsivo maiuscolo, dati in mono */
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; font-style: italic; text-transform: uppercase; letter-spacing: 0; }
+h1 { font-size: clamp(1.9rem, 4.6vw, 3.2rem); }
+.lead { font-family: var(--font); }
+.eyebrow, .step-phase, .card-meta, .specs h3, .specs dt, .filter-label, .filter-count, .tour-count, .back,
+.request-form label > span, .sort-box span, .delivery legend, .card-more, .chips li, .badge, .process-strip span, .room-loader-text {
+  font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.1em; font-style: normal;
+}
+.eyebrow, .step-phase { color: var(--accent); font-weight: 400; font-size: 0.78rem; }
+.card-meta { font-size: 0.72rem; }
+.specs dd, .card-code { font-family: var(--mono); }
+.material-name { font-family: var(--font-display); font-style: italic; text-transform: uppercase; }
+.tour-caption h3 { font-style: italic; text-transform: uppercase; }
+
+/* Titoli di sezione: grassetto corsivo + linea d'asse tratto-punto */
+.section > h2, .project-main > section > h2, .about > h2, .lab > h2 { font-style: italic; text-transform: uppercase; font-size: 1.45rem; }
+.section > h2::before, .project-main > section > h2::before, .about > h2::before, .lab > h2::before {
+  display: block; content: ''; width: 12px; height: 12px; border-radius: 0; transform: none; background: var(--red);
+}
+.section > h2::after, .project-main > section > h2::after, .about > h2::after, .lab > h2::after {
+  height: 2px; background: repeating-linear-gradient(90deg, var(--tick) 0 16px, transparent 16px 21px, var(--tick) 21px 24px, transparent 24px 29px);
+}
+
+/* Spigoli vivi e bordi grafite ovunque (prima erano arrotondati) */
+.btn, .chip-btn, .share-btn, .lang-switch, .copy-email-btn, .about-socials a, .theme-toggle, .to-top, .tour-btn, .tour-link,
+.card, .card-media, .specs, .buybox, .machine, .material, .project-cover-link, .project-cover, .gallery a, .gallery img, .zoomable, .step img,
+.chips li, .badge, .process-strip span, .request-form input, .request-form textarea, .qty, .qty button, .segmented, .segmented span,
+.search-box input, .sort-box select, .room-stage, .room.has-3d.tour .room-stage, .no-results, .request-ready, .draft-banner, .room-tip,
+.title-block, .lightbox button, .lightbox-stage img, .room-loader-logo, .read-progress, .brand-mark, .request-ways .btn, .diary-empty, :focus-visible {
+  border-radius: 0 !important;
+}
+.card, .specs, .buybox, .machine, .material, .no-results { border: 1.5px solid var(--border); box-shadow: none; }
+.card:hover, .material:hover { box-shadow: var(--soft-hover); border-color: var(--border); }
+.js .card.reveal.visible:hover, .card:hover { transform: translate(-3px, -3px); }
+.card-media { border-bottom: 1.5px solid var(--border); }
+.card-code { color: var(--red); }
+.project-cover-link { border: 1.5px solid var(--border); box-shadow: 6px 6px 0 var(--accent); }
+.gallery a, .zoomable { border: 1.5px solid var(--border); box-shadow: none; }
+.specs h2, .buybox h2 { font-style: italic; text-transform: uppercase; }
+.specs dt, .specs dd { border-bottom: 1px dashed var(--hairline); }
+.chips li { background: var(--accent-soft); border: 1px solid var(--hairline); font-size: 0.7rem; }
+.badge { border: 1.5px solid var(--border); box-shadow: none; }
+
+/* Pulsanti: rettangoli netti, pieno blu o contorno grafite */
+.btn { border: 1.5px solid var(--border); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; font-weight: 700; }
+.btn-primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.btn-secondary { background: var(--surface); color: var(--text); }
+.btn:hover, .btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--border); filter: none; }
+.btn-secondary:hover { color: var(--text); border-color: var(--border); }
+.btn:active { transform: none; box-shadow: none; }
+.chip-btn, .share-btn, .copy-email-btn, .about-socials a, .lang-switch, .tour-btn { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; border: 1.5px solid var(--border); }
+.chip-btn[aria-pressed='true'] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.theme-toggle { border: 1.5px solid var(--border); }
+.process-strip span { background: var(--surface); border: 1.5px solid var(--border); color: var(--text); font-size: 0.72rem; }
+.process-strip span.active, .process-strip span:hover { background: var(--accent); color: var(--accent-text); border-color: var(--accent); box-shadow: none; }
+.process-strip li + li::before { content: ''; width: 14px; height: 1.5px; background: var(--red); }
+
+/* Intestazione: monogramma + scritta a tratto unico */
+.site-header { --logo-cut: var(--bg); background: color-mix(in srgb, var(--bg) 92%, transparent); border-bottom: 1.5px solid var(--border); }
+.brand { gap: 0.6rem; align-items: center; }
+.brand-logo { width: 40px; height: 40px; }
+.brand-wordmark { width: 128px; height: auto; }
+.brand-name { display: none; }
+nav a { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.82rem; }
+
+/* Home: tavola in cianografia */
+.hero.blueprint {
+  --logo-fg: #ffffff; --logo-cut: var(--bp-blue);
+  background-color: var(--bp-blue);
+  background-image: linear-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.09) 1px, transparent 1px);
+  background-size: 20px 20px; color: #ffffff; padding-block: 4rem 3.5rem; border-bottom: 1.5px solid var(--bp-graphite);
+}
+.hero.blueprint .hero-inner { display: grid; grid-template-columns: auto 1fr; gap: 2.5rem 3rem; align-items: center; position: relative; }
+.hero.blueprint .eyebrow { color: var(--bp-grid); }
+.hero.blueprint .lead { color: #E3EAF8; max-width: 52ch; }
+.hero-title { margin: 0.3rem 0 0; }
+.hero-wordmark { width: min(560px, 100%); height: auto; }
+.js .hero-wordmark .wm-stroke { stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw-stroke 1.4s var(--ease) forwards; }
+.js .hero-wordmark .wm-stroke:nth-child(2) { animation-delay: 0.08s; }
+.js .hero-wordmark .wm-stroke:nth-child(3) { animation-delay: 0.16s; }
+.js .hero-wordmark .wm-stroke:nth-child(4) { animation-delay: 0.24s; }
+.js .hero-wordmark .wm-stroke:nth-child(5) { animation-delay: 0.32s; }
+.js .hero-wordmark .wm-stroke:nth-child(6) { animation-delay: 0.4s; }
+.js .hero-wordmark .wm-stroke:nth-child(7) { animation-delay: 0.48s; }
+.js .hero-wordmark .wm-stroke:nth-child(8) { animation-delay: 0.56s; }
+@keyframes draw-stroke { to { stroke-dashoffset: 0; } }
+.hero-logo { width: clamp(120px, 18vw, 190px); height: auto; }
+.js .hero-logo .mg-axes { stroke-dasharray: 16 5 3 5; animation: axes-in 1.2s ease 0.2s both; }
+@keyframes axes-in { from { opacity: 0; } to { opacity: 0.75; } }
+.hero.blueprint .hero-filament path { stroke: #ffffff; }
+.hero.blueprint .btn-primary { background: #ffffff; color: var(--bp-blue); border-color: #ffffff; }
+.hero.blueprint .btn-secondary { background: transparent; color: #ffffff; border-color: #ffffff; }
+.hero.blueprint .btn:hover { box-shadow: 4px 4px 0 var(--bp-grid); }
+.hero.blueprint .process-strip span { background: transparent; color: #ffffff; border-color: rgb(255 255 255 / 0.85); }
+.hero.blueprint .process-strip span.active, .hero.blueprint .process-strip span:hover { background: #ffffff; color: var(--bp-blue); }
+.hero.blueprint .process-strip li + li::before { background: #FF9C8C; }
+.hero-pills, .hero::before { display: none !important; }
+.hero-cartiglio { grid-column: 1 / -1; justify-self: end; }
+@media (max-width: 760px) {
+  .hero.blueprint .hero-inner { grid-template-columns: 1fr; }
+  .hero-mark { justify-self: start; }
+  .hero-logo { width: 110px; }
+  .hero-cartiglio { justify-self: stretch; }
+}
+
+/* Cartiglio: il riquadro dati del disegno (home e piè di pagina) */
+.cartiglio {
+  display: grid; grid-template-columns: repeat(3, auto); width: max-content; max-width: 100%;
+  background: var(--surface); color: var(--text); border: 2px solid var(--border);
+  font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em;
+  --logo-fg: var(--bp-blue); --logo-cut: var(--surface);
+}
+.cartiglio > div { padding: 0.45rem 0.8rem; border-left: 1.5px solid var(--border); border-top: 1.5px solid var(--border); }
+.cartiglio > div b { display: block; font-size: 0.6rem; font-weight: 400; color: var(--muted); }
+.cartiglio .cg-title { grid-column: 1 / -1; border-left: 0; border-top: 0; display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 0.85rem; }
+.cartiglio .cg-title + div { border-left: 0; }
+.hero.blueprint .cartiglio { background: #ffffff; color: var(--bp-graphite); border-color: var(--bp-graphite); }
+.hero.blueprint .cartiglio > div { border-color: var(--bp-graphite); }
+.hero.blueprint .cartiglio > div b { color: #5A6070; }
+
+/* Piè di pagina */
+.site-footer { background: transparent; border-top: 1.5px solid var(--border); --logo-cut: var(--surface); }
+.footer-inner { align-items: center; }
+.footer-cartiglio { grid-template-columns: auto auto; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .cartiglio { --logo-fg: #ffffff; } }
+:root[data-theme='dark'] .cartiglio { --logo-fg: #ffffff; }
+.hero.blueprint .cartiglio { --logo-fg: var(--bp-blue); --logo-cut: #ffffff; }
+
+/* Stanza 3D: fondo cianografia con la griglia */
+.room.has-3d.tour .room-stage {
+  background-color: var(--bp-blue);
+  background-image: linear-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.09) 1px, transparent 1px);
+  background-size: 20px 20px; border: 1.5px solid var(--bp-graphite);
+}
+.room-loader { --logo-fg: #ffffff; --logo-cut: var(--bp-blue); }
+.room.loading-3d:not(.has-3d) .room-loader, .room.has-3d .room-3d:not(.ready) ~ .room-loader {
+  background-color: var(--bp-blue);
+  background-image: linear-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.room-loader-logo { background: transparent; border: 2px solid #ffffff; }
+.tour-progress span { background: #ffffff; }
+.tour-caption h3 { font-family: var(--font-display); }
+.tour-link { background: #ffffff; color: var(--bp-blue); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
+.read-progress { background: var(--red); }
+::selection { background: var(--bp-blue); color: #ffffff; }
+/* Menu su telefono con le scritte tecniche: più compatto e, se serve, su due righe */
+@media (max-width: 560px) {
+  nav { width: 100%; }
+  nav ul { flex-wrap: wrap; justify-content: flex-start; gap: 0.35rem 0.6rem; }
+  nav a { font-size: 0.7rem; letter-spacing: 0.02em; }
+  .lang-switch { font-size: 0.66rem; padding: 0.1rem 0.35rem; letter-spacing: 0.02em; }
+  .brand-wordmark { width: 108px; }
+  .brand-logo { width: 34px; height: 34px; }
+}
