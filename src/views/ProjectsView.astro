@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { t, type Lang } from '../i18n/ui';
-import { getProjects, materialsOf } from '../lib/projects';
+import { getProjects, localize, materialsOf } from '../lib/projects';
 import { getCollection } from 'astro:content';
 
 interface Props {
@@ -12,6 +12,11 @@ const { lang } = Astro.props;
 const projects = await getProjects();
 const translations = await getCollection('projectsIt');
 const categories = [...new Set(projects.map((p) => p.data.category))].sort();
+// nome della categoria nella lingua della pagina (il valore del filtro resta quello originale)
+const categoryLabel = (c: string) => {
+  const pr = projects.find((p) => p.data.category === c);
+  return pr ? localize(pr, translations.find((x) => x.id === pr.id), lang).category : c;
+};
 const materials = [...new Set(projects.flatMap(materialsOf))].sort();
 ---
 
@@ -53,7 +58,7 @@ const materials = [...new Set(projects.flatMap(materialsOf))].sort();
                 </button>
                 {g.values.map((v) => (
                   <button type="button" class="chip-btn" data-value={v} aria-pressed="false">
-                    {v}
+                    {g.key === 'category' ? categoryLabel(v) : v}
                   </button>
                 ))}
               </div>

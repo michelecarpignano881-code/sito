@@ -24,6 +24,14 @@ process:
   - title: "La bomboniera finita"
     text: "Il modello è composto da due pezzi stampati, una scatola e un coperchio, che si incastrano per formare l'urna. Sono stampati entrambi in rosso. La scatola ha la fessura in alto. Il coperchio è il pannello con la citazione bianca e la linguetta per le dita: si sfila scorrendo lungo delle guide."
 postProcessing: "Solo etichette realizzate a mano. Nessun'altra finitura."
+# Dati mostrati in pagina, tradotti (i valori tecnici sono quelli di index.md)
+category: "regali"
+tags: [bomboniere, regalo, laurea, urna elettorale, salvadanaio]
+print:
+  printer: "Bambu Lab X1 Carbon con AMS"
+  colors: ["Rosso", "Bianco"]
+  filamentUsed: "404 g (intero profilo pubblicato, 7 piatti — più bomboniere)"
+  parts: "2 (scatola e coperchio)"
 ---
 
 Il modello è pubblicato su MakerWorld con il titolo "Graduation favor ballot box" (gennaio 2026).

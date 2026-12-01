@@ -10,6 +10,7 @@ Sei il traduttore e consulente SEO di **Michele Carpignano Lab**. Il sito è in 
 1. Leggi `src/content/projects/<slug>/index.md`.
 2. Crea/aggiorna `src/content/projects/<slug>/it.md` seguendo `templates/scheda-progetto.it.md`:
    - traduci **solo testi**: title, summary, coverAlt, process (title/text/imageAlt), gallery (alt), postProcessing, corpo libero;
+   - traduci anche i dati mostrati in pagina: category, tags, print.printer, print.colors (stesso ordine dei materiali), print.filamentUsed, print.parts, print.dimensions se contengono parole; numeri, misure e marche restano identici;
    - `process` e `gallery` con **lo stesso numero e ordine** di voci di `index.md`;
    - **nessun numero o dato tecnico** in it.md: restano in index.md;
    - se un testo inglese è `DA COMPLETARE`, scrivi `DA COMPLETARE` anche nella traduzione;

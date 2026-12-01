@@ -11,6 +11,13 @@ process:
     text: "Il ciondolo stampato, bianco con le scritte nere, appeso a una collana di perline."
     imageAlt: "Il ciondolo bianco finito, con le scritte nere, su una collana di perline nere e dorate."
 postProcessing: "Nessuna"
+# Dati mostrati in pagina, tradotti (i valori tecnici sono quelli di index.md)
+category: "gioielli"
+tags: [sanremo, "2026", gioielli, collana, ciondolo, regalo, festival musicale]
+print:
+  printer: "Bambu Lab X1 Carbon (AMS)"
+  colors: ["Nero", "Bianco"]
+  filamentUsed: "11 g (intero profilo pubblicato, 2 piatti: 2 g + 9 g di PLA)"
 ---
 
 Il ciondolo si può stampare in PLA o PETG. Il profilo di stampa pubblicato su MakerWorld usa due colori di PLA.

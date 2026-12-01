@@ -20,7 +20,7 @@ const text = localize(project, it, lang);
 const useIt = lang === 'it' && it && (it.body ?? '').replace(/<!--[\s\S]*?-->/g, '').trim() !== '';
 const { Content } = await render(useIt ? it! : project);
 
-const materials = d.print.materials
+const materials = text.print.materials
   .map((m) => [m.type, m.brand, m.color].filter((x) => !isMissing(x)).join(' · '))
   .filter(Boolean)
   .join(', ');
@@ -30,11 +30,11 @@ const designRows: [UIKey, string | undefined][] = [
   ['spec.designTime', d.design.designTime],
 ];
 const printRows: [UIKey, string | undefined][] = [
-  ['spec.printer', d.print.printer],
-  ['spec.materials', materials || (d.print.materials.length ? 'DA COMPLETARE' : undefined)],
-  ['spec.filamentUsed', d.print.filamentUsed],
-  ['spec.parts', d.print.parts],
-  ['spec.dimensions', d.print.dimensions],
+  ['spec.printer', text.print.printer],
+  ['spec.materials', materials || (text.print.materials.length ? 'DA COMPLETARE' : undefined)],
+  ['spec.filamentUsed', text.print.filamentUsed],
+  ['spec.parts', text.print.parts],
+  ['spec.dimensions', text.print.dimensions],
   ['spec.postProcessing', text.postProcessing],
 ];
 // Versioni grandi (1600 px) per la galleria a schermo intero
@@ -60,11 +60,11 @@ const visible = (rows: [UIKey, string | undefined][]) => rows.filter(([, v]) => 
 
     <header class="project-head">
       <p class="eyebrow">
-        {d.category} · {t(lang, `status.${d.status}`)} · <Val v={d.date} />
+        {text.category} · {t(lang, `status.${d.status}`)} · <Val v={d.date} />
       </p>
       <h1><Val v={text.title} /></h1>
       <p class="lead"><Val v={text.summary} /></p>
-      {d.tags.length > 0 && <ul class="chips">{d.tags.map((tag) => <li>{tag}</li>)}</ul>}
+      {text.tags.length > 0 && <ul class="chips">{text.tags.map((tag) => <li>{tag}</li>)}</ul>}
       <button type="button" class="share-btn" data-share data-title={text.title} data-done={t(lang, 'share.done')}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" /><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4" /></svg>
         <span>{t(lang, 'share.btn')}</span>

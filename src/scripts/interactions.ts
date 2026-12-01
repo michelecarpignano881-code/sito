@@ -137,15 +137,16 @@ if (strip.length && !reduceMotion) {
 /* ---------- Galleria a schermo intero ---------- */
 const lbLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]'));
 if (lbLinks.length) {
+  const it = document.documentElement.lang === 'it'; // etichette nella lingua della pagina
   const dlg = document.createElement('dialog');
   dlg.className = 'lightbox';
   dlg.innerHTML = `
     <div class="lightbox-stage">
       <span class="lb-count"></span>
       <img alt="" />
-      <button type="button" class="lb-close" aria-label="Close">✕</button>
-      <button type="button" class="lb-prev" aria-label="Previous">‹</button>
-      <button type="button" class="lb-next" aria-label="Next">›</button>
+      <button type="button" class="lb-close" aria-label="${it ? 'Chiudi' : 'Close'}">✕</button>
+      <button type="button" class="lb-prev" aria-label="${it ? 'Foto precedente' : 'Previous photo'}">‹</button>
+      <button type="button" class="lb-next" aria-label="${it ? 'Foto successiva' : 'Next photo'}">›</button>
     </div>
     <p class="lightbox-caption"></p>`;
   document.body.append(dlg);

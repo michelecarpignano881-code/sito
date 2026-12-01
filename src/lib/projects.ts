@@ -68,6 +68,15 @@ export function localize(p: Project, it: ProjectIt | undefined, lang: Lang) {
       imageAlt: pick(tr?.process?.[i]?.imageAlt, step.imageAlt),
     })),
     gallery: p.data.gallery.map((g, i) => ({ ...g, alt: pick(tr?.gallery?.[i]?.alt, g.alt) })),
+    category: pick(tr?.category, p.data.category),
+    tags: tr?.tags?.length ? tr.tags : p.data.tags,
+    print: {
+      printer: pick(tr?.print?.printer, p.data.print.printer),
+      filamentUsed: pick(tr?.print?.filamentUsed, p.data.print.filamentUsed),
+      parts: pick(tr?.print?.parts, p.data.print.parts),
+      dimensions: pick(tr?.print?.dimensions, p.data.print.dimensions),
+      materials: p.data.print.materials.map((m, i) => ({ ...m, color: pick(tr?.print?.colors?.[i], m.color) })),
+    },
   };
 }
 

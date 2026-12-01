@@ -22,7 +22,7 @@ const code = await projectCode(project);
   data-date={d.date}
   data-code={code ?? 'zz'}
   data-title={text.title.toLowerCase()}
-  data-search={[text.title, text.summary, d.category, ...d.tags, ...materials].join(' ').toLowerCase()}
+  data-search={[text.title, text.summary, text.category, d.category, ...text.tags, ...materials].join(' ').toLowerCase()}
 >
   <a href={localePath(lang, `/projects/${project.id}/`)} class="card-link">
     <div class="card-media">
@@ -40,7 +40,7 @@ const code = await projectCode(project);
     </div>
     <div class="card-body">
       <p class="card-meta">
-        <span>{d.category} · {t(lang, `status.${d.status}`)}</span>
+        <span>{text.category} · {t(lang, `status.${d.status}`)}</span>
         {code && <span class="card-code">{code}</span>}
       </p>
       <h3>{text.title}</h3>

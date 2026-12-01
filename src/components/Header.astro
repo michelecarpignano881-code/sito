@@ -24,7 +24,7 @@ const links = [
       <Monogram size={40} class="brand-logo" label="" />
       <Wordmark width={128} class="brand-wordmark" label={SITE.name} />
     </a>
-    <nav aria-label="Main">
+    <nav aria-label={t(lang, 'ui.mainNav')}>
       <ul>
         {
           links.map((l) => (

@@ -94,6 +94,18 @@ const projectsIt = defineCollection({
       .optional(),
     gallery: z.array(z.object({ alt: z.string() })).optional(),
     postProcessing: z.string().optional(),
+    // traduzioni dei dati mostrati in pagina (i valori tecnici restano quelli di index.md)
+    category: z.string().optional(),
+    tags: z.array(z.string()).optional(),
+    print: z
+      .object({
+        printer: z.string().optional(),
+        colors: z.array(z.string()).optional(), // stesso ordine dei materiali in index.md
+        filamentUsed: z.string().optional(),
+        parts: z.string().optional(),
+        dimensions: z.string().optional(),
+      })
+      .optional(),
   }),
 });
 

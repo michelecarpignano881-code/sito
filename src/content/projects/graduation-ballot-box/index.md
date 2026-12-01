@@ -1,7 +1,7 @@
 ---
 # --- IDENTITY ---
 title: "Graduation Party Favor: 3D Printed Ballot Box"
-summary: "3D printed graduation party favor shaped like a small ballot box, with a quote on the lid. After the ceremony it becomes a piggy bank."
+summary: "3D printed graduation party favor shaped like a small ballot box, with a quote on the lid. After the party it becomes a piggy bank."
 date: "2025-11-21"
 status: completed
 category: "gifts"
@@ -55,7 +55,7 @@ postProcessing: "Handmade labels only. No other finishing."
 process:
   - phase: idea
     title: "A ballot box as a party favor"
-    text: "The idea was a favor inspired by a small ballot box, to celebrate important events. Once the ceremony is over, the box gets a second life as a piggy bank."
+    text: "The idea was a favor inspired by a small ballot box, to celebrate important events. Once the party is over, the box gets a second life as a piggy bank."
   - phase: print
     title: "Seven plates in two colors"
     text: "The parts were sliced in Bambu Studio. The published print profile is split across 7 plates and uses two PLA colors: 400 g + 4 g, 404 g in total for the whole profile, which covers multiple favors. The quote on the lid (the front of the favor) is raised by a single layer of filament, kept deliberately thin so it would not stand out too much. Printing it precisely and cleanly requires a 0.2 mm nozzle."

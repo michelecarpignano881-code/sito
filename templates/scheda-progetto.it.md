@@ -15,6 +15,14 @@ process:
 gallery: []
 #  - alt: ""
 postProcessing: ""
+# Dati mostrati in pagina, tradotti (i valori tecnici restano quelli di index.md)
+category: ""
+tags: []
+print:
+  printer: ""
+  colors: []        # stesso ordine dei materiali in index.md
+  filamentUsed: ""
+  parts: ""
 ---
 
 <!-- Traduzione del testo libero di index.md (se presente). -->

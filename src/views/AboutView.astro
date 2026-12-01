@@ -61,7 +61,7 @@ const a = entry.data;
     {
       a.skills.length > 0 && (
         <>
-          <h2>Skills</h2>
+          <h2>{t(lang, 'about.skills')}</h2>
           <ul class="chips">{a.skills.map((s) => <li><Val v={s} /></li>)}</ul>
         </>
       )
