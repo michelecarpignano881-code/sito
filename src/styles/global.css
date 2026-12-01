@@ -1431,3 +1431,7 @@ nav a { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.0
   .brand-wordmark { width: 108px; }
   .brand-logo { width: 34px; height: 34px; }
 }
+/* Consegna: solo di persona a Torino (informazione fissa, nessuna scelta) */
+.delivery-info { display: grid; gap: 0.3rem; padding: 0.7rem 0.8rem; border: 1.5px dashed var(--border); background: var(--accent-soft); }
+.delivery-info p { margin: 0; }
+.delivery-label { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
