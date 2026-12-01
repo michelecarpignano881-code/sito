@@ -1435,3 +1435,5 @@ nav a { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.0
 .delivery-info { display: grid; gap: 0.3rem; padding: 0.7rem 0.8rem; border: 1.5px dashed var(--border); background: var(--accent-soft); }
 .delivery-info p { margin: 0; }
 .delivery-label { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.delivery-info .delivery-label + p { margin-bottom: 0.1rem; }
+.delivery-info p + .delivery-label { margin-top: 0.4rem; }

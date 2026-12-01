@@ -43,6 +43,8 @@ const mailto = showPrinted ? `mailto:${SITE.contactEmail}?subject=${encodeURICom
               data-l-notes={t(lang, 'req.notes')}
               data-l-delivery={t(lang, 'req.delivery')}
               data-l-handover={t(lang, 'req.handover')}
+              data-l-payment={t(lang, 'req.payment')}
+              data-l-satispay={t(lang, 'req.payment.only')}
             >
               <label>
                 <span>{t(lang, 'req.qty')}</span>
@@ -61,6 +63,8 @@ const mailto = showPrinted ? `mailto:${SITE.contactEmail}?subject=${encodeURICom
                 <span class="delivery-label">{t(lang, 'req.delivery')}</span>
                 <p>🤝 {t(lang, 'req.handover')}</p>
                 <p class="muted small">{t(lang, 'req.handover.note')}</p>
+                <span class="delivery-label">{t(lang, 'req.payment')}</span>
+                <p>💳 {t(lang, 'req.payment.only')}</p>
               </div>
               <label>
                 <span>{t(lang, 'req.notes')}</span>
@@ -123,6 +127,7 @@ const mailto = showPrinted ? `mailto:${SITE.contactEmail}?subject=${encodeURICom
       const clean = (l = '') => l.replace(/\s*\(.*\)\s*$/, ''); // toglie "(facoltativo)" e simili
       if (val('custom')) lines.push(`${clean(d.lCustom)}: ${val('custom')}`);
       lines.push(`${d.lDelivery}: ${d.lHandover}`);
+      lines.push(`${d.lPayment}: ${d.lSatispay}`);
       if (val('notes')) lines.push('', `${clean(d.lNotes)}:`, val('notes'));
       if (val('name')) lines.push('', val('name'));
       const subject = d.subject ?? '';
