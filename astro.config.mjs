@@ -2,10 +2,9 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  // DA COMPLETARE: metti qui il dominio definitivo (es. https://tuodominio.com).
-  // Serve per i link canonici e per le versioni EN/IT lette dai motori di ricerca.
-  site: 'https://example.com',
-  // Se pubblichi su GitHub Pages SENZA dominio personalizzato, in un repository
-  // che non si chiama <utente>.github.io, imposta: base: '/nome-repository'
+  // Indirizzo su GitHub Pages (repository "sito"). Se un giorno usi un dominio tuo,
+  // metti qui il dominio (es. https://tuodominio.com) e togli la riga "base".
+  site: 'https://michelecarpignano881-code.github.io',
+  base: '/sito',
   trailingSlash: 'always',
 });
