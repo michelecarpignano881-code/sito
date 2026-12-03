@@ -1,0 +1,4 @@
+# Sito visibile solo a chi ha il link: nessun motore di ricerca deve indicizzarlo.
+# Quando il sito diventa pubblico: cancella questo file e metti unlisted: false in src/config/site.ts.
+User-agent: *
+Disallow: /
