@@ -24,6 +24,9 @@ coverAlt: "DA COMPLETARE"            # descrizione della foto (accessibilità)
 gallery: []
 #  - src: ./images/foto-1.jpg
 #    alt: "Descrizione"
+#    labels:                    # facoltativo: nomi dei pezzi sull'immagine (solo se ci sono più pezzi)
+#      - { text: "Lid", x: 55, y: 30, lx: 85, ly: 15 }   # x,y = punto sul pezzo; lx,ly = nome (in % dell'immagine)
+# coverLabels: []              # come labels, ma per la copertina
 
 # --- PROGETTAZIONE ---
 design:
@@ -52,6 +55,7 @@ process:
     text: "DA COMPLETARE"            # il problema da risolvere / l'ispirazione
     # image: ./images/schizzo.jpg
     # imageAlt: "..."
+    # labels: []               # facoltativo, come nella galleria
   - phase: design
     title: "DA COMPLETARE"
     text: "DA COMPLETARE"            # scelte di progetto, vincoli, tolleranze

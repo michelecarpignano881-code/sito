@@ -1,0 +1,22 @@
+---
+// Elenco dei pezzi numerati sotto l'immagine: visibile solo su schermi stretti,
+// dove al posto dei nomi sull'immagine compaiono i numeri (vedi Callouts.astro).
+import { numbered, type Label } from '../lib/callouts';
+interface Props {
+  labels: Label[];
+}
+const { legend } = numbered(Astro.props.labels);
+---
+
+{
+  legend.length > 0 && (
+    <ol class="callout-legend">
+      {legend.map((l) => (
+        <li>
+          <span class="callout-num">{l.n}</span>
+          {l.text}
+        </li>
+      ))}
+    </ol>
+  )
+}

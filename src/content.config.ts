@@ -14,6 +14,18 @@ const folderId = ({ entry }: { entry: string }) => entry.split('/')[0];
 
 const PHASES = ['idea', 'design', 'prototype', 'test', 'print', 'post', 'final'] as const;
 
+// Etichette con il nome dei pezzi sulle immagini (come la bollatura di un disegno d'assieme).
+// x, y = punto sul pezzo; lx, ly = posizione del nome. Tutti in % della larghezza/altezza dell'immagine.
+// In it.md si scrive solo la traduzione dei nomi, nello stesso ordine: labels: ["Ganascia", ...]
+const label = z.object({
+  text: z.string(),
+  x: z.number().min(0).max(100),
+  y: z.number().min(0).max(100),
+  lx: z.number().min(0).max(100),
+  ly: z.number().min(0).max(100),
+});
+const labels = z.array(label).optional();
+
 const projects = defineCollection({
   loader: glob({ pattern: '*/index.md', base: './src/content/projects', generateId: folderId }),
   schema: ({ image }) =>
@@ -31,7 +43,8 @@ const projects = defineCollection({
       // --- Immagini ---
       cover: image().optional(),
       coverAlt: z.string().default(''),
-      gallery: z.array(z.object({ src: image(), alt: z.string() })).default([]),
+      coverLabels: labels,
+      gallery: z.array(z.object({ src: image(), alt: z.string(), labels })).default([]),
 
       // --- Progettazione ---
       design: z
@@ -66,6 +79,7 @@ const projects = defineCollection({
             text: z.string(),
             image: image().optional(),
             imageAlt: z.string().optional(),
+            labels,
           }),
         )
         .default([]),
@@ -88,12 +102,21 @@ const projectsIt = defineCollection({
     title: z.string().optional(),
     summary: z.string().optional(),
     coverAlt: z.string().optional(),
+    coverLabels: z.array(z.string()).optional(), // nomi tradotti, stesso ordine di index.md
     // stesso ordine delle fasi in index.md
     process: z
-      .array(z.object({ title: z.string().optional(), text: z.string().optional(), imageAlt: z.string().optional() }))
+      .array(
+        z.object({
+          title: z.string().optional(),
+          text: z.string().optional(),
+          imageAlt: z.string().optional(),
+          labels: z.array(z.string()).optional(),
+        }),
+      )
       .optional(),
-    gallery: z.array(z.object({ alt: z.string() })).optional(),
+    gallery: z.array(z.object({ alt: z.string(), labels: z.array(z.string()).optional() })).optional(),
     postProcessing: z.string().optional(),
+    designTime: z.string().optional(), // tempo di progettazione, se contiene parole
     // traduzioni dei dati mostrati in pagina (i valori tecnici restano quelli di index.md)
     category: z.string().optional(),
     tags: z.array(z.string()).optional(),

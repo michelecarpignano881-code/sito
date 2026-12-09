@@ -12,6 +12,9 @@ draft: false
 # --- IMAGES ---
 cover: ./images/photo-01.png
 coverAlt: "Red 3D-printed ballot box lying on its side, with the lid carrying the white quote partly slid open to show red sugared almonds in a clear bag. Hand-made labels show a date and the emblem of the Italian Republic."
+coverLabels:
+  - { text: "Box", x: 35, y: 45, lx: 15, ly: 30 }
+  - { text: "Lid", x: 65, y: 80, lx: 85, ly: 88 }
 gallery:
   - src: ./images/photo-03.jpg
     alt: "Front view of the red ballot box with a \"LAUREA FRANCESCA\" label, the slot on top and a hand-made envelope label next to it."
@@ -23,6 +26,9 @@ gallery:
     alt: "Lid of the red ballot box with the white quote, seen from an angle."
   - src: ./images/photo-07.jpg
     alt: "Straight-on view of the lid with the white quote and the finger tab, set in the frame of the red box; a date label is visible on the side."
+    labels:
+      - { text: "Box", x: 31, y: 80, lx: 12, ly: 88 }
+      - { text: "Lid", x: 55, y: 30, lx: 85, ly: 15 }
   - src: ./images/photo-08.jpg
     alt: "Three-quarter view of the red ballot box at table level: Italian Republic emblem label on one face, \"LAUREA FRANCESCA\" label on the other, envelope label next to the slot."
   - src: ./images/photo-09.jpg

@@ -4,6 +4,8 @@ import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import BuyBox from '../components/BuyBox.astro';
 import Val from '../components/Val.astro';
+import Callouts from '../components/Callouts.astro';
+import CalloutLegend from '../components/CalloutLegend.astro';
 import { localePath, t, type Lang, type UIKey } from '../i18n/ui';
 import { isMissing, localize, type Project, type ProjectIt } from '../lib/projects';
 
@@ -16,6 +18,27 @@ const { project, it, lang } = Astro.props;
 const d = project.data;
 const text = localize(project, it, lang);
 
+// File allegati nella cartella del progetto (es. guida PDF), linkabili dai testi delle fasi
+// con la sintassi [testo](./nome-file.pdf): vengono serviti da src/pages/files/[slug]/[file].pdf.ts.
+// Un link http(s) funziona uguale.
+type Part = string | { label: string; href: string };
+function withLinks(s: string): Part[] {
+  const parts: Part[] = [];
+  let last = 0;
+  for (const m of s.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) {
+    parts.push(s.slice(last, m.index));
+    const target = m[2];
+    const href = target.startsWith('./')
+      ? // in anteprima (dev) Astro, con trailingSlash 'always', serve il file solo con la "/" finale
+        `${import.meta.env.BASE_URL.replace(/\/$/, '')}/files/${project.id}/${target.slice(2)}${import.meta.env.DEV ? '/' : ''}`
+      : target;
+    parts.push(href ? { label: m[1], href } : m[1]);
+    last = m.index! + m[0].length;
+  }
+  parts.push(s.slice(last));
+  return parts;
+}
+
 // Testo libero: italiano se presente e non vuoto, altrimenti inglese
 const useIt = lang === 'it' && it && (it.body ?? '').replace(/<!--[\s\S]*?-->/g, '').trim() !== '';
 const { Content } = await render(useIt ? it! : project);
@@ -27,7 +50,7 @@ const materials = text.print.materials
 
 const designRows: [UIKey, string | undefined][] = [
   ['spec.software', d.design.software.join(', ') || undefined],
-  ['spec.designTime', d.design.designTime],
+  ['spec.designTime', text.designTime],
 ];
 const printRows: [UIKey, string | undefined][] = [
   ['spec.printer', text.print.printer],
@@ -42,6 +65,9 @@ const big = (src: ImageMetadata) => getImage({ src, width: Math.min(1600, src.wi
 const coverBig = d.cover ? await big(d.cover) : undefined;
 const galleryBig = await Promise.all(text.gallery.map((g) => big(g.src)));
 const stepBig = await Promise.all(text.process.map((s) => (s.image ? big(s.image) : Promise.resolve(undefined))));
+
+// Etichette dei pezzi: il lightbox le ridisegna sull'immagine grande (attributo data-labels)
+const labelsAttr = (l: { text: string }[]) => (l.length ? JSON.stringify(l) : undefined);
 
 const visible = (rows: [UIKey, string | undefined][]) => rows.filter(([, v]) => v !== undefined && v !== '');
 ---
@@ -73,7 +99,12 @@ const visible = (rows: [UIKey, string | undefined][]) => rows.filter(([, v]) => 
 
     {
       d.cover && (
-        <a class="project-cover-link" href={coverBig} data-lightbox>
+        <a
+          class:list={['project-cover-link', { 'has-callouts': text.coverLabels.length > 0 }]}
+          href={coverBig}
+          data-lightbox
+          data-labels={labelsAttr(text.coverLabels)}
+        >
         <Image
           class="project-cover"
           src={d.cover}
@@ -82,7 +113,9 @@ const visible = (rows: [UIKey, string | undefined][]) => rows.filter(([, v]) => 
           sizes="(max-width: 1100px) 100vw, 1100px"
           loading="eager"
         />
+        <Callouts labels={text.coverLabels} />
         </a>
+        <CalloutLegend labels={text.coverLabels} />
       )
     }
 
@@ -100,12 +133,29 @@ const visible = (rows: [UIKey, string | undefined][]) => rows.filter(([, v]) => 
                       <Val v={step.title} />
                     </h3>
                     <p>
-                      <Val v={step.text} />
+                      {isMissing(step.text) ? (
+                        <Val v={step.text} />
+                      ) : (
+                        withLinks(step.text).map((part) =>
+                          typeof part === 'string' ? (
+                            part
+                          ) : (
+                            <a href={part.href} target="_blank" rel="noopener">{part.label}</a>
+                          ),
+                        )
+                      )}
                     </p>
                     {step.image && (
-                      <a class="zoomable" href={stepBig[i]} data-lightbox>
+                      <a
+                        class:list={['zoomable', { 'has-callouts': step.labels.length > 0 }]}
+                        href={stepBig[i]}
+                        data-lightbox
+                        data-labels={labelsAttr(step.labels)}
+                      >
                         <Image src={step.image} alt={step.imageAlt ?? ''} widths={[480, 960]} sizes="(max-width: 800px) 100vw, 700px" />
+                        <Callouts labels={step.labels} />
                       </a>
+                      <CalloutLegend labels={step.labels} />
                     )}
                   </li>
                 ))}
@@ -124,7 +174,7 @@ const visible = (rows: [UIKey, string | undefined][]) => rows.filter(([, v]) => 
               <h2>{t(lang, 'project.gallery')}</h2>
               <div class="gallery">
                 {text.gallery.map((g, i) => (
-                  <a href={galleryBig[i]} data-lightbox>
+                  <a href={galleryBig[i]} data-lightbox data-labels={labelsAttr(g.labels)}>
                     <Image src={g.src} alt={g.alt} widths={[400, 800]} sizes="(max-width: 700px) 50vw, 360px" />
                   </a>
                 ))}

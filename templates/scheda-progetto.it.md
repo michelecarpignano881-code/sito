@@ -14,7 +14,10 @@ process:
   # una voce per ogni fase di index.md, nello stesso ordine
 gallery: []
 #  - alt: ""
+#    labels: ["Coperchio"]   # solo se in index.md l'immagine ha labels: nomi tradotti, stesso ordine
+# coverLabels: []            # idem per la copertina
 postProcessing: ""
+# designTime: ""   # solo se in index.md il tempo contiene parole (es. "2 working days")
 # Dati mostrati in pagina, tradotti (i valori tecnici restano quelli di index.md)
 category: ""
 tags: []

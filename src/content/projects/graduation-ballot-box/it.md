@@ -4,12 +4,14 @@
 title: "Bomboniera di laurea stampata in 3D a forma di urna elettorale"
 summary: "Bomboniera di laurea stampata in 3D a forma di piccola urna elettorale, con una citazione sul coperchio. Finita la festa diventa un salvadanaio."
 coverAlt: "Urna elettorale rossa stampata in 3D, appoggiata su un fianco, con il coperchio con la citazione bianca sfilato in parte: dentro si vedono confetti rossi in un sacchetto trasparente. Le etichette realizzate a mano riportano una data e l'emblema della Repubblica Italiana."
+coverLabels: ["Scatola", "Coperchio"]
 gallery:
   - alt: "Vista frontale dell'urna rossa con l'etichetta \"LAUREA FRANCESCA\", la fessura in alto e accanto un'etichetta a forma di busta realizzata a mano."
   - alt: "Urna rossa vista dall'alto in obliquo: la fessura, accanto un'etichetta a forma di busta realizzata a mano e sul lato un'etichetta con la data 21/11/2025."
   - alt: "Urna rossa con un'etichetta che riporta l'emblema della Repubblica Italiana."
   - alt: "Il coperchio dell'urna rossa con la citazione bianca, visto di sbieco."
   - alt: "Il coperchio visto di fronte, con la citazione bianca e la linguetta per le dita, inserito nella cornice della scatola rossa; sul lato si vede un'etichetta con la data."
+    labels: ["Scatola", "Coperchio"]
   - alt: "Vista di tre quarti dell'urna rossa all'altezza del tavolo: su una faccia l'etichetta con l'emblema della Repubblica Italiana, sull'altra l'etichetta \"LAUREA FRANCESCA\", accanto alla fessura l'etichetta a forma di busta."
   - alt: "Vista di tre quarti più ravvicinata dell'urna rossa con le etichette dell'emblema della Repubblica Italiana e \"LAUREA FRANCESCA\"."
   - alt: "Urna rossa vista dall'alto, con la fessura e l'etichetta a forma di busta sopra e l'etichetta \"LAUREA FRANCESCA\" rivolta verso l'obiettivo."

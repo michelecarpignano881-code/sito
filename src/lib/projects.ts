@@ -53,6 +53,12 @@ function pick<T extends string | undefined>(translated: string | undefined, fall
   return translated && translated.trim() !== '' ? translated : fallback;
 }
 
+type Label = { text: string; x: number; y: number; lx: number; ly: number };
+/** Etichette dei pezzi con i nomi tradotti (stesso ordine), altrimenti in inglese. */
+function tLabels(labels: Label[] | undefined, names: string[] | undefined): Label[] {
+  return (labels ?? []).map((l, i) => ({ ...l, text: pick(names?.[i], l.text) }));
+}
+
 /** Testi del progetto nella lingua richiesta (l'italiano ricade sull'inglese se manca). */
 export function localize(p: Project, it: ProjectIt | undefined, lang: Lang) {
   const tr = lang === 'it' ? it?.data : undefined;
@@ -60,16 +66,23 @@ export function localize(p: Project, it: ProjectIt | undefined, lang: Lang) {
     title: pick(tr?.title, p.data.title),
     summary: pick(tr?.summary, p.data.summary),
     coverAlt: pick(tr?.coverAlt, p.data.coverAlt),
+    coverLabels: tLabels(p.data.coverLabels, tr?.coverLabels),
     postProcessing: pick(tr?.postProcessing, p.data.postProcessing),
     process: p.data.process.map((step, i) => ({
       ...step,
       title: pick(tr?.process?.[i]?.title, step.title),
       text: pick(tr?.process?.[i]?.text, step.text),
       imageAlt: pick(tr?.process?.[i]?.imageAlt, step.imageAlt),
+      labels: tLabels(step.labels, tr?.process?.[i]?.labels),
     })),
-    gallery: p.data.gallery.map((g, i) => ({ ...g, alt: pick(tr?.gallery?.[i]?.alt, g.alt) })),
+    gallery: p.data.gallery.map((g, i) => ({
+      ...g,
+      alt: pick(tr?.gallery?.[i]?.alt, g.alt),
+      labels: tLabels(g.labels, tr?.gallery?.[i]?.labels),
+    })),
     category: pick(tr?.category, p.data.category),
     tags: tr?.tags?.length ? tr.tags : p.data.tags,
+    designTime: pick(tr?.designTime, p.data.design.designTime),
     print: {
       printer: pick(tr?.print?.printer, p.data.print.printer),
       filamentUsed: pick(tr?.print?.filamentUsed, p.data.print.filamentUsed),

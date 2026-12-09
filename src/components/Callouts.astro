@@ -1,0 +1,35 @@
+---
+// Etichette con il nome dei pezzi sopra un'immagine, in stile bollatura di un disegno d'assieme:
+// pallino sul pezzo, linea di richiamo e nome in un riquadro. Su schermi stretti il nome
+// diventa un numero e l'elenco dei pezzi compare sotto l'immagine (CalloutLegend.astro).
+// Va messo dentro un contenitore con position: relative grande quanto l'immagine (classe "has-callouts").
+// Lo stesso disegno viene ricreato dal lightbox in src/scripts/interactions.ts.
+import { numbered, type Label } from '../lib/callouts';
+interface Props {
+  labels: Label[];
+}
+const { items } = numbered(Astro.props.labels);
+---
+
+{
+  items.length > 0 && (
+    <span class="callouts" aria-hidden="true">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        {items.map((l) => (
+          <>
+            <line class="callout-halo" x1={l.x} y1={l.y} x2={l.lx} y2={l.ly} />
+            <line class="callout-line" x1={l.x} y1={l.y} x2={l.lx} y2={l.ly} />
+          </>
+        ))}
+      </svg>
+      {items.map((l, i) => (
+        <>
+          <span class="callout-dot" style={`left:${l.x}%;top:${l.y}%`} />
+          <span class="callout-tag" data-n={l.n} style={`left:${l.lx}%;top:${l.ly}%;--i:${i}`}>
+            <span class="callout-name">{l.text}</span>
+          </span>
+        </>
+      ))}
+    </span>
+  )
+}

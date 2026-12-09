@@ -1,6 +1,7 @@
 // Interazioni del sito: tema, header, comparsa allo scroll, inclinazione delle card,
 // barra di lettura, torna su, fasi animate in home, galleria a schermo intero.
 // Tutto funziona anche senza JavaScript: lo script aggiunge solo effetti.
+import { numbered, type Label } from '../lib/callouts';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(pointer: fine)').matches;
@@ -143,14 +144,66 @@ if (lbLinks.length) {
   dlg.innerHTML = `
     <div class="lightbox-stage">
       <span class="lb-count"></span>
-      <img alt="" />
+      <span class="lb-frame"><img alt="" /></span>
       <button type="button" class="lb-close" aria-label="${it ? 'Chiudi' : 'Close'}">✕</button>
       <button type="button" class="lb-prev" aria-label="${it ? 'Foto precedente' : 'Previous photo'}">‹</button>
       <button type="button" class="lb-next" aria-label="${it ? 'Foto successiva' : 'Next photo'}">›</button>
     </div>
+    <ol class="callout-legend lb-legend"></ol>
     <p class="lightbox-caption"></p>`;
   document.body.append(dlg);
   const img = dlg.querySelector('img')!;
+  const frame = dlg.querySelector<HTMLElement>('.lb-frame')!;
+  // Etichette dei pezzi: stesso disegno del componente Callouts.astro
+  const legendEl = dlg.querySelector<HTMLElement>('.lb-legend')!;
+  const drawLabels = (labels: Label[]) => {
+    frame.querySelector('.callouts')?.remove();
+    const { items, legend } = numbered(labels);
+    legendEl.replaceChildren(
+      ...legend.map((l) => {
+        const li = document.createElement('li');
+        const num = document.createElement('span');
+        num.className = 'callout-num';
+        num.textContent = String(l.n);
+        li.append(num, l.text);
+        return li;
+      }),
+    );
+    legendEl.hidden = !legend.length;
+    if (!items.length) return;
+    const ns = 'http://www.w3.org/2000/svg';
+    const layer = document.createElement('span');
+    layer.className = 'callouts';
+    layer.setAttribute('aria-hidden', 'true');
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    layer.append(svg);
+    items.forEach((l, i) => {
+      for (const cls of ['callout-halo', 'callout-line']) {
+        const line = document.createElementNS(ns, 'line');
+        line.setAttribute('class', cls);
+        line.setAttribute('x1', String(l.x));
+        line.setAttribute('y1', String(l.y));
+        line.setAttribute('x2', String(l.lx));
+        line.setAttribute('y2', String(l.ly));
+        svg.append(line);
+      }
+      const dot = document.createElement('span');
+      dot.className = 'callout-dot';
+      dot.style.cssText = `left:${l.x}%;top:${l.y}%`;
+      const tag = document.createElement('span');
+      tag.className = 'callout-tag';
+      tag.dataset.n = String(l.n);
+      tag.style.cssText = `left:${l.lx}%;top:${l.ly}%;--i:${i}`;
+      const name = document.createElement('span');
+      name.className = 'callout-name';
+      name.textContent = l.text;
+      tag.append(name);
+      layer.append(dot, tag);
+    });
+    frame.append(layer);
+  };
   const caption = dlg.querySelector<HTMLElement>('.lightbox-caption')!;
   const count = dlg.querySelector<HTMLElement>('.lb-count')!;
   const prev = dlg.querySelector<HTMLButtonElement>('.lb-prev')!;
@@ -163,6 +216,7 @@ if (lbLinks.length) {
     const alt = a.querySelector('img')?.alt ?? '';
     img.src = a.href;
     img.alt = alt;
+    drawLabels(a.dataset.labels ? (JSON.parse(a.dataset.labels) as Label[]) : []);
     caption.textContent = alt;
     count.textContent = `${index + 1} / ${lbLinks.length}`;
     // riavvia l'animazione dell'immagine
