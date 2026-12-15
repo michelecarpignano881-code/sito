@@ -44,7 +44,8 @@ const projects = defineCollection({
       cover: image().optional(),
       coverAlt: z.string().default(''),
       coverLabels: labels,
-      gallery: z.array(z.object({ src: image(), alt: z.string(), labels })).default([]),
+      // fit: contain = mostra l'immagine intera nel riquadro (utile per render su fondo bianco)
+      gallery: z.array(z.object({ src: image(), alt: z.string(), labels, fit: z.enum(['cover', 'contain']).default('cover') })).default([]),
 
       // --- Progettazione ---
       design: z
@@ -80,9 +81,15 @@ const projects = defineCollection({
             image: image().optional(),
             imageAlt: z.string().optional(),
             labels,
+            // video sotto il testo: nome del file nella cartella videos/ del progetto (mp4)
+            video: z.string().optional(),
+            videoAlt: z.string().optional(),
           }),
         )
         .default([]),
+
+      // Video in fondo alla pagina, dopo la galleria: file nella cartella videos/ del progetto (mp4)
+      videos: z.array(z.object({ src: z.string(), title: z.string() })).default([]),
 
 
       // --- Vendita ---
@@ -111,9 +118,11 @@ const projectsIt = defineCollection({
           text: z.string().optional(),
           imageAlt: z.string().optional(),
           labels: z.array(z.string()).optional(),
+          videoAlt: z.string().optional(),
         }),
       )
       .optional(),
+    videos: z.array(z.object({ title: z.string() })).optional(), // stesso ordine di index.md
     gallery: z.array(z.object({ alt: z.string(), labels: z.array(z.string()).optional() })).optional(),
     postProcessing: z.string().optional(),
     designTime: z.string().optional(), // tempo di progettazione, se contiene parole
