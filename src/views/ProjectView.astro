@@ -67,6 +67,14 @@ const galleryBig = await Promise.all(text.gallery.map((g) => big(g.src)));
 const stepBig = await Promise.all(text.process.map((s) => (s.image ? big(s.image) : Promise.resolve(undefined))));
 
 // Etichette dei pezzi: il lightbox le ridisegna sull'immagine grande (attributo data-labels)
+// video nella cartella videos/ del progetto, serviti da src/pages/videos/[slug]/[file].mp4.ts
+// (in anteprima, con trailingSlash 'always', Astro li serve solo con la "/" finale)
+const videoUrl = (file: string) =>
+  `${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/${project.id}/${file}${import.meta.env.DEV ? '/' : ''}`;
+// Fase con immagine e video: affiancati se l'immagine non è troppo larga (i video sono 3:4, verticali)
+const VIDEO_AR = 3 / 4;
+const sideBySide = (s: { image?: { width: number; height: number }; video?: string }) =>
+  !!s.image && !!s.video && s.image.width / s.image.height < 1.6;
 const labelsAttr = (l: { text: string }[]) => (l.length ? JSON.stringify(l) : undefined);
 
 const visible = (rows: [UIKey, string | undefined][]) => rows.filter(([, v]) => v !== undefined && v !== '');
@@ -101,6 +109,7 @@ const visible = (rows: [UIKey, string | undefined][]) => rows.filter(([, v]) => 
       d.cover && (
         <a
           class:list={['project-cover-link', { 'has-callouts': text.coverLabels.length > 0 }]}
+          style={`--ar: ${d.cover.width / d.cover.height}`}
           href={coverBig}
           data-lightbox
           data-labels={labelsAttr(text.coverLabels)}
@@ -145,17 +154,29 @@ const visible = (rows: [UIKey, string | undefined][]) => rows.filter(([, v]) => 
                         )
                       )}
                     </p>
-                    {step.image && (
-                      <a
-                        class:list={['zoomable', { 'has-callouts': step.labels.length > 0 }]}
-                        href={stepBig[i]}
-                        data-lightbox
-                        data-labels={labelsAttr(step.labels)}
+                    {(step.image || step.video) && (
+                      <div
+                        class:list={['step-media', { 'step-media--side': sideBySide(step) }]}
+                        style={sideBySide(step) ? `grid-template-columns: ${step.image!.width / step.image!.height}fr ${VIDEO_AR}fr` : undefined}
                       >
-                        <Image src={step.image} alt={step.imageAlt ?? ''} widths={[480, 960]} sizes="(max-width: 800px) 100vw, 700px" />
-                        <Callouts labels={step.labels} />
-                      </a>
-                      <CalloutLegend labels={step.labels} />
+                        {step.image && (
+                          <div class="step-media-img">
+                          <a
+                            class:list={['zoomable', { 'has-callouts': step.labels.length > 0 }]}
+                            href={stepBig[i]}
+                            data-lightbox
+                            data-labels={labelsAttr(step.labels)}
+                          >
+                            <Image src={step.image} alt={step.imageAlt ?? ''} widths={[480, 960]} sizes="(max-width: 800px) 100vw, 700px" />
+                            <Callouts labels={step.labels} />
+                          </a>
+                          <CalloutLegend labels={step.labels} />
+                          </div>
+                        )}
+                        {step.video && (
+                          <video class="step-video" src={videoUrl(step.video)} controls muted playsinline preload="metadata" aria-label={step.videoAlt ?? ''} />
+                        )}
+                      </div>
                     )}
                   </li>
                 ))}
@@ -174,9 +195,25 @@ const visible = (rows: [UIKey, string | undefined][]) => rows.filter(([, v]) => 
               <h2>{t(lang, 'project.gallery')}</h2>
               <div class="gallery">
                 {text.gallery.map((g, i) => (
-                  <a href={galleryBig[i]} data-lightbox data-labels={labelsAttr(g.labels)}>
+                  <a href={galleryBig[i]} data-lightbox data-labels={labelsAttr(g.labels)} class:list={{ 'fit-contain': g.fit === 'contain' }}>
                     <Image src={g.src} alt={g.alt} widths={[400, 800]} sizes="(max-width: 700px) 50vw, 360px" />
                   </a>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        {
+          text.videos.length > 0 && (
+            <section>
+              <h2>{t(lang, 'project.videos')}</h2>
+              <div class="video-grid">
+                {text.videos.map((v) => (
+                  <figure>
+                    <video src={videoUrl(v.src)} controls muted playsinline preload="metadata" aria-label={v.title} />
+                    <figcaption>{v.title}</figcaption>
+                  </figure>
                 ))}
               </div>
             </section>

@@ -74,7 +74,9 @@ export function localize(p: Project, it: ProjectIt | undefined, lang: Lang) {
       text: pick(tr?.process?.[i]?.text, step.text),
       imageAlt: pick(tr?.process?.[i]?.imageAlt, step.imageAlt),
       labels: tLabels(step.labels, tr?.process?.[i]?.labels),
+      videoAlt: pick(tr?.process?.[i]?.videoAlt, step.videoAlt),
     })),
+    videos: p.data.videos.map((v, i) => ({ ...v, title: pick(tr?.videos?.[i]?.title, v.title) })),
     gallery: p.data.gallery.map((g, i) => ({
       ...g,
       alt: pick(tr?.gallery?.[i]?.alt, g.alt),
