@@ -18,6 +18,10 @@ coverLabels:
   - { text: "Base", x: 25.7, y: 85.7, lx: 12, ly: 94 }
   - { text: "Name label", x: 65.5, y: 84, lx: 80, ly: 94 }
 gallery:
+  - src: ./images/trophy-silver-label.jpg
+    alt: "Photo of the second-place trophy on a clean light background: the engraved wooden star in its silver frame, in the black base with a bordeaux label reading \"NOME PARTECIPANTE\" as a generic example."
+  - src: ./images/trophy-bronze-label.jpg
+    alt: "Photo of the third-place trophy on a clean light background: the small engraved wooden star in its bronze frame, in the black base with a bordeaux label reading \"NOME PARTECIPANTE\" as a generic example."
   - src: ./images/trophies-original.jpg
     alt: "Original photo of the three finished trophies on a wooden table: gold, silver and bronze frames around engraved wooden stars, each in a black base. On the right, the bordeaux name labels of the participants; behind, a bottle of glue."
   - src: ./images/render-1st-place.png
