@@ -6,7 +6,7 @@ date: "2026-12-07"
 status: completed
 category: "awards"
 tags: [trophy, award, laser cutting, laser engraving, wood, mixed materials, oratory, maker lab]
-featured: false
+featured: true
 draft: false
 
 # --- IMAGES ---
