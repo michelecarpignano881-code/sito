@@ -39,6 +39,7 @@ src/content/projects/<slug>/
 | `scheda-progetto` | trasforma appunti/foto in `index.md` | sì (solo la cartella del progetto) |
 | `revisore-tecnico` | controlla coerenza e dati mancanti | **no** (solo lettura) |
 | `traduttore-seo` | crea `it.md` e propone migliorie SEO | sì (solo `it.md`) |
+| `copywriter` | riscrive i testi (titolo, summary, fasi) in un italiano e un inglese più curati, senza toccare i fatti | sì (solo i testi di `index.md` e `it.md`) |
 | `sviluppatore-sito` | grafica, layout, filtri, manutenzione, build | sì (codice del sito) |
 
 ### Come lavorano insieme
@@ -54,7 +55,7 @@ Si passano il lavoro attraverso i file e chiudono **sempre** la risposta con un 
 ```
 
 Flusso standard di un nuovo progetto:
-`scheda-progetto` → (domande a Michele) → `revisore-tecnico` → correzioni con `scheda-progetto` → `traduttore-seo` → `sviluppatore-sito` (build di controllo) → Michele approva → `draft: false` → commit e push.
+`scheda-progetto` → (domande a Michele) → `revisore-tecnico` → correzioni con `scheda-progetto` → `traduttore-seo` → `copywriter` (testi più curati) → `revisore-tecnico` (fatti invariati) → `sviluppatore-sito` (build di controllo) → Michele approva → `draft: false` → commit e push.
 
 ## Comandi
 - `npm install` — prima volta
