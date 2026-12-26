@@ -1,0 +1,11 @@
+{
+  "serie": "Trofei 2026",
+  "formati": ["instagram", "tiktok"],
+  "tavole": [
+    { "tipo": "copertina", "titolo": "Tre trofei per un talent show", "sottotitolo": "Legno inciso al laser, cornice stampata in 3D", "foto": "src/content/projects/ruas-got-talent-trophy/images/trophy-gold-label.jpg" },
+    { "tipo": "progetto", "titolo": "Tre strati, una stella", "foto": "src/content/projects/ruas-got-talent-trophy/images/render-exploded.png", "adatta": "contain", "nota": "Render",
+      "dati": [["Cornice", "PLA Silk+"], ["Stella", "Legno, 10 mm"], ["Pezzi", "5 per trofeo"]] },
+    { "tipo": "testo", "titolo": "Dove va la colla", "testo": "Solo tra le due metà della cornice. Mai nella gola che tiene il legno." },
+    { "tipo": "chiusura", "titolo": "Quale finitura preferisci?", "testo": "Oro, argento o bronzo: scrivilo nei commenti." }
+  ]
+}
