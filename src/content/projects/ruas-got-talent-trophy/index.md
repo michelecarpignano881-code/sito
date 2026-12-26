@@ -23,7 +23,7 @@ gallery:
   - src: ./images/trophy-bronze-label.jpg
     alt: "Photo of the third-place trophy on a clean light background: the small engraved wooden star in its bronze frame, in the black base with a bordeaux label reading \"NOME PARTECIPANTE\" as a generic example."
   - src: ./images/trophies-names-hidden.jpg
-    alt: "Photo of the three finished trophies on a wooden table: gold, silver and bronze frames around engraved wooden stars, each in a black base. On the right, the bordeaux name labels with the participants' names covered; behind, a bottle of glue."
+    alt: "Photo of the three finished trophies on a wooden table: gold, silver and bronze frames around engraved wooden stars, each in a black base. On the right, the bordeaux name labels, all reading \"NOME PARTECIPANTE\" as a generic example; behind, a bottle of glue."
   - src: ./images/render-1st-place.png
     fit: contain
     alt: "Fusion render of the first-place trophy: wooden star in a gold frame, on a black base with a bordeaux placeholder name label."
