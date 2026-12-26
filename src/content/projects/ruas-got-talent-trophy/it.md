@@ -6,7 +6,7 @@ coverLabels: ["Cornice", "Stella in legno", "Base", "Etichetta col nome"]
 gallery:
   - alt: "Foto del trofeo del secondo posto su un fondo chiaro e pulito: la stella in legno incisa nella cornice argento, nella base nera con l'etichetta bordeaux e la scritta generica \"NOME PARTECIPANTE\"."
   - alt: "Foto del trofeo del terzo posto su un fondo chiaro e pulito: la piccola stella in legno incisa nella cornice bronzo, nella base nera con l'etichetta bordeaux e la scritta generica \"NOME PARTECIPANTE\"."
-  - alt: "Foto dei tre trofei finiti su un tavolo di legno: cornici oro, argento e bronzo attorno alle stelle in legno incise, ognuna nella sua base nera. A destra, le etichette bordeaux con i nomi dei partecipanti coperti; dietro, un flacone di colla."
+  - alt: "Foto dei tre trofei finiti su un tavolo di legno: cornici oro, argento e bronzo attorno alle stelle in legno incise, ognuna nella sua base nera. A destra, le etichette bordeaux, tutte con la scritta generica \"NOME PARTECIPANTE\"; dietro, un flacone di colla."
   - alt: "Render Fusion del trofeo del primo posto: stella in legno in una cornice oro, su base nera con etichetta bordeaux segnaposto."
   - alt: "Render Fusion del trofeo del secondo posto: stella in legno in una cornice argento, su base nera con etichetta bordeaux segnaposto."
   - alt: "Render Fusion del trofeo del terzo posto: piccola stella in legno in una cornice bronzo, su base nera con etichetta bordeaux segnaposto."
