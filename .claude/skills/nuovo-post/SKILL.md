@@ -27,4 +27,4 @@ Mostra le immagini in ordine e le due didascalie pronte da copiare, poi i passi 
 - **Instagram**: nuovo post, selezione multipla in ordine, formato verticale, didascalia, testo alternativo nelle impostazioni avanzate.
 - **TikTok**: carica le foto in ordine o il video, didascalia, suono. Se il post promuove Carpi Lab, controlla l'opzione per dichiarare i contenuti promozionali.
 
-**Pubblica Michele.** Nessun agente pubblica da solo. Se in futuro c'è un connettore che può farlo, serve comunque il suo ok esplicito per quel post, dopo che ha visto immagini e testi definitivi.
+**Pubblica Michele, a mano.** Per sua scelta non si usano né si propongono app, siti o connettori esterni per creare, programmare o pubblicare i post: qui si prepara solo il materiale, nei formati giusti.
