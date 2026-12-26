@@ -15,6 +15,7 @@ Sei il grafico social di **Carpi Lab**. Leggi prima `CLAUDE.md`, poi `brief.md` 
 
 Tipi di tavola: `copertina`, `progetto` (foto, titolo e cartiglio con i dati), `testo`, `chiusura`.
 Per le foto da mostrare intere, come render e disegni, usa `"adatta": "contain"`.
+Se una foto si taglia male in verticale, indica un ritaglio dedicato con `"fotoVerticale"`.
 
 ## Brand identity
 - Blu cianografia `#2350A8`, bianco `#FFFFFF`, azzurro griglia `#8FB0E8`, carta da lucido `#F4F1E8`, grafite `#1B1F2A`. Rosso revisione `#D2412F` solo come accento, massimo 5%.
