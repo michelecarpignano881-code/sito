@@ -37,10 +37,12 @@ const monogramma = `<svg class="mono" viewBox="0 0 200 200">${interno(svgDa('Mon
 const scritta = `<svg class="scritta" viewBox="-3.8 -1 63.9 12">${interno(svgDa('Wordmark.astro'))}</svg>`;
 const font = readFileSync(join(RADICE, 'templates/social/fonts/osifont-lgpl3fe.ttf')).toString('base64');
 
-async function foto(t) {
-  if (!t.foto) return '';
-  const file = resolve(RADICE, t.foto);
-  if (!existsSync(file)) errore(`foto non trovata: ${t.foto}`);
+async function foto(t, f) {
+  // fotoVerticale: ritaglio diverso per il formato 9:16, facoltativo.
+  const scelta = (f.verticale && t.fotoVerticale) || t.foto;
+  if (!scelta) return '';
+  const file = resolve(RADICE, scelta);
+  if (!existsSync(file)) errore(`foto non trovata: ${scelta}`);
   const buf = await sharp(file).rotate().resize(1600, 1600, { fit: 'inside', withoutEnlargement: true })
     .flatten({ background: '#FFFFFF' }).toColourspace('srgb').jpeg({ quality: 92 }).toBuffer();
   const adatta = t.adatta === 'contain' ? 'contain' : 'cover';
@@ -48,7 +50,7 @@ async function foto(t) {
 }
 
 async function pagina(t, i, n, serie, f) {
-  const img = await foto(t);
+  const img = await foto(t, f);
   const titolo = `<h1>${esc(t.titolo)}</h1>`;
   const testo = t.testo ? `<p class="testo">${esc(t.testo)}</p>` : '';
   const dl = t.dati?.length ? `<dl>${t.dati.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : '';
@@ -68,7 +70,7 @@ header,footer{display:flex;justify-content:space-between;align-items:center;flex
 main{flex:1;min-height:0;display:flex;flex-direction:column;gap:28px;padding-top:20px}
 .scritta{width:310px}.wm-stroke,.mg-fg-stroke{stroke:var(--logo-fg)}.mg-cut-stroke{stroke:var(--logo-cut)}.mg-cut-fill{fill:var(--logo-cut)}.mg-axes{stroke:#8FB0E8}
 .mono{width:300px;flex:none}
-h1{font-size:${t.tipo === 'progetto' ? 68 : 92}px;line-height:1.08;font-weight:400;font-style:italic;-webkit-text-stroke:3px #fff;text-transform:uppercase;text-wrap:balance;flex:none}
+h1{font-size:${t.tipo === 'progetto' ? 68 : 92}px;line-height:1.2;font-weight:400;font-style:italic;-webkit-text-stroke:3px #fff;text-transform:uppercase;text-wrap:balance;flex:none}
 .sotto,.testo{font-size:40px;line-height:1.35;flex:none}.testo{font-size:44px}
 .foto{flex:1;min-height:0;position:relative;border:3px solid #fff;background:#fff}
 .foto img{position:absolute;inset:0;width:100%;height:100%}
