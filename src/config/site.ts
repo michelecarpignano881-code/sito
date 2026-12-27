@@ -28,4 +28,8 @@ export const SITE = {
   // true = il sito è online ma "solo con il link": i motori di ricerca non lo indicizzano
   // (meta robots + public/robots.txt). Metti false quando vuoi che compaia su Google.
   unlisted: true,
+
+  // false = la voce "Shop" del menu si vede ma non si può cliccare (la pagina /shop/ resta
+  // raggiungibile dal link diretto). Metti true per riattivarla.
+  shopInMenu: false,
 };

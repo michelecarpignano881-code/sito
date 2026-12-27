@@ -13,7 +13,7 @@ const other: Lang = lang === 'en' ? 'it' : 'en';
 const links = [
   { href: '/projects/', label: t(lang, 'nav.projects') },
   { href: '/lab/', label: t(lang, 'nav.lab') },
-  { href: '/shop/', label: t(lang, 'nav.shop') },
+  { href: '/shop/', label: t(lang, 'nav.shop'), off: !SITE.shopInMenu },
   { href: '/about/', label: t(lang, 'nav.about') },
 ];
 ---
@@ -29,9 +29,13 @@ const links = [
         {
           links.map((l) => (
             <li>
-              <a href={localePath(lang, l.href)} aria-current={path.startsWith(l.href) ? 'page' : undefined}>
-                {l.label}
-              </a>
+              {l.off ? (
+                <a class="nav-off" role="link" aria-disabled="true">{l.label}</a>
+              ) : (
+                <a href={localePath(lang, l.href)} aria-current={path.startsWith(l.href) ? 'page' : undefined}>
+                  {l.label}
+                </a>
+              )}
             </li>
           ))
         }
