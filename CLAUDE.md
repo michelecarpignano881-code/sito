@@ -24,7 +24,7 @@ src/content/projects/<slug>/
 - Lo schema dei campi è in `src/content.config.ts`: se un campo non è nello schema, non usarlo.
 
 ## Riparazioni
-Riparazioni di macchinari, stampanti comprese (non automobili). Sezione separata dai progetti: `src/content/repairs/<slug>/` con `index.md`, `it.md`, `images/` (modelli: `templates/scheda-riparazione.md` e `.it.md`).
+Riparazioni di macchine per la stampa 3D. Sezione separata dai progetti: `src/content/repairs/<slug>/` con `index.md`, `it.md`, `images/` (modelli: `templates/scheda-riparazione.md` e `.it.md`).
 - Valgono le stesse regole d'oro: niente dati inventati, `draft: true` finché Michele non approva.
 - La sezione e la voce di menu compaiono online solo quando c'è almeno una riparazione con `draft: false`.
 - Nelle foto niente targhe, numeri di telaio o di serie, né nomi o volti di altre persone.
