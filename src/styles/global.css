@@ -1687,3 +1687,12 @@ main { overflow-x: clip; }
 /* Servizio di riparazione: dati e modulo affiancati, uno sotto l'altro su schermi stretti */
 .repair-service { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 1.4rem; align-items: start; margin-block: 1.6rem 2.5rem; }
 .repair-service .request-form { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* Certificazioni in "Chi sono" */
+.certs { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 1.4rem; }
+.cert { background: var(--surface); border: 1.5px solid var(--border); }
+.cert .zoomable { border: 0; border-bottom: 1.5px solid var(--border); }
+.cert .zoomable img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+.cert-body { padding: 1rem 1.1rem 1.2rem; }
+.cert-body h3 { margin: 0.2rem 0 0.4rem; }
+.cert-body p { margin: 0 0 0.3rem; }

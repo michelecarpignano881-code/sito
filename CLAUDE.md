@@ -30,6 +30,11 @@ Riparazioni di macchine per la stampa 3D. Sezione separata dai progetti: `src/co
 - Finché non c'è il servizio aperto o una riparazione con `draft: false`, online la voce di menu è in grigio e la pagina mostra solo un avviso (come lo Shop).
 - Nelle foto niente targhe, numeri di telaio o di serie, né nomi o volti di altre persone.
 
+## Certificazioni
+Attestati dei corsi, mostrati in "Chi sono": `src/content/certifications/<slug>/index.md` (modello: `templates/certificazione.md`).
+- Prima di pubblicare l'immagine di un attestato coprire data e luogo di nascita, codice fiscale, firme e codici personali. L'originale non va nel repository, che è pubblico.
+- Online compaiono solo quelle con `draft: false`, quando Michele approva.
+
 ## Regole d'oro (valgono per TUTTI gli agenti)
 1. **Non inventare mai dati tecnici**: tempi, materiali, marche, misure, peso, impostazioni, stampante, software, date. Se mancano scrivi esattamente `DA COMPLETARE`.
 2. **Non inventare fatti** nemmeno nei testi (difficoltà incontrate, numero di prototipi, scopo del progetto): solo ciò che Michele ha detto o che si vede nelle foto. Lo stile può essere migliorato, i fatti no.

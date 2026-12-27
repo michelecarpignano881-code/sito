@@ -232,6 +232,24 @@ const about = defineCollection({
     }),
 });
 
+// Certificazioni dei corsi, mostrate in "Chi sono": src/content/certifications/<slug>/index.md
+// Modello: templates/certificazione.md. La sezione compare online solo con almeno una draft: false.
+const certifications = defineCollection({
+  loader: glob({ pattern: '*/index.md', base: './src/content/certifications', generateId: folderId }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(), // nome del corso in inglese
+      titleIt: z.string(), // nome del corso in italiano
+      issuer: z.string(), // ente che rilascia l'attestato
+      date: z.string(), // AAAA-MM (o AAAA-MM-GG)
+      hours: z.number().positive().optional(), // durata in ore
+      // attestato come immagine, già senza dati personali (data di nascita, codice fiscale, firme)
+      image: image().optional(),
+      url: z.string().url().optional(), // pagina ufficiale di verifica
+      draft: z.boolean().default(true),
+    }),
+});
+
 // Pagina "Lab / Laboratorio": src/content/lab/en.md e it.md
 const lab = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/lab' }),
@@ -271,4 +289,4 @@ const privacy = defineCollection({
   }),
 });
 
-export const collections = { projects, projectsIt, repairs, repairsIt, repairService, about, lab, privacy };
+export const collections = { projects, projectsIt, repairs, repairsIt, repairService, certifications, about, lab, privacy };
