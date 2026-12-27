@@ -1,7 +1,7 @@
 ---
 import { SITE } from '../config/site';
 import Monogram from './Monogram.astro';
-import { t, type Lang } from '../i18n/ui';
+import { localePath, t, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -23,18 +23,17 @@ const year = new Date().getFullYear();
       <div><b>{t(lang, 'cart.author')}</b>{SITE.author}</div>
       <div><b>©</b>{year} · {t(lang, 'footer.rights')}</div>
     </div>
-    {
-      socials.length > 0 && (
-        <ul class="socials">
-          {socials.map((s) => (
-            <li>
-              <a href={s.href} rel="noopener" target="_blank">
-                {s.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )
-    }
+    <ul class="socials">
+      {socials.map((s) => (
+        <li>
+          <a href={s.href} rel="noopener" target="_blank">
+            {s.label}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a href={localePath(lang, '/privacy/')}>{t(lang, 'privacy.link')}</a>
+      </li>
+    </ul>
   </div>
 </footer>
