@@ -254,6 +254,16 @@ const about = defineCollection({
     }),
 });
 
+// CV, nella stessa pagina: compare quando si clicca il bottone "CV". src/content/cv/en.md e it.md
+const cv = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/cv' }),
+  schema: z.object({
+    headline: z.string(),
+    skills: z.array(z.string()).default([]),
+    tools: z.array(z.string()).default([]), // software
+  }),
+});
+
 // Certificazioni dei corsi, mostrate in "Chi sono": src/content/certifications/<slug>/index.md
 // Modello: templates/certificazione.md. La sezione compare online solo con almeno una draft: false.
 const certifications = defineCollection({
@@ -311,4 +321,4 @@ const privacy = defineCollection({
   }),
 });
 
-export const collections = { projects, projectsIt, repairs, repairsIt, repairService, repairCalendar, certifications, about, lab, privacy };
+export const collections = { projects, projectsIt, repairs, repairsIt, repairService, repairCalendar, certifications, about, cv, lab, privacy };

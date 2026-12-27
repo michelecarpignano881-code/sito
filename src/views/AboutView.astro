@@ -18,6 +18,13 @@ assertComplete(`src/content/about/${entry.id}.md`, { ...entry.data, body: entry.
 const { Content } = await render(entry);
 const a = entry.data;
 
+// CV: sezione nascosta che si apre dal bottone (#cv, vedi .cv in global.css)
+const cvEntry = (await getEntry('cv', lang)) ?? (await getEntry('cv', 'en'));
+if (!cvEntry) throw new Error('Manca src/content/cv/en.md');
+assertComplete(`src/content/cv/${cvEntry.id}.md`, { ...cvEntry.data, body: cvEntry.body });
+const { Content: CvContent } = await render(cvEntry);
+const cv = cvEntry.data;
+
 // Certificazioni dei corsi, dalla più recente: online solo quelle con draft: false
 const certs = await Promise.all(
   (await getCollection('certifications'))
@@ -33,13 +40,14 @@ const certs = await Promise.all(
 
 <Base lang={lang} path="/about/" title={t(lang, 'about.title')} description={a.headline}>
   <section class="container section about">
-    <div class="about-head">
+    <div class="about-head" id="intro">
       {a.photo && <Image src={a.photo} alt={SITE.author} width={320} class="about-photo" />}
       <div>
         <h1><Val v={a.title} /></h1>
         <p class="lead"><Val v={a.headline} /></p>
         <div class="actions">
           <a class="btn btn-primary" href={localePath(lang, '/projects/')}>{t(lang, 'home.cta.projects')}</a>
+          <a class="btn btn-secondary" href="#cv">{t(lang, 'about.cv')}</a>
           {
             SITE.contactEmail && (
               <a class="btn btn-secondary" href={`mailto:${SITE.contactEmail}`}>
@@ -95,5 +103,28 @@ const certs = await Promise.all(
         </>
       )
     }
+
+    <section class="cv" id="cv" aria-labelledby="cv-title">
+      <h2 id="cv-title">{t(lang, 'about.cv')}</h2>
+      <p class="lead"><Val v={cv.headline} /></p>
+      <div class="prose"><CvContent /></div>
+      {
+        cv.skills.length > 0 && (
+          <>
+            <h3>{t(lang, 'about.skills')}</h3>
+            <ul class="chips">{cv.skills.map((s) => <li><Val v={s} /></li>)}</ul>
+          </>
+        )
+      }
+      {
+        cv.tools.length > 0 && (
+          <>
+            <h3>{t(lang, 'about.software')}</h3>
+            <ul class="chips">{cv.tools.map((s) => <li><Val v={s} /></li>)}</ul>
+          </>
+        )
+      }
+      <p class="actions"><a class="btn btn-secondary" href="#intro">{t(lang, 'about.cvClose')}</a></p>
+    </section>
   </section>
 </Base>

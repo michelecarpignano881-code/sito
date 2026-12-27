@@ -39,5 +39,5 @@ Alternative con piano gratuito: Cloudflare Pages o Netlify (collegano lo stesso 
 
 ## Da completare prima della prima pubblicazione
 - `src/config/site.ts`: email contatti, profilo MakerWorld, social.
-- `src/content/about/en.md` e `it.md`: la presentazione di Carpi Lab (la build si ferma finché contengono `DA COMPLETARE`).
+- `src/content/about/en.md` e `it.md`: la presentazione di Carpi Lab; `src/content/cv/en.md` e `it.md`: il CV, che si apre dal bottone (la build si ferma finché contengono `DA COMPLETARE`).
 - `astro.config.mjs`: il dominio in `site`.
