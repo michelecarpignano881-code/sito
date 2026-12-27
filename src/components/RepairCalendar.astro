@@ -1,0 +1,116 @@
+---
+// Calendario delle riparazioni, dentro il modulo di richiesta. Le date stanno in
+// src/content/repair-calendar/index.md. Il giorno scelto finisce nell'email: non è una prenotazione.
+import { getEntry } from 'astro:content';
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const entry = await getEntry('repairCalendar', 'index');
+if (!entry) throw new Error('Manca src/content/repair-calendar/index.md');
+---
+
+<div
+  class="cal"
+  data-cal={JSON.stringify(entry.data)}
+  data-lang={lang}
+  data-l-free={t(lang, 'cal.free')}
+  data-l-booked={t(lang, 'cal.booked')}
+  data-l-repair={t(lang, 'cal.repair')}
+  data-l-any={t(lang, 'cal.any')}
+>
+  <p class="cal-now" data-now hidden>{t(lang, 'cal.now')}</p>
+  <p class="delivery-label">{t(lang, 'cal.title')}</p>
+  <div class="cal-head">
+    <button type="button" data-prev aria-label={t(lang, 'cal.prev')}>←</button>
+    <strong data-month aria-live="polite"></strong>
+    <button type="button" data-next aria-label={t(lang, 'cal.next')}>→</button>
+  </div>
+  <div class="cal-grid" data-days></div>
+  <ul class="cal-legend">
+    <li><i class="is-free"></i>{t(lang, 'cal.free')}</li>
+    <li><i class="is-booked"></i>{t(lang, 'cal.booked')}</li>
+    <li><i class="is-repair"></i>{t(lang, 'cal.repair')}</li>
+  </ul>
+  <p class="muted small" data-empty hidden>{t(lang, 'cal.none')}</p>
+  <p class="cal-chosen" aria-live="polite">{t(lang, 'cal.chosen')}: <strong data-chosen>{t(lang, 'cal.any')}</strong></p>
+  <p class="muted small">{t(lang, 'cal.note')}</p>
+  <input type="hidden" name="slot" />
+</div>
+
+<script>
+  type Cal = { available: string[]; booked: string[]; inRepair: { from: string; to: string }[] };
+  const iso = (y: number, m: number, d: number) =>
+    `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+
+  document.querySelectorAll<HTMLElement>('[data-cal]').forEach((root) => {
+    const data: Cal = JSON.parse(root.dataset.cal!);
+    const locale = root.dataset.lang === 'it' ? 'it-IT' : 'en-GB';
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const input = $<HTMLInputElement>('input[name="slot"]');
+    const now = new Date();
+    const today = iso(now.getFullYear(), now.getMonth(), now.getDate());
+    const inRepair = (d: string) => data.inRepair.some((r) => d >= r.from && d <= r.to);
+    const free = data.available.filter((d) => d >= today).sort();
+    const long = (d: string) =>
+      new Date(`${d}T12:00`).toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+    $('[data-now]').hidden = !inRepair(today);
+    $('[data-empty]').hidden = free.length > 0;
+
+    // si parte dal mese della prima data libera; si scorre fino all'ultima data segnata
+    const monthOf = (d: string) => Number(d.slice(0, 4)) * 12 + Number(d.slice(5, 7)) - 1;
+    const first = monthOf(today);
+    const last = Math.max(first, ...[...data.available, ...data.booked, ...data.inRepair.map((r) => r.to)].map(monthOf));
+    let shown = free.length ? monthOf(free[0]) : first;
+    let chosen = '';
+
+    const draw = () => {
+      const y = Math.floor(shown / 12);
+      const m = shown % 12;
+      $('[data-month]').textContent = new Date(y, m, 1).toLocaleDateString(locale, { month: 'long', year: 'numeric' });
+      $<HTMLButtonElement>('[data-prev]').disabled = shown <= first;
+      $<HTMLButtonElement>('[data-next]').disabled = shown >= last;
+      const grid = $('[data-days]');
+      grid.replaceChildren();
+      for (let i = 0; i < 7; i++) {
+        const h = document.createElement('span'); // 1 gennaio 2024 era lunedì
+        h.className = 'cal-wd';
+        h.setAttribute('aria-hidden', 'true');
+        h.textContent = new Date(2024, 0, 1 + i).toLocaleDateString(locale, { weekday: 'short' }).slice(0, 2);
+        grid.append(h);
+      }
+      const days = new Date(y, m + 1, 0).getDate();
+      for (let n = 1; n <= days; n++) {
+        const d = iso(y, m, n);
+        const state = d < today ? '' : inRepair(d) ? 'repair' : data.booked.includes(d) ? 'booked' : free.includes(d) ? 'free' : '';
+        const el = document.createElement(state === 'free' ? 'button' : 'span');
+        el.className = `cal-day${state ? ` is-${state}` : ''}`;
+        el.textContent = String(n);
+        if (n === 1) el.style.gridColumnStart = String(((new Date(y, m, 1).getDay() + 6) % 7) + 1);
+        if (state) {
+          const label = `${long(d)}: ${root.dataset[state === 'free' ? 'lFree' : state === 'booked' ? 'lBooked' : 'lRepair']}`;
+          el.title = label;
+          el.setAttribute('aria-label', label);
+          if (state !== 'free') el.setAttribute('role', 'img');
+        }
+        if (el instanceof HTMLButtonElement) {
+          el.type = 'button';
+          el.setAttribute('aria-pressed', String(d === chosen));
+          el.addEventListener('click', () => {
+            chosen = chosen === d ? '' : d;
+            input.value = chosen ? long(chosen) : '';
+            $('[data-chosen]').textContent = input.value || root.dataset.lAny!;
+            grid.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === el && !!chosen)));
+          });
+        }
+        grid.append(el);
+      }
+    };
+    $('[data-prev]').addEventListener('click', () => { shown--; draw(); });
+    $('[data-next]').addEventListener('click', () => { shown++; draw(); });
+    draw();
+  });
+</script>

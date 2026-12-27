@@ -216,7 +216,31 @@ const repairService = defineCollection({
     price: z.string(), // preventivo, diagnosi, prezzi
     time: z.string(),
     warranty: z.string(), // garanzia sulla riparazione
+    pickup: z.string(), // cosa riceve il cliente prima del ritiro
   }),
+});
+
+// Calendario delle riparazioni: src/content/repair-calendar/index.md, date AAAA-MM-GG.
+// Solo date: mai nomi o dati dei clienti, il file è pubblico.
+const day = z.preprocess(
+  (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v),
+  z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Data da scrivere come AAAA-MM-GG'),
+);
+const repairCalendar = defineCollection({
+  loader: glob({ pattern: 'index.md', base: './src/content/repair-calendar' }),
+  schema: z
+    .object({
+      available: z.array(day).default([]), // giorni prenotabili
+      booked: z.array(day).default([]), // giorni già presi
+      inRepair: z.array(z.object({ from: day, to: day })).default([]), // riparazioni in corso, estremi compresi
+    })
+    .superRefine((c, ctx) => {
+      for (const r of c.inRepair)
+        if (r.to < r.from) ctx.addIssue({ code: 'custom', message: `Riparazione ${r.from}: la fine è prima dell'inizio` });
+      for (const d of c.available)
+        if (c.booked.includes(d) || c.inRepair.some((r) => d >= r.from && d <= r.to))
+          ctx.addIssue({ code: 'custom', message: `${d} è sia disponibile sia occupato` });
+    }),
 });
 
 // Pagina "About / Chi sono": src/content/about/en.md e it.md
@@ -229,6 +253,24 @@ const about = defineCollection({
       photo: image().optional(),
       skills: z.array(z.string()).default([]),
       tools: z.array(z.string()).default([]), // software
+    }),
+});
+
+// Certificazioni dei corsi, mostrate in "Chi sono": src/content/certifications/<slug>/index.md
+// Modello: templates/certificazione.md. La sezione compare online solo con almeno una draft: false.
+const certifications = defineCollection({
+  loader: glob({ pattern: '*/index.md', base: './src/content/certifications', generateId: folderId }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(), // nome del corso in inglese
+      titleIt: z.string(), // nome del corso in italiano
+      issuer: z.string(), // ente che rilascia l'attestato
+      date: z.string(), // AAAA-MM (o AAAA-MM-GG)
+      hours: z.number().positive().optional(), // durata in ore
+      // attestato come immagine, già senza dati personali (data di nascita, codice fiscale, firme)
+      image: image().optional(),
+      url: z.string().url().optional(), // pagina ufficiale di verifica
+      draft: z.boolean().default(true),
     }),
 });
 
@@ -271,4 +313,4 @@ const privacy = defineCollection({
   }),
 });
 
-export const collections = { projects, projectsIt, repairs, repairsIt, repairService, about, lab, privacy };
+export const collections = { projects, projectsIt, repairs, repairsIt, repairService, repairCalendar, certifications, about, lab, privacy };

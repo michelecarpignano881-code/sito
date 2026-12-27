@@ -1687,3 +1687,32 @@ main { overflow-x: clip; }
 /* Servizio di riparazione: dati e modulo affiancati, uno sotto l'altro su schermi stretti */
 .repair-service { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 1.4rem; align-items: start; margin-block: 1.6rem 2.5rem; }
 .repair-service .request-form { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* Certificazioni in "Chi sono" */
+.certs { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 1.4rem; }
+.cert { background: var(--surface); border: 1.5px solid var(--border); }
+.cert .zoomable { border: 0; border-bottom: 1.5px solid var(--border); }
+.cert .zoomable img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+.cert-body { padding: 1rem 1.1rem 1.2rem; }
+.cert-body h3 { margin: 0.2rem 0 0.4rem; }
+.cert-body p { margin: 0 0 0.3rem; }
+
+/* Calendario delle riparazioni: gli stati si distinguono anche senza il colore */
+.cal { display: grid; gap: 0.6rem; }
+.cal p { margin: 0; }
+.cal-now { border: 1.5px solid var(--red); padding: 0.6rem 0.8rem; font-weight: 700; }
+.cal-head { display: flex; align-items: center; justify-content: space-between; }
+.cal-head strong::first-letter { text-transform: uppercase; }
+.cal-head button { width: 44px; height: 44px; font: inherit; color: var(--text); background: var(--surface); border: 1.5px solid var(--border); cursor: pointer; }
+.cal-head button:disabled { opacity: 0.3; cursor: default; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; font-family: var(--mono); font-size: 0.88rem; }
+.cal-wd { text-align: center; font-size: 0.7rem; text-transform: uppercase; color: var(--muted); }
+.cal-day { display: grid; place-items: center; min-height: 44px; padding: 0; font: inherit; color: var(--muted); background: none; border: 1.5px solid transparent; }
+.cal .is-free { color: var(--accent); background: var(--accent-soft); border: 1.5px solid var(--accent); font-weight: 700; }
+button.cal-day { cursor: pointer; }
+button.cal-day:hover, button.cal-day[aria-pressed='true'] { background: var(--accent); color: var(--accent-text); }
+.cal .is-booked { border: 1.5px solid var(--hairline); text-decoration: line-through; background: repeating-linear-gradient(135deg, transparent 0 5px, var(--hairline) 5px 6px); }
+.cal .is-repair { border: 1.5px dashed var(--red); color: var(--text); }
+.cal-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; list-style: none; margin: 0; padding: 0; font-size: 0.8rem; }
+.cal-legend li { display: flex; align-items: center; gap: 0.4rem; }
+.cal-legend i { width: 16px; height: 16px; }

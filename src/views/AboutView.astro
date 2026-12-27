@@ -1,6 +1,6 @@
 ---
-import { Image } from 'astro:assets';
-import { getEntry, render } from 'astro:content';
+import { getImage, Image } from 'astro:assets';
+import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Val from '../components/Val.astro';
 import CopyEmail from '../components/CopyEmail.astro';
@@ -17,6 +17,18 @@ if (!entry) throw new Error('Manca src/content/about/en.md');
 assertComplete(`src/content/about/${entry.id}.md`, { ...entry.data, body: entry.body });
 const { Content } = await render(entry);
 const a = entry.data;
+
+// Certificazioni dei corsi, dalla più recente: online solo quelle con draft: false
+const certs = await Promise.all(
+  (await getCollection('certifications'))
+    .filter((c) => import.meta.env.DEV || !c.data.draft)
+    .sort((x, y) => y.data.date.localeCompare(x.data.date) || x.id.localeCompare(y.id))
+    .map(async ({ id, data }) => {
+      assertComplete(`src/content/certifications/${id}/index.md`, data);
+      const big = data.image && (await getImage({ src: data.image, width: Math.min(1600, data.image.width), format: 'webp' })).src;
+      return { ...data, name: lang === 'it' ? data.titleIt : data.title, big };
+    }),
+);
 ---
 
 <Base lang={lang} path="/about/" title={t(lang, 'about.title')} description={a.headline}>
@@ -57,6 +69,32 @@ const a = entry.data;
     </div>
 
     <div class="prose"><Content /></div>
+
+    {
+      certs.length > 0 && (
+        <>
+          <h2 id="certifications">{t(lang, 'about.certs')}</h2>
+          <ul class="certs">
+            {certs.map((c) => (
+              <li class="cert">
+                {c.image && (
+                  <a class="zoomable" href={c.big} data-lightbox aria-label={`${t(lang, 'cert.view')}: ${c.name}`}>
+                    <Image src={c.image} alt={`${t(lang, 'cert.view')}: ${c.name}`} widths={[400, 800]} sizes="(max-width: 700px) 100vw, 320px" />
+                  </a>
+                )}
+                <div class="cert-body">
+                  {c.draft && <span class="missing">DRAFT</span>}
+                  <h3><Val v={c.name} /></h3>
+                  <p><Val v={c.issuer} /></p>
+                  <p class="muted small"><Val v={c.date} />{c.hours && ` · ${c.hours} ${t(lang, 'cert.hours')}`}</p>
+                  {c.url && <a href={c.url} target="_blank" rel="noopener" aria-label={`${t(lang, 'cert.verify')}: ${c.name}`}>{t(lang, 'cert.verify')} ↗</a>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
 
     {
       a.skills.length > 0 && (

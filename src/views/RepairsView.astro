@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import RepairCalendar from '../components/RepairCalendar.astro';
 import CopyEmail from '../components/CopyEmail.astro';
 import RequestForm from '../components/RequestForm.astro';
 import Val from '../components/Val.astro';
@@ -30,6 +31,7 @@ const info: [UIKey, string][] = service
       ['service.price', service.price],
       ['service.time', service.time],
       ['service.warranty', service.warranty],
+      ['service.pickup', service.pickup],
       ['service.affiliation', service.affiliation],
     ]
   : [];
@@ -51,7 +53,7 @@ const info: [UIKey, string][] = service
           {SITE.contactEmail && (
             <section class="buybox">
               <h2>{t(lang, 'service.title')}</h2>
-              <RequestForm lang={lang} repair />
+              <RequestForm lang={lang} repair><RepairCalendar lang={lang} /></RequestForm>
               <CopyEmail lang={lang} />
             </section>
           )}
