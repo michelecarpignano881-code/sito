@@ -26,7 +26,8 @@ src/content/projects/<slug>/
 ## Riparazioni
 Riparazioni di macchine per la stampa 3D. Sezione separata dai progetti: `src/content/repairs/<slug>/` con `index.md`, `it.md`, `images/` (modelli: `templates/scheda-riparazione.md` e `.it.md`).
 - Valgono le stesse regole d'oro: niente dati inventati, `draft: true` finché Michele non approva.
-- La sezione e la voce di menu compaiono online solo quando c'è almeno una riparazione con `draft: false`.
+- Il **servizio** di riparazione (testi in `src/content/repair-service/`) resta spento finché Michele non dà l'ok: `repairServiceOpen` in `src/config/site.ts`. Mai scrivere o far intendere che sia un centro assistenza ufficiale Bambu Lab.
+- Finché non c'è il servizio aperto o una riparazione con `draft: false`, online la voce di menu è in grigio e la pagina mostra solo un avviso (come lo Shop).
 - Nelle foto niente targhe, numeri di telaio o di serie, né nomi o volti di altre persone.
 
 ## Regole d'oro (valgono per TUTTI gli agenti)

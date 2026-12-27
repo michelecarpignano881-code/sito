@@ -145,7 +145,7 @@ const projectsIt = defineCollection({
 // SCHEDA RIPARAZIONE (sezione "Riparazioni")
 // src/content/repairs/<slug>/index.md (inglese + dati) e it.md (traduzione).
 // Modello commentato: templates/scheda-riparazione.md
-// La sezione compare nel sito e nel menu solo quando c'è almeno una scheda con draft: false.
+// La sezione si attiva nel sito con almeno una scheda con draft: false, o con il servizio aperto.
 // ---------------------------------------------------------------------------
 const REPAIR_PHASES = ['fault', 'diagnosis', 'parts', 'repair', 'test', 'result'] as const;
 
@@ -205,6 +205,20 @@ const repairsIt = defineCollection({
   }),
 });
 
+// Servizio di riparazione: src/content/repair-service/en.md e it.md
+// Online solo con repairServiceOpen: true in src/config/site.ts; con "DA COMPLETARE" la build si ferma.
+const repairService = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/repair-service' }),
+  schema: z.object({
+    intro: z.string(),
+    affiliation: z.string(), // rapporto con Bambu Lab (es. non è un centro ufficiale)
+    area: z.string(), // dove, e come si consegna la macchina
+    price: z.string(), // preventivo, diagnosi, prezzi
+    time: z.string(),
+    warranty: z.string(), // garanzia sulla riparazione
+  }),
+});
+
 // Pagina "About / Chi sono": src/content/about/en.md e it.md
 const about = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/about' }),
@@ -257,4 +271,4 @@ const privacy = defineCollection({
   }),
 });
 
-export const collections = { projects, projectsIt, repairs, repairsIt, about, lab, privacy };
+export const collections = { projects, projectsIt, repairs, repairsIt, repairService, about, lab, privacy };

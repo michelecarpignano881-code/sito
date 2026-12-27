@@ -1,15 +1,17 @@
 ---
 // Modulo di richiesta. Non invia nulla: prepara solo un'email nel programma di posta del visitatore.
-// Con `title` chiede il pezzo stampato di quel progetto; senza, raccoglie l'idea di un progetto nuovo.
+// Con `title` chiede il pezzo stampato di quel progetto; senza, raccoglie l'idea di un progetto nuovo;
+// con `repair` chiede la riparazione di una stampante (consegna e pagamento sono scritti nella pagina).
 import { SITE } from '../config/site';
 import { localePath, t, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
   title?: string;
+  repair?: boolean;
 }
-const { lang, title } = Astro.props;
-const subject = title ? `${t(lang, 'buy.subject')}: ${title}` : t(lang, 'idea.subject');
+const { lang, title, repair = false } = Astro.props;
+const subject = repair ? t(lang, 'fix.subject') : title ? `${t(lang, 'buy.subject')}: ${title}` : t(lang, 'idea.subject');
 ---
 
 <form
@@ -18,7 +20,10 @@ const subject = title ? `${t(lang, 'buy.subject')}: ${title}` : t(lang, 'idea.su
   data-to={SITE.contactEmail}
   data-subject={subject}
   data-title={title ?? ''}
-  data-intro={t(lang, title ? 'req.body.intro' : 'idea.body.intro')}
+  data-intro={t(lang, repair ? 'fix.body.intro' : title ? 'req.body.intro' : 'idea.body.intro')}
+  data-repair={repair ? '' : undefined}
+  data-l-model={t(lang, 'fix.model')}
+  data-l-fault={t(lang, 'fix.fault')}
   data-page={t(lang, 'req.body.page')}
   data-l-qty={t(lang, 'req.qty')}
   data-l-custom={t(lang, 'req.custom')}
@@ -28,7 +33,18 @@ const subject = title ? `${t(lang, 'buy.subject')}: ${title}` : t(lang, 'idea.su
   data-l-payment={t(lang, 'req.payment')}
   data-l-satispay={t(lang, 'req.payment.only')}
 >
-  {title ? (
+  {repair ? (
+    <>
+      <label>
+        <span>{t(lang, 'fix.model')}</span>
+        <input name="model" type="text" maxlength="120" required />
+      </label>
+      <label>
+        <span>{t(lang, 'fix.fault')}</span>
+        <textarea name="fault" rows="5" maxlength="1200" required placeholder={t(lang, 'fix.fault.ph')}></textarea>
+      </label>
+    </>
+  ) : title ? (
     <>
       <label>
         <span>{t(lang, 'req.qty')}</span>
@@ -50,17 +66,17 @@ const subject = title ? `${t(lang, 'buy.subject')}: ${title}` : t(lang, 'idea.su
     </label>
   )}
   {/* consegna solo di persona, a Torino: niente spedizioni */}
-  <div class="delivery-info">
+  {!repair && <div class="delivery-info">
     <span class="delivery-label">{t(lang, 'req.delivery')}</span>
     <p>🤝 {t(lang, 'req.handover')}</p>
     <p class="muted small">{t(lang, 'req.handover.note')}</p>
     <span class="delivery-label">{t(lang, 'req.payment')}</span>
     <p>💳 {t(lang, 'req.payment.only')}</p>
-  </div>
-  <label>
+  </div>}
+  {!repair && <label>
     <span>{t(lang, 'req.notes')}</span>
     <textarea name="notes" rows="3" maxlength="800"></textarea>
-  </label>
+  </label>}
   <label>
     <span>{t(lang, 'req.name')}</span>
     <input name="name" type="text" maxlength="80" autocomplete="name" />
@@ -101,13 +117,18 @@ const subject = title ? `${t(lang, 'buy.subject')}: ${title}` : t(lang, 'idea.su
       const d = form.dataset;
       const f = new FormData(form);
       const val = (k: string) => String(f.get(k) ?? '').trim();
-      const lines = d.title
+      const isRepair = d.repair !== undefined;
+      const lines = isRepair
+        ? [d.intro, '', `${d.lModel}: ${val('model')}`, '', `${d.lFault}`, val('fault')]
+        : d.title
         ? [d.intro, `"${d.title}"`, `${d.page}: ${location.href}`, '', `${d.lQty}: ${val('qty') || '1'}`]
         : [d.intro, '', val('idea'), ''];
       const clean = (l = '') => l.replace(/\s*\(.*\)\s*$/, ''); // toglie "(facoltativo)" e simili
       if (val('custom')) lines.push(`${clean(d.lCustom)}: ${val('custom')}`);
-      lines.push(`${d.lDelivery}: ${d.lHandover}`);
-      lines.push(`${d.lPayment}: ${d.lSatispay}`);
+      if (!isRepair) {
+        lines.push(`${d.lDelivery}: ${d.lHandover}`);
+        lines.push(`${d.lPayment}: ${d.lSatispay}`);
+      }
       if (val('notes')) lines.push('', `${clean(d.lNotes)}:`, val('notes'));
       if (val('name')) lines.push('', val('name'));
       const subject = d.subject ?? '';

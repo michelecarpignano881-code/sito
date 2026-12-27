@@ -1,10 +1,14 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import CopyEmail from '../components/CopyEmail.astro';
+import RequestForm from '../components/RequestForm.astro';
 import Val from '../components/Val.astro';
-import { localePath, t, type Lang } from '../i18n/ui';
-import { getRepairs, localizeRepair } from '../lib/repairs';
+import { SITE } from '../config/site';
+import { assertComplete } from '../lib/projects';
+import { localePath, t, type Lang, type UIKey } from '../i18n/ui';
+import { getRepairs, hasRepairsSection, localizeRepair, serviceVisible } from '../lib/repairs';
 
 interface Props {
   lang: Lang;
@@ -15,13 +19,47 @@ const repairs = (await getRepairs()).map((r) => ({
   r,
   text: localizeRepair(r, translations.find((x) => x.id === r.id), lang),
 }));
+const service = serviceVisible ? (await getEntry('repairService', lang))?.data : undefined;
+if (serviceVisible && !service) throw new Error(`Manca src/content/repair-service/${lang}.md`);
+if (service) assertComplete(`src/content/repair-service/${lang}.md`, service);
+const active = await hasRepairsSection();
+const lead = active ? (service?.intro ?? t(lang, 'repairs.intro')) : t(lang, 'repairs.paused');
+const info: [UIKey, string][] = service
+  ? [
+      ['service.area', service.area],
+      ['service.price', service.price],
+      ['service.time', service.time],
+      ['service.warranty', service.warranty],
+      ['service.affiliation', service.affiliation],
+    ]
+  : [];
 ---
 
-<Base lang={lang} path="/repairs/" title={t(lang, 'repairs.title')} description={t(lang, 'repairs.intro')}>
+<Base lang={lang} path="/repairs/" title={t(lang, 'repairs.title')} description={lead}>
   <section class="container section">
     <h1>{t(lang, 'repairs.title')}</h1>
-    <p class="lead">{t(lang, 'repairs.intro')}</p>
-    <div class="grid">
+    <p class="lead">{lead}</p>
+    {!active && <p><a class="btn btn-primary" href={localePath(lang, '/projects/')}>{t(lang, 'home.cta.projects')}</a></p>}
+    {service && (
+      <>
+        {!SITE.repairServiceOpen && <p class="draft-banner">{t(lang, 'project.draft')}</p>}
+        <div class="repair-service">
+          <section class="specs">
+            <h2>{t(lang, 'service.info')}</h2>
+            <dl>{info.map(([k, v]) => (<><dt>{t(lang, k)}</dt><dd><Val v={v} /></dd></>))}</dl>
+          </section>
+          {SITE.contactEmail && (
+            <section class="buybox">
+              <h2>{t(lang, 'service.title')}</h2>
+              <RequestForm lang={lang} repair />
+              <CopyEmail lang={lang} />
+            </section>
+          )}
+        </div>
+        {repairs.length > 0 && <h2>{t(lang, 'repairs.done')}</h2>}
+      </>
+    )}
+    {repairs.length > 0 && <div class="grid">
       {repairs.map(({ r, text }) => (
         <article class="card">
           <a href={localePath(lang, `/repairs/${r.id}/`)} class="card-link">
@@ -42,6 +80,6 @@ const repairs = (await getRepairs()).map((r) => ({
           </a>
         </article>
       ))}
-    </div>
+    </div>}
   </section>
 </Base>

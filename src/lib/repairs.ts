@@ -1,6 +1,13 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Lang } from '../i18n/ui';
+import { SITE } from '../config/site';
 import { MISSING } from './projects';
+
+/** Servizio di riparazione: online solo se aperto in site.ts, in anteprima sempre. */
+export const serviceVisible: boolean = import.meta.env.DEV || SITE.repairServiceOpen;
+
+/** La sezione è attiva se c'è il servizio o almeno una riparazione visibile. */
+export const hasRepairsSection = async () => serviceVisible || (await getRepairs()).length > 0;
 
 export type Repair = CollectionEntry<'repairs'>;
 export type RepairIt = CollectionEntry<'repairsIt'>;
@@ -35,11 +42,10 @@ export async function getRepairs(): Promise<Repair[]> {
 
 /**
  * Pagine della sezione: elenco (slug vuoto) + una pagina per riparazione.
- * Senza riparazioni visibili non viene creata nessuna pagina.
+ * L'elenco esiste sempre: con la sezione non attiva mostra solo un avviso, come lo Shop.
  */
 export async function repairPaths() {
   const repairs = await getRepairs();
-  if (repairs.length === 0) return [];
   return [
     { params: { slug: undefined }, props: { repair: undefined } },
     ...repairs.map((repair) => ({ params: { slug: repair.id }, props: { repair } })),
