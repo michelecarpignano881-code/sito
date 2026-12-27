@@ -1438,6 +1438,17 @@ nav a { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.0
 .delivery-info .delivery-label + p { margin-bottom: 0.1rem; }
 .delivery-info p + .delivery-label { margin-top: 0.4rem; }
 
+/* Pulsante di pagamento: rosso e simbolo Satispay, stile "express checkout" */
+.satispay-btn {
+  display: flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 3.4rem;
+  border-radius: 14px; background: #ff3d00; color: #fff; text-decoration: none;
+  font-family: var(--font); font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em;
+}
+.satispay-btn:hover { color: #fff; filter: brightness(0.93); }
+.shop-idea { max-width: 40rem; margin-bottom: 2.5rem; }
+.shop-idea .request-form { margin-top: 0; padding-top: 0; border-top: 0; }
+.satispay-btn svg { height: 1.75rem; width: auto; }
+
 /* =====================================================================
    ETICHETTE DEI PEZZI (bollatura d'assieme con i nomi)
    Pallino rosso bobina sul pezzo, richiamo in inchiostro, nome in un

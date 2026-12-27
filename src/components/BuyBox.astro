@@ -1,6 +1,7 @@
 ---
 import { SITE } from '../config/site';
 import CopyEmail from './CopyEmail.astro';
+import RequestForm from './RequestForm.astro';
 import { t, type Lang } from '../i18n/ui';
 import type { Project } from '../lib/projects';
 
@@ -29,65 +30,7 @@ const mailto = showPrinted ? `mailto:${SITE.contactEmail}?subject=${encodeURICom
         <>
           <details class="request">
             <summary class="btn btn-secondary">{t(lang, 'req.open')}</summary>
-            {/* Il modulo non invia nulla: prepara solo un'email nel programma di posta del visitatore */}
-            <form
-              class="request-form"
-              data-request
-              data-to={SITE.contactEmail}
-              data-subject={subject}
-              data-title={title}
-              data-intro={t(lang, 'req.body.intro')}
-              data-page={t(lang, 'req.body.page')}
-              data-l-qty={t(lang, 'req.qty')}
-              data-l-custom={t(lang, 'req.custom')}
-              data-l-notes={t(lang, 'req.notes')}
-              data-l-delivery={t(lang, 'req.delivery')}
-              data-l-handover={t(lang, 'req.handover')}
-              data-l-payment={t(lang, 'req.payment')}
-              data-l-satispay={t(lang, 'req.payment.only')}
-            >
-              <label>
-                <span>{t(lang, 'req.qty')}</span>
-                <div class="qty">
-                  <button type="button" data-step="-1" aria-label="−1">−</button>
-                  <input name="qty" type="number" min="1" max="999" value="1" inputmode="numeric" />
-                  <button type="button" data-step="1" aria-label="+1">+</button>
-                </div>
-              </label>
-              <label>
-                <span>{t(lang, 'req.custom')}</span>
-                <input name="custom" type="text" maxlength="120" placeholder={t(lang, 'req.custom.ph')} />
-              </label>
-              <!-- consegna solo di persona, a Torino: niente spedizioni -->
-              <div class="delivery-info">
-                <span class="delivery-label">{t(lang, 'req.delivery')}</span>
-                <p>🤝 {t(lang, 'req.handover')}</p>
-                <p class="muted small">{t(lang, 'req.handover.note')}</p>
-                <span class="delivery-label">{t(lang, 'req.payment')}</span>
-                <p>💳 {t(lang, 'req.payment.only')}</p>
-              </div>
-              <label>
-                <span>{t(lang, 'req.notes')}</span>
-                <textarea name="notes" rows="3" maxlength="800"></textarea>
-              </label>
-              <label>
-                <span>{t(lang, 'req.name')}</span>
-                <input name="name" type="text" maxlength="80" autocomplete="name" />
-              </label>
-              <button type="submit" class="btn btn-primary">{t(lang, 'req.send')} ✉</button>
-              <p class="muted small">{t(lang, 'req.hint')}</p>
-              <div class="request-ready" data-ready hidden aria-live="polite">
-                <p>{t(lang, 'req.ready')}</p>
-                <div class="request-ways">
-                  <a class="btn btn-secondary" data-way="mail" href="#">✉ {t(lang, 'req.mailapp')}</a>
-                  <a class="btn btn-secondary" data-way="gmail" href="#" target="_blank" rel="noopener">{t(lang, 'req.gmail')} ↗</a>
-                  <button type="button" class="btn btn-secondary" data-way="copy" data-label={t(lang, 'req.copy')} data-done={t(lang, 'req.copied')}>
-                    {t(lang, 'req.copy')}
-                  </button>
-                </div>
-                <p class="muted small">{t(lang, 'req.to')}: <span class="copy-email-address">{SITE.contactEmail}</span></p>
-              </div>
-            </form>
+            <RequestForm lang={lang} title={title} />
           </details>
           <noscript>
             <a class="btn btn-secondary" href={mailto}>{t(lang, 'buy.printed')}</a>
@@ -99,64 +42,3 @@ const mailto = showPrinted ? `mailto:${SITE.contactEmail}?subject=${encodeURICom
     </aside>
   )
 }
-
-<script>
-  document.querySelectorAll<HTMLFormElement>('[data-request]').forEach((form) => {
-    const qty = form.querySelector<HTMLInputElement>('input[name="qty"]')!;
-    form.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
-      b.addEventListener('click', () => {
-        const n = Math.min(999, Math.max(1, (parseInt(qty.value, 10) || 1) + Number(b.dataset.step)));
-        qty.value = String(n);
-        qty.classList.remove('bump');
-        void qty.offsetWidth;
-        qty.classList.add('bump');
-      }),
-    );
-    form.addEventListener('submit', (ev) => {
-      ev.preventDefault();
-      const d = form.dataset;
-      const f = new FormData(form);
-      const val = (k: string) => String(f.get(k) ?? '').trim();
-      const lines = [
-        d.intro,
-        `"${d.title}"`,
-        `${d.page}: ${location.href}`,
-        '',
-        `${d.lQty}: ${val('qty') || '1'}`,
-      ];
-      const clean = (l = '') => l.replace(/\s*\(.*\)\s*$/, ''); // toglie "(facoltativo)" e simili
-      if (val('custom')) lines.push(`${clean(d.lCustom)}: ${val('custom')}`);
-      lines.push(`${d.lDelivery}: ${d.lHandover}`);
-      lines.push(`${d.lPayment}: ${d.lSatispay}`);
-      if (val('notes')) lines.push('', `${clean(d.lNotes)}:`, val('notes'));
-      if (val('name')) lines.push('', val('name'));
-      const subject = d.subject ?? '';
-      const body = lines.join('\n');
-      const mail = `mailto:${d.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(d.to ?? '')}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-      // Mostra sempre le alternative: il mailto non funziona se il visitatore non ha un programma di posta
-      const ready = form.querySelector<HTMLElement>('[data-ready]')!;
-      ready.querySelector<HTMLAnchorElement>('[data-way="mail"]')!.href = mail;
-      ready.querySelector<HTMLAnchorElement>('[data-way="gmail"]')!.href = gmail;
-      const copy = ready.querySelector<HTMLButtonElement>('[data-way="copy"]')!;
-      copy.onclick = async () => {
-        const text = `${d.to}\n${subject}\n\n${body}`;
-        try {
-          await navigator.clipboard.writeText(text);
-          copy.textContent = copy.dataset.done ?? '';
-          setTimeout(() => (copy.textContent = copy.dataset.label ?? ''), 2000);
-        } catch {
-          window.prompt('', text);
-        }
-      };
-      ready.hidden = false;
-      ready.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-
-      // Prova ad aprire subito il programma di posta
-      const a = document.createElement('a');
-      a.href = mail;
-      a.click();
-    });
-  });
-</script>
