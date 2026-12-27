@@ -3,6 +3,7 @@ import { SITE } from '../config/site';
 import Monogram from './Monogram.astro';
 import Wordmark from './Wordmark.astro';
 import { localePath, t, type Lang } from '../i18n/ui';
+import { getRepairs } from '../lib/repairs';
 
 interface Props {
   lang: Lang;
@@ -10,8 +11,11 @@ interface Props {
 }
 const { lang, path } = Astro.props;
 const other: Lang = lang === 'en' ? 'it' : 'en';
+// la voce compare solo quando c'è almeno una riparazione pubblicata (in anteprima anche le bozze)
+const hasRepairs = (await getRepairs()).length > 0;
 const links = [
   { href: '/projects/', label: t(lang, 'nav.projects') },
+  ...(hasRepairs ? [{ href: '/repairs/', label: t(lang, 'nav.repairs') }] : []),
   { href: '/lab/', label: t(lang, 'nav.lab') },
   { href: '/shop/', label: t(lang, 'nav.shop'), off: !SITE.shopOpen },
   { href: '/about/', label: t(lang, 'nav.about') },
@@ -25,7 +29,7 @@ const links = [
       <Wordmark width={128} class="brand-wordmark" label={SITE.name} />
     </a>
     <nav aria-label={t(lang, 'ui.mainNav')}>
-      <ul>
+      <ul class:list={{ 'nav-long': links.length > 4 }}>
         {
           links.map((l) => (
             <li>

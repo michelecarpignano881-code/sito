@@ -1651,3 +1651,29 @@ h1 { overflow-wrap: break-word; }
 }
 /* Il giro 3D è largo 100vw: dove la barra di scorrimento occupa spazio (Windows) non deve creare scorrimento laterale */
 main { overflow-x: clip; }
+
+/* Menu con 5 voci (c'è anche Riparazioni): si stringe per restare su una riga;
+   sotto i 375 px va su due, e --header-h segue l'altezza vera dell'intestazione */
+@media (max-width: 415px) {
+  nav ul.nav-long { gap: 0.3rem; }
+  nav ul.nav-long a { font-size: 0.7rem; letter-spacing: 0; }
+}
+@media (max-width: 374px) {
+  :root:has(.nav-long) { --header-h: 139px; }
+  nav ul.nav-long { flex-wrap: wrap; justify-content: flex-start; gap: 0 1.3rem; }
+  nav ul.nav-long a { font-size: 0.8rem; }
+}
+@media (max-height: 480px) and (min-width: 540px) and (max-width: 860px) {
+  .header-inner:has(.nav-long) { gap: 0.6rem; }
+  .header-inner:has(.nav-long) .brand-wordmark { display: none; }
+  nav ul.nav-long { gap: 0.45rem; }
+  nav ul.nav-long a { font-size: 0.66rem; letter-spacing: 0; }
+}
+@media (max-height: 480px) and (min-width: 660px) and (max-width: 860px) {
+  nav ul.nav-long { gap: 0.9rem; }
+  nav ul.nav-long a { font-size: 0.74rem; }
+}
+@media (max-height: 480px) and (min-width: 540px) and (max-width: 567px) {
+  nav ul.nav-long { gap: 0.4rem; }
+  nav ul.nav-long a { font-size: 0.6rem; }
+}

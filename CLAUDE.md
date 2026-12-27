@@ -23,6 +23,12 @@ src/content/projects/<slug>/
 - `<slug>`: minuscolo, parole separate da trattini, senza accenti (es. `supporto-cuffie`).
 - Lo schema dei campi è in `src/content.config.ts`: se un campo non è nello schema, non usarlo.
 
+## Riparazioni
+Sezione separata dai progetti: `src/content/repairs/<slug>/` con `index.md`, `it.md`, `images/` (modelli: `templates/scheda-riparazione.md` e `.it.md`).
+- Valgono le stesse regole d'oro: niente dati inventati, `draft: true` finché Michele non approva.
+- La sezione e la voce di menu compaiono online solo quando c'è almeno una riparazione con `draft: false`.
+- Nelle foto niente targhe, numeri di telaio o di serie, né nomi o volti di altre persone.
+
 ## Regole d'oro (valgono per TUTTI gli agenti)
 1. **Non inventare mai dati tecnici**: tempi, materiali, marche, misure, peso, impostazioni, stampante, software, date. Se mancano scrivi esattamente `DA COMPLETARE`.
 2. **Non inventare fatti** nemmeno nei testi (difficoltà incontrate, numero di prototipi, scopo del progetto): solo ciò che Michele ha detto o che si vede nelle foto. Lo stile può essere migliorato, i fatti no.
