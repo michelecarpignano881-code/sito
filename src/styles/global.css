@@ -1677,3 +1677,9 @@ main { overflow-x: clip; }
   nav ul.nav-long { gap: 0.4rem; }
   nav ul.nav-long a { font-size: 0.6rem; }
 }
+@media (min-width: 861px) and (max-width: 999px) {
+  .header-inner:has(.nav-long) { gap: 0.6rem 0.8rem; }
+  .header-inner:has(.nav-long) .header-tools { gap: 0.6rem; }
+  nav ul.nav-long { gap: 0.8rem; }
+  nav ul.nav-long a { font-size: 0.76rem; letter-spacing: 0.02em; }
+}
