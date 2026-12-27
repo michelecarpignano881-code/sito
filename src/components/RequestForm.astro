@@ -2,7 +2,7 @@
 // Modulo di richiesta. Non invia nulla: prepara solo un'email nel programma di posta del visitatore.
 // Con `title` chiede il pezzo stampato di quel progetto; senza, raccoglie l'idea di un progetto nuovo.
 import { SITE } from '../config/site';
-import { t, type Lang } from '../i18n/ui';
+import { localePath, t, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -67,6 +67,9 @@ const subject = title ? `${t(lang, 'buy.subject')}: ${title}` : t(lang, 'idea.su
   </label>
   <button type="submit" class="btn btn-primary">{t(lang, 'req.send')} ✉</button>
   <p class="muted small">{t(lang, 'req.hint')}</p>
+  <p class="muted small">
+    {t(lang, 'privacy.form')} <a href={localePath(lang, '/privacy/')}>{t(lang, 'privacy.form.link')}</a>
+  </p>
   <div class="request-ready" data-ready hidden aria-live="polite">
     <p>{t(lang, 'req.ready')}</p>
     <div class="request-ways">

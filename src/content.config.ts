@@ -183,4 +183,14 @@ const lab = defineCollection({
     }),
 });
 
-export const collections = { projects, projectsIt, about, lab };
+// Informativa privacy: src/content/privacy/en.md e it.md
+const privacy = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/privacy' }),
+  schema: z.object({
+    title: z.string(),
+    intro: z.string(),
+    updated: z.date(), // data dell'ultima modifica, mostrata in fondo alla pagina
+  }),
+});
+
+export const collections = { projects, projectsIt, about, lab, privacy };

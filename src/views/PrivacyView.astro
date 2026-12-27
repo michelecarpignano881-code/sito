@@ -1,0 +1,40 @@
+---
+// Informativa privacy. Va aggiornata ogni volta che il sito inizia a usare un servizio nuovo
+// (statistiche, video incorporati, moduli che inviano dati, un altro hosting o un'altra email).
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { t, type Lang } from '../i18n/ui';
+import { assertComplete } from '../lib/projects';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const entry = await getEntry('privacy', lang);
+if (!entry) throw new Error(`Manca src/content/privacy/${lang}.md`);
+assertComplete(`src/content/privacy/${entry.id}.md`, { ...entry.data, body: entry.body });
+const { Content } = await render(entry);
+const p = entry.data;
+const updated = p.updated.toLocaleDateString(lang === 'it' ? 'it-IT' : 'en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<Base lang={lang} path="/privacy/" title={p.title} description={p.intro}>
+  <section class="container section">
+    <h1>{p.title}</h1>
+    <p class="lead">{p.intro}</p>
+    <div class="prose privacy"><Content /></div>
+    <p class="muted small">{t(lang, 'privacy.updated')}: {updated}</p>
+  </section>
+</Base>
+
+<style>
+  .privacy :global(table) { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  .privacy :global(th),
+  .privacy :global(td) { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border: 1px solid var(--border); }
+  .privacy :global(a) { overflow-wrap: anywhere; }
+</style>
