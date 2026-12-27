@@ -65,14 +65,6 @@ const mailto = showPrinted ? `mailto:${SITE.contactEmail}?subject=${encodeURICom
                 <p class="muted small">{t(lang, 'req.handover.note')}</p>
                 <span class="delivery-label">{t(lang, 'req.payment')}</span>
                 <p>💳 {t(lang, 'req.payment.only')}</p>
-                {SITE.satispayUrl && (
-                  <>
-                    <p class="muted small">{t(lang, 'req.payment.note')}</p>
-                    <a class="btn btn-secondary" href={SITE.satispayUrl} target="_blank" rel="noopener">
-                      {t(lang, 'req.payment.open')} ↗
-                    </a>
-                  </>
-                )}
               </div>
               <label>
                 <span>{t(lang, 'req.notes')}</span>
@@ -101,6 +93,16 @@ const mailto = showPrinted ? `mailto:${SITE.contactEmail}?subject=${encodeURICom
             <a class="btn btn-secondary" href={mailto}>{t(lang, 'buy.printed')}</a>
           </noscript>
           <p class="muted small">{t(lang, 'buy.printed.note')}</p>
+          {SITE.satispayUrl && (
+            <div class="delivery-info" data-satispay>
+              <span class="delivery-label">{t(lang, 'req.payment')}</span>
+              <a class="btn btn-primary" href={SITE.satispayUrl} target="_blank" rel="noopener">
+                {t(lang, 'req.payment.open')} ↗
+              </a>
+              <p class="small">{t(lang, 'req.payment.how')}</p>
+              <p class="muted small">{t(lang, 'req.payment.note')}</p>
+            </div>
+          )}
           <CopyEmail lang={lang} />
         </>
       )}
