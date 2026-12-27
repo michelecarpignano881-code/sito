@@ -38,6 +38,6 @@ Senza dominio personalizzato l'indirizzo è `https://<utente>.github.io/<repo>/`
 Alternative con piano gratuito: Cloudflare Pages o Netlify (collegano lo stesso repository; comando di build `npm run build`, cartella `dist`). Controlla i limiti attuali prima di scegliere.
 
 ## Da completare prima della prima pubblicazione
-- `src/config/site.ts`: email contatti, profilo MakerWorld, social, CV.
-- `src/content/about/en.md` e `it.md`: la tua presentazione (la build si ferma finché contengono `DA COMPLETARE`).
+- `src/config/site.ts`: email contatti, profilo MakerWorld, social.
+- `src/content/about/en.md` e `it.md`: la presentazione di Carpi Lab (la build si ferma finché contengono `DA COMPLETARE`).
 - `astro.config.mjs`: il dominio in `site`.

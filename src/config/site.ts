@@ -22,9 +22,6 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/in/michele-carpignano',
   github: '',
 
-  // CV in PDF per i colloqui: metti il file in public/cv.pdf e scrivi '/cv.pdf'
-  cvPath: '',
-
   // true = il sito è online ma "solo con il link": i motori di ricerca non lo indicizzano
   // (meta robots + public/robots.txt). Metti false quando vuoi che compaia su Google.
   unlisted: true,

@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import Val from '../components/Val.astro';
 import CopyEmail from '../components/CopyEmail.astro';
 import { SITE } from '../config/site';
-import { t, type Lang } from '../i18n/ui';
+import { localePath, t, type Lang } from '../i18n/ui';
 import { assertComplete } from '../lib/projects';
 
 interface Props {
@@ -39,7 +39,7 @@ const certs = await Promise.all(
         <h1><Val v={a.title} /></h1>
         <p class="lead"><Val v={a.headline} /></p>
         <div class="actions">
-          {SITE.cvPath && <a class="btn btn-primary" href={SITE.cvPath} download>{t(lang, 'about.cv')}</a>}
+          <a class="btn btn-primary" href={localePath(lang, '/projects/')}>{t(lang, 'home.cta.projects')}</a>
           {
             SITE.contactEmail && (
               <a class="btn btn-secondary" href={`mailto:${SITE.contactEmail}`}>
@@ -92,23 +92,6 @@ const certs = await Promise.all(
               </li>
             ))}
           </ul>
-        </>
-      )
-    }
-
-    {
-      a.skills.length > 0 && (
-        <>
-          <h2>{t(lang, 'about.skills')}</h2>
-          <ul class="chips">{a.skills.map((s) => <li><Val v={s} /></li>)}</ul>
-        </>
-      )
-    }
-    {
-      a.tools.length > 0 && (
-        <>
-          <h2>{t(lang, 'about.software')}</h2>
-          <ul class="chips">{a.tools.map((s) => <li><Val v={s} /></li>)}</ul>
         </>
       )
     }

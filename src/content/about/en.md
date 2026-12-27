@@ -1,62 +1,19 @@
 ---
-title: "Hi, I'm Michele"
-headline: "Mechanical and mechatronics technician specialised in additive manufacturing for rapid prototyping."
+title: "Meet Carpi Lab"
+headline: "The site where I collect my 3D printing projects and show how they are made, from the first idea to the finished part."
 # photo: ./foto-michele.jpg      # metti la foto in questa cartella
-skills:
-  - "CAD design"
-  - "Additive manufacturing"
-  - "Rapid prototyping"
-  - "Benchmarking and value optimization"
-  - "Idea-generation workshops"
-  - "Teamwork in multidisciplinary teams"
-  - "Hands-on teaching (learning by doing)"
-tools:
-  - "Autodesk Fusion 360"
-  - "SolidWorks"
-  - "CATIA V5"
-  - "Siemens NX"
-  - "Inspire"
-  - "Ultimaker Cura"
-  - "Bambu Studio"
-  - "Excel / Google Sheets"
-  - "Power BI"
-  - "Canva"
 ---
 
-I like to come up with and design products that meet a human or social need, and I apply my creativity to solving problems. I'm interested in developing solutions starting from a problem and putting them into practice, using additive manufacturing for rapid prototyping.
+## What you'll find here
 
-I pay great attention to detail in every task and work well in a team. I'm also interested in training others and learning myself through the "learning by doing" method.
+**Projects.** Party favors, trophies, pendants and spare parts. Each page has the photos, the technical data and the main steps of the work. The files for some projects are on MakerWorld, linked from their page.
 
-## Experience
+**Lab.** The printer and the filaments I use, to explore in a 3D room.
 
-**Coordination team member ("cabina di regia") — "La cassettiera dei sé", Bella Storia**\
-*Oratorio Salesiano Michele Rua, Turin · March 2026 – present*\
-Relations with communication partners and event organisation; qualitative interviews with young people aged 14–25 and work on the narratives of the Barriera di Milano neighbourhood; design of activities for local youth; communication and content creation, including graphic materials for events and management of the "Bella Storia – la cassettiera dei sé" web page.
+## Not just the finished part
 
-**Value Optimization for vehicles cost reduction**\
-*MEC S.r.l. · June 2023 – July 2024 · higher-education apprenticeship*\
-Organised idea-generation workshops for cost reduction in the automotive sector, monitored ideas globally for Stellantis, and carried out automotive benchmarking analyses.
+The finished part is the last step of the work. Before it come the idea, the design, the prototypes and the printing: here I show those steps too, not just the result.
 
-**CAD designer — internship**\
-*Collins Aerospace · November 2019 – March 2020*\
-Developed covering systems for military components, using 3D printing technologies, to prevent chemical contamination of the parts during the painting process.
+## Who is behind it
 
-**Assistant trainer — MakerLab (volunteer)**\
-*Oratorio Salesiano Michele Rua, Turin · September 2022 – July 2023*\
-Supported digital training for primary and lower-secondary school students, helped design and run hands-on workshops, and assisted participants with MakerLab tools and equipment.
-
-## Education
-
-**Higher technical diploma in Additive Manufacturing and Prototyping** (innovation of mechanical processes and products) — Fondazione ITS per la Mobilità sostenibile Aerospazio / Meccatronica del Piemonte · October 2022 – July 2024\
-Final project work: idea generation for reducing the cost of company products.
-
-**Master in Competitive Benchmarking and Production Cost Optimization** — with MEC S.r.l. · January – May 2023\
-Benchmarking and value optimization analysis on coffee machines.
-
-**"Learning by doing" teaching course** — Oratorio Salesiano Michele Rua, Turin · September 2022 – June 2023
-
-**High-school diploma in Mechanics, Mechatronics and Energy** — Istituto Tecnico Salesiano Edoardo Agnelli, Turin · July 2022
-
-## Outside the workshop
-
-Passionate about design, technology and LEGO Ideas and Technic sets.
+I'm Michele Carpignano, a mechanical and mechatronics technician specialised in additive manufacturing. I like to come up with and design products that meet a human or social need, starting from a problem and using 3D printing to get to a prototype quickly.

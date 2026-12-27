@@ -251,8 +251,6 @@ const about = defineCollection({
       title: z.string(),
       headline: z.string(),
       photo: image().optional(),
-      skills: z.array(z.string()).default([]),
-      tools: z.array(z.string()).default([]), // software
     }),
 });
 
