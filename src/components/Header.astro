@@ -3,6 +3,7 @@ import { SITE } from '../config/site';
 import Monogram from './Monogram.astro';
 import Wordmark from './Wordmark.astro';
 import { localePath, t, type Lang } from '../i18n/ui';
+import { hasRepairsSection } from '../lib/repairs';
 
 interface Props {
   lang: Lang;
@@ -10,8 +11,11 @@ interface Props {
 }
 const { lang, path } = Astro.props;
 const other: Lang = lang === 'en' ? 'it' : 'en';
+// come lo Shop: voce visibile ma non cliccabile finché la sezione non è attiva (in anteprima sempre attiva)
+const repairsOpen = await hasRepairsSection();
 const links = [
   { href: '/projects/', label: t(lang, 'nav.projects') },
+  { href: '/repairs/', label: t(lang, 'nav.repairs'), off: !repairsOpen },
   { href: '/lab/', label: t(lang, 'nav.lab') },
   { href: '/shop/', label: t(lang, 'nav.shop'), off: !SITE.shopOpen },
   { href: '/about/', label: t(lang, 'nav.about') },
@@ -25,7 +29,7 @@ const links = [
       <Wordmark width={128} class="brand-wordmark" label={SITE.name} />
     </a>
     <nav aria-label={t(lang, 'ui.mainNav')}>
-      <ul>
+      <ul class="nav-long">
         {
           links.map((l) => (
             <li>

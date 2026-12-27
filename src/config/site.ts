@@ -32,4 +32,11 @@ export const SITE = {
   // false = Shop sospeso: voce del menu non cliccabile e pagina /shop/ con il solo avviso,
   // senza modulo né Satispay. Il contenuto resta in ShopView.astro: metti true per riaprirlo.
   shopOpen: false,
+
+  // false = servizio di riparazione non attivo, come lo Shop: voce del menu non cliccabile e
+  // pagina /repairs/ con il solo avviso. Il contenuto completo si vede in anteprima (npm run dev).
+  // Prima di mettere true, con l'ok di Michele: parte fiscale chiarita, dati completati in
+  // src/content/repair-service/, partita IVA indicata nel sito se aperta, e informativa privacy
+  // aggiornata (oggi parla solo del modulo dello Shop).
+  repairServiceOpen: false,
 };

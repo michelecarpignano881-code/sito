@@ -141,6 +141,84 @@ const projectsIt = defineCollection({
   }),
 });
 
+// ---------------------------------------------------------------------------
+// SCHEDA RIPARAZIONE (sezione "Riparazioni")
+// src/content/repairs/<slug>/index.md (inglese + dati) e it.md (traduzione).
+// Modello commentato: templates/scheda-riparazione.md
+// La sezione si attiva nel sito con almeno una scheda con draft: false, o con il servizio aperto.
+// ---------------------------------------------------------------------------
+const REPAIR_PHASES = ['fault', 'diagnosis', 'parts', 'repair', 'test', 'result'] as const;
+
+const repairs = defineCollection({
+  loader: glob({ pattern: '*/index.md', base: './src/content/repairs', generateId: folderId }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      summary: z.string(),
+      date: z.string(), // AAAA-MM-GG (o AAAA-MM)
+      status: z.enum(['repaired', 'in-progress', 'not-repairable']),
+      draft: z.boolean().default(true), // true = non pubblicato
+      cover: image().optional(),
+      coverAlt: z.string().default(''),
+
+      // Dati della macchina e del lavoro: i campi facoltativi assenti non compaiono in pagina
+      machine: z.string(), // tipo di macchina
+      model: z.string().optional(), // marca e modello
+      year: z.string().optional(),
+      fault: z.string(), // il guasto in una frase
+      partsReplaced: z.array(z.string()).default([]),
+      tools: z.array(z.string()).default([]),
+      repairTime: z.string().optional(),
+
+      process: z
+        .array(
+          z.object({
+            phase: z.enum(REPAIR_PHASES),
+            title: z.string(),
+            text: z.string(),
+            image: image().optional(),
+            imageAlt: z.string().optional(),
+          }),
+        )
+        .default([]),
+      gallery: z.array(z.object({ src: image(), alt: z.string() })).default([]),
+    }),
+});
+
+const repairsIt = defineCollection({
+  loader: glob({ pattern: '*/it.md', base: './src/content/repairs', generateId: folderId }),
+  schema: z.object({
+    title: z.string().optional(),
+    summary: z.string().optional(),
+    coverAlt: z.string().optional(),
+    machine: z.string().optional(),
+    model: z.string().optional(),
+    fault: z.string().optional(),
+    partsReplaced: z.array(z.string()).optional(),
+    tools: z.array(z.string()).optional(),
+    repairTime: z.string().optional(),
+    // stesso ordine di index.md
+    process: z
+      .array(z.object({ title: z.string().optional(), text: z.string().optional(), imageAlt: z.string().optional() }))
+      .optional(),
+    gallery: z.array(z.object({ alt: z.string() })).optional(),
+  }),
+});
+
+// Servizio di riparazione: src/content/repair-service/en.md e it.md
+// Online solo con repairServiceOpen: true in src/config/site.ts; con "DA COMPLETARE" la build si ferma.
+const repairService = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/repair-service' }),
+  schema: z.object({
+    intro: z.string(),
+    affiliation: z.string(), // rapporto con Bambu Lab (es. non è un centro ufficiale)
+    area: z.string(), // dove, e come si consegna la macchina
+    price: z.string(), // preventivo, diagnosi, prezzi
+    time: z.string(),
+    warranty: z.string(), // garanzia sulla riparazione
+  }),
+});
+
 // Pagina "About / Chi sono": src/content/about/en.md e it.md
 const about = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/about' }),
@@ -193,4 +271,4 @@ const privacy = defineCollection({
   }),
 });
 
-export const collections = { projects, projectsIt, about, lab, privacy };
+export const collections = { projects, projectsIt, repairs, repairsIt, repairService, about, lab, privacy };
