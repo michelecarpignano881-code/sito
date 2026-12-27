@@ -74,14 +74,11 @@ process:
     title: "The finished favor"
     text: "The model is made of two printed pieces, a box and a lid, that fit together to form the ballot box. Both are printed in red. The box has the slot on top. The lid is the panel carrying the white quote, with a finger tab; it slides out along guides."
 
-
 # --- SALES ---
 makerworld: "https://makerworld.com/en/models/2300669-graduation-favor-ballot-box"
-printedOnRequest: true
+printedOnRequest: false
 ---
 
 The model is published on MakerWorld as "Graduation favor ballot box" (January 2026).
-
-Available as a printed piece on request: the text on the lid can be customized.
 
 The quote on the lid reads, in Italian: *"A coloro che sfidano la solitudine, a chi la affronta nel silenzio e a chi cerca soluzioni collettive"* ("To those who challenge loneliness, to those who face it in silence, and to those who look for collective solutions").

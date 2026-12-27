@@ -38,6 +38,4 @@ print:
 
 Il modello è pubblicato su MakerWorld con il titolo "Graduation favor ballot box" (gennaio 2026).
 
-Disponibile anche come pezzo stampato su richiesta: la scritta sul coperchio si può personalizzare.
-
 Sul coperchio c'è la citazione: *"A coloro che sfidano la solitudine, a chi la affronta nel silenzio e a chi cerca soluzioni collettive"*.
