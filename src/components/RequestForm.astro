@@ -24,6 +24,7 @@ const subject = repair ? t(lang, 'fix.subject') : title ? `${t(lang, 'buy.subjec
   data-repair={repair ? '' : undefined}
   data-l-model={t(lang, 'fix.model')}
   data-l-fault={t(lang, 'fix.fault')}
+  data-l-slot={t(lang, 'cal.chosen')}
   data-page={t(lang, 'req.body.page')}
   data-l-qty={t(lang, 'req.qty')}
   data-l-custom={t(lang, 'req.custom')}
@@ -66,6 +67,8 @@ const subject = repair ? t(lang, 'fix.subject') : title ? `${t(lang, 'buy.subjec
     </label>
   )}
   {/* consegna solo di persona, a Torino: niente spedizioni */}
+  {/* calendario delle date, solo per le riparazioni */}
+  <slot />
   {!repair && <div class="delivery-info">
     <span class="delivery-label">{t(lang, 'req.delivery')}</span>
     <p>🤝 {t(lang, 'req.handover')}</p>
@@ -119,7 +122,7 @@ const subject = repair ? t(lang, 'fix.subject') : title ? `${t(lang, 'buy.subjec
       const val = (k: string) => String(f.get(k) ?? '').trim();
       const isRepair = d.repair !== undefined;
       const lines = isRepair
-        ? [d.intro, '', `${d.lModel}: ${val('model')}`, '', `${d.lFault}`, val('fault')]
+        ? [d.intro, '', `${d.lModel}: ${val('model')}`, '', `${d.lFault}`, val('fault'), ...(val('slot') ? ['', `${d.lSlot}: ${val('slot')}`] : [])]
         : d.title
         ? [d.intro, `"${d.title}"`, `${d.page}: ${location.href}`, '', `${d.lQty}: ${val('qty') || '1'}`]
         : [d.intro, '', val('idea'), ''];

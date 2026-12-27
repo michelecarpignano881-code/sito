@@ -216,7 +216,31 @@ const repairService = defineCollection({
     price: z.string(), // preventivo, diagnosi, prezzi
     time: z.string(),
     warranty: z.string(), // garanzia sulla riparazione
+    pickup: z.string(), // cosa riceve il cliente prima del ritiro
   }),
+});
+
+// Calendario delle riparazioni: src/content/repair-calendar/index.md, date AAAA-MM-GG.
+// Solo date: mai nomi o dati dei clienti, il file è pubblico.
+const day = z.preprocess(
+  (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v),
+  z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Data da scrivere come AAAA-MM-GG'),
+);
+const repairCalendar = defineCollection({
+  loader: glob({ pattern: 'index.md', base: './src/content/repair-calendar' }),
+  schema: z
+    .object({
+      available: z.array(day).default([]), // giorni prenotabili
+      booked: z.array(day).default([]), // giorni già presi
+      inRepair: z.array(z.object({ from: day, to: day })).default([]), // riparazioni in corso, estremi compresi
+    })
+    .superRefine((c, ctx) => {
+      for (const r of c.inRepair)
+        if (r.to < r.from) ctx.addIssue({ code: 'custom', message: `Riparazione ${r.from}: la fine è prima dell'inizio` });
+      for (const d of c.available)
+        if (c.booked.includes(d) || c.inRepair.some((r) => d >= r.from && d <= r.to))
+          ctx.addIssue({ code: 'custom', message: `${d} è sia disponibile sia occupato` });
+    }),
 });
 
 // Pagina "About / Chi sono": src/content/about/en.md e it.md
@@ -289,4 +313,4 @@ const privacy = defineCollection({
   }),
 });
 
-export const collections = { projects, projectsIt, repairs, repairsIt, repairService, certifications, about, lab, privacy };
+export const collections = { projects, projectsIt, repairs, repairsIt, repairService, repairCalendar, certifications, about, lab, privacy };
