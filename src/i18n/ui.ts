@@ -116,7 +116,7 @@ export const ui = {
     'projects.none': 'No project matches. Try another word or reset the filters.',
     'projects.reset': 'Reset',
     'nav.repairs': 'Repairs',
-    'repairs.title': 'Repairs',
+    'repairs.title': 'Machine Repairs',
     'repairs.intro': 'Every repair, from the fault to the final test.',
     'repair.back': 'All repairs',
     'repair.more': 'View repair',

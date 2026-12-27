@@ -10,7 +10,7 @@ draft: true                          # true finché Michele non approva
 coverAlt: "DA COMPLETARE"
 
 # --- MACCHINA E LAVORO (togli le righe facoltative che non servono) ---
-machine: "DA COMPLETARE"             # tipo di macchina
+machine: "DA COMPLETARE"             # tipo di macchinario, es. "3D printer"
 model: "DA COMPLETARE"               # facoltativo: marca e modello
 year: "DA COMPLETARE"                # facoltativo
 fault: "DA COMPLETARE"               # il guasto in una frase
