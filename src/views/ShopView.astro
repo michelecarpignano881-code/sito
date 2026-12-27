@@ -4,7 +4,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { SITE } from '../config/site';
 import CopyEmail from '../components/CopyEmail.astro';
 import RequestForm from '../components/RequestForm.astro';
-import { t, type Lang } from '../i18n/ui';
+import { localePath, t, type Lang } from '../i18n/ui';
 import { getProjects } from '../lib/projects';
 import { getCollection } from 'astro:content';
 
@@ -18,48 +18,58 @@ const files = projects.filter((p) => p.data.makerworld);
 const tr = (id: string) => translations.find((x) => x.id === id);
 ---
 
-<Base lang={lang} path="/shop/" title={t(lang, 'shop.title')} description={t(lang, 'shop.intro')}>
+<Base lang={lang} path="/shop/" title={t(lang, 'shop.title')} description={t(lang, SITE.shopOpen ? 'shop.intro' : 'shop.paused')}>
   <section class="container section">
     <h1>{t(lang, 'shop.title')}</h1>
-    <p class="lead">{t(lang, 'shop.intro')}</p>
-    {SITE.contactEmail && (
-      <div class="shop-idea">
-        <h2>{t(lang, 'idea.title')}</h2>
-        <p>{t(lang, 'idea.text')}</p>
-        <div class="buybox">
-          <RequestForm lang={lang} />
-          {SITE.satispayUrl && (
-            <a class="satispay-btn" data-satispay href={SITE.satispayUrl} target="_blank" rel="noopener" aria-label={t(lang, 'req.payment.open')}>
-              {/* simbolo Satispay (dal design system di pagoPA) */}
-              <svg viewBox="5 4.5 14.5 16" aria-hidden="true" fill="currentColor">
-                <path d="M7.57 20h4.226l6.678-6.274c.334-.314.526-.761.526-1.226 0-.465-.191-.912-.526-1.226L11.796 5H7.569a.317.317 0 0 0-.3.212.333.333 0 0 0 .083.364l7.154 6.721a.28.28 0 0 1 0 .407l-7.154 6.721a.333.333 0 0 0-.083.365.317.317 0 0 0 .3.211V20Z" />
-                <path d="m8.856 8.145-3.33 3.13c-.334.313-.526.76-.526 1.225 0 .465.191.912.526 1.226l3.33 3.128 2.528-2.375-1.89-1.776a.28.28 0 0 1 0-.407l1.89-1.776-2.528-2.375ZM16.43 5h-3.402l2.116 1.988 1.504-1.412a.333.333 0 0 0 .083-.365.317.317 0 0 0-.3-.212V5ZM15.144 18.012 13.028 20h3.403c.162 0 .26-.11.3-.212a.333.333 0 0 0-.083-.364l-1.504-1.413v.001Z" />
-              </svg>
-              <span>Satispay</span>
-            </a>
-          )}
-          <CopyEmail lang={lang} />
-        </div>
-      </div>
+    {!SITE.shopOpen && (
+      <>
+        <p class="lead">{t(lang, 'shop.paused')}</p>
+        <p><a class="btn btn-primary" href={localePath(lang, '/projects/')}>{t(lang, 'home.cta.projects')}</a></p>
+      </>
     )}
+    {SITE.shopOpen && (
+      <>
+        <p class="lead">{t(lang, 'shop.intro')}</p>
+        {SITE.contactEmail && (
+          <div class="shop-idea">
+            <h2>{t(lang, 'idea.title')}</h2>
+            <p>{t(lang, 'idea.text')}</p>
+            <div class="buybox">
+              <RequestForm lang={lang} />
+              {SITE.satispayUrl && (
+                <a class="satispay-btn" data-satispay href={SITE.satispayUrl} target="_blank" rel="noopener" aria-label={t(lang, 'req.payment.open')}>
+                  {/* simbolo Satispay (dal design system di pagoPA) */}
+                  <svg viewBox="5 4.5 14.5 16" aria-hidden="true" fill="currentColor">
+                    <path d="M7.57 20h4.226l6.678-6.274c.334-.314.526-.761.526-1.226 0-.465-.191-.912-.526-1.226L11.796 5H7.569a.317.317 0 0 0-.3.212.333.333 0 0 0 .083.364l7.154 6.721a.28.28 0 0 1 0 .407l-7.154 6.721a.333.333 0 0 0-.083.365.317.317 0 0 0 .3.211V20Z" />
+                    <path d="m8.856 8.145-3.33 3.13c-.334.313-.526.76-.526 1.225 0 .465.191.912.526 1.226l3.33 3.128 2.528-2.375-1.89-1.776a.28.28 0 0 1 0-.407l1.89-1.776-2.528-2.375ZM16.43 5h-3.402l2.116 1.988 1.504-1.412a.333.333 0 0 0 .083-.365.317.317 0 0 0-.3-.212V5ZM15.144 18.012 13.028 20h3.403c.162 0 .26-.11.3-.212a.333.333 0 0 0-.083-.364l-1.504-1.413v.001Z" />
+                  </svg>
+                  <span>Satispay</span>
+                </a>
+              )}
+              <CopyEmail lang={lang} />
+            </div>
+          </div>
+        )}
 
-    {
-      SITE.makerworldProfile && (
-        <p>
-          <a class="btn btn-primary" href={SITE.makerworldProfile} target="_blank" rel="noopener">
-            {t(lang, 'shop.profile')} ↗
-          </a>
-        </p>
-      )
-    }
+        {
+          SITE.makerworldProfile && (
+            <p>
+              <a class="btn btn-primary" href={SITE.makerworldProfile} target="_blank" rel="noopener">
+                {t(lang, 'shop.profile')} ↗
+              </a>
+            </p>
+          )
+        }
 
-    <h2>{t(lang, 'shop.files')}</h2>
-    {
-      files.length === 0 ? (
-        <p class="muted">{t(lang, 'shop.empty')}</p>
-      ) : (
-        <div class="grid">{files.map((p) => <ProjectCard project={p} it={tr(p.id)} lang={lang} />)}</div>
-      )
-    }
+        <h2>{t(lang, 'shop.files')}</h2>
+        {
+          files.length === 0 ? (
+            <p class="muted">{t(lang, 'shop.empty')}</p>
+          ) : (
+            <div class="grid">{files.map((p) => <ProjectCard project={p} it={tr(p.id)} lang={lang} />)}</div>
+          )
+        }
+      </>
+    )}
   </section>
 </Base>

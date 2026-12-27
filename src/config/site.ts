@@ -29,7 +29,7 @@ export const SITE = {
   // (meta robots + public/robots.txt). Metti false quando vuoi che compaia su Google.
   unlisted: true,
 
-  // false = la voce "Shop" del menu si vede ma non si può cliccare (la pagina /shop/ resta
-  // raggiungibile dal link diretto). Metti true per riattivarla.
-  shopInMenu: false,
+  // false = Shop sospeso: voce del menu non cliccabile e pagina /shop/ con il solo avviso,
+  // senza modulo né Satispay. Il contenuto resta in ShopView.astro: metti true per riaprirlo.
+  shopOpen: false,
 };
