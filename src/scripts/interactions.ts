@@ -29,6 +29,10 @@ document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn
 const header = document.querySelector<HTMLElement>('.site-header');
 const toTop = document.querySelector<HTMLButtonElement>('[data-to-top]');
 const progress = document.querySelector<HTMLElement>('[data-read-progress]');
+// L'intestazione cambia altezza con lo spazio (telefono, pieghevole aperto o chiuso, rotazione)
+if (header && 'ResizeObserver' in window) {
+  new ResizeObserver(() => root.style.setProperty('--header-h', `${header.offsetHeight}px`)).observe(header);
+}
 let ticking = false;
 function onScroll() {
   const y = window.scrollY;
@@ -51,6 +55,7 @@ window.addEventListener(
   },
   { passive: true },
 );
+window.addEventListener('resize', onScroll); // rotazione o apertura del pieghevole
 toTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
 
 /* ---------- Linea del processo che si riempie ---------- */
@@ -248,10 +253,19 @@ if (lbLinks.length) {
   });
   // Scorrimento con il dito
   let startX = 0;
-  dlg.addEventListener('touchstart', (ev) => (startX = ev.touches[0].clientX), { passive: true });
+  let startY = 0;
+  let swiping = false;
+  dlg.addEventListener('touchstart', (ev) => {
+    // con due dita, o a foto già ingrandita, si sta usando lo zoom: non cambiare foto
+    swiping = ev.touches.length === 1 && (window.visualViewport?.scale ?? 1) < 1.05;
+    startX = ev.touches[0].clientX;
+    startY = ev.touches[0].clientY;
+  }, { passive: true });
   dlg.addEventListener('touchend', (ev) => {
     const dx = ev.changedTouches[0].clientX - startX;
-    if (Math.abs(dx) > 50 && !single) show(index + (dx < 0 ? 1 : -1));
+    const dy = ev.changedTouches[0].clientY - startY;
+    if (swiping && !single && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
+    swiping = false;
   });
 }
 
