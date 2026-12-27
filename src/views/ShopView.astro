@@ -41,7 +41,6 @@ const tr = (id: string) => translations.find((x) => x.id === id);
     }
 
     <h2>{t(lang, 'shop.printed')}</h2>
-    <p class="muted">{t(lang, 'req.payment')}: {t(lang, 'req.payment.only')}</p>
     {
       printed.length === 0 ? (
         <p class="muted">{t(lang, 'shop.empty')}</p>
