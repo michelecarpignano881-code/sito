@@ -1101,6 +1101,9 @@ export function mountLab3D(host: HTMLElement, data: LabData) {
   controls.maxPolarAngle = 1.3;
   controls.zoomToCursor = true;
   controls.update();
+  // OrbitControls blocca ogni gesto sul canvas: col dito in verticale la pagina deve scorrere,
+  // in orizzontale si gira la stanza, con due dita si ingrandisce
+  renderer.domElement.style.touchAction = 'pan-y';
   // La rotella normale fa scorrere la pagina; lo zoom è con Ctrl/⌘ + rotella o col pizzico del trackpad/dito
   host.addEventListener(
     'wheel',

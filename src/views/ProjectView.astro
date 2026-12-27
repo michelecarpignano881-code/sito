@@ -69,8 +69,9 @@ const stepBig = await Promise.all(text.process.map((s) => (s.image ? big(s.image
 // Etichette dei pezzi: il lightbox le ridisegna sull'immagine grande (attributo data-labels)
 // video nella cartella videos/ del progetto, serviti da src/pages/videos/[slug]/[file].mp4.ts
 // (in anteprima, con trailingSlash 'always', Astro li serve solo con la "/" finale)
+// #t=0.001: senza, iPhone e iPad mostrano un riquadro nero al posto del primo fotogramma
 const videoUrl = (file: string) =>
-  `${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/${project.id}/${file}${import.meta.env.DEV ? '/' : ''}`;
+  `${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/${project.id}/${file}${import.meta.env.DEV ? '/' : ''}#t=0.001`;
 // Fase con immagine e video: affiancati se l'immagine non è troppo larga (i video sono 3:4, verticali)
 const VIDEO_AR = 3 / 4;
 const sideBySide = (s: { image?: { width: number; height: number }; video?: string }) =>
