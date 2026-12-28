@@ -10,7 +10,9 @@ Carpi Lab è un sogno che avevo nel cassetto fin da piccolo. Avevo una gran vogl
 
 ## Da dove viene il nome
 
-Carpi viene da Carpignano, il mio cognome, e dalla vecchia azienda del mio bisnonno. Produceva amari, caffè e creme spalmabili, e il suo prodotto di punta era l'Amaro Carpi. Carpi Lab è il mio tributo a lui e al cognome che porto.
+Carpi viene da Carpignano, il mio cognome, e dalla vecchia azienda del mio bisnonno. Produceva amari, caffè e creme spalmabili, e il suo prodotto di punta era l'Amaro Carpi.
+
+Io, ovviamente, non mi occupo di food and beverage: di quella storia ho tenuto il nome, e ci ho messo un po' del mio carattere e un po' di attualità. Carpi Lab è il mio tributo a lui e al cognome che porto.
 
 ## La missione
 
