@@ -10,7 +10,7 @@ Carpi Lab comes from the wish to make a dream come true, one I had kept since I 
 
 ## Where the name comes from
 
-The name Carpi Lab comes from my surname, Carpignano, and is inspired by my great-grandfather's old company, which made amari (Italian herbal liqueurs), coffee and sweet spreads. Its flagship product was "Amaro Carpi". This place is meant as a tribute to him and to the surname I carry.
+The name Carpi Lab comes from my surname, Carpignano, and is inspired by my great-grandfather's old company, which made amari (Italian herbal liqueurs), coffee and sweet spreads. Its flagship product was Amaro Carpi. This place is meant as a tribute to him and to the surname I carry.
 
 ## What you'll find here
 
