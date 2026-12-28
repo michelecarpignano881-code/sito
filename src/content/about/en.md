@@ -16,7 +16,7 @@ Obviously, I'm not in the food and beverage business: I kept the name from that 
 
 ## The mission
 
-We live in a globalised world that wants everything, right now. Carpi Lab wants to be a beating heart where creations, and the creative process behind them, are free to change and grow without hurry.
+We live in a globalised world that wants everything, right now. Carpi Lab wants to be a beating heart where creations, and the creative process behind them, are free from this worry and can change and grow without hurry.
 
 ## What you'll find here
 

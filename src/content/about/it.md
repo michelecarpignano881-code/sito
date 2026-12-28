@@ -16,7 +16,7 @@ Io, ovviamente, non mi occupo di food and beverage: di quella storia ho tenuto i
 
 ## La missione
 
-Viviamo in un mondo globalizzato, che vuole avere tutto e subito. Carpi Lab vuole essere un cuore pulsante in cui le creazioni, e il processo creativo da cui nascono, siano liberi di cambiare e di svilupparsi senza fretta.
+Viviamo in un mondo globalizzato, che vuole avere tutto e subito. Carpi Lab vuole essere un cuore pulsante in cui le creazioni, e il processo creativo da cui nascono, siano liberi da questa preoccupazione e possano cambiare e svilupparsi senza fretta.
 
 ## Cosa trovi qui
 
