@@ -23,7 +23,7 @@ Carpi Lab è il sogno che avevo nel cassetto fin da piccolo. Nasce da una grande
 
 ## Da dove viene il nome
 
-Carpi viene dal mio cognome, Carpignano, e dalla vecchia azienda del mio bisnonno Carlo, a Torino, portata avanti da mio nonno Giuseppe. Produceva amari, caffè e creme spalmabili, e il suo prodotto di punta era l'Amaro Carpi.
+Carpi viene dal mio cognome, Carpignano, e dalla vecchia azienda del mio bisnonno Carlo, a Torino, portata avanti da mio nonno Giuseppe. Produceva amari, liquori, caffè e creme spalmabili, e il suo prodotto di punta era l'Amaro Carpi.
 
 Io, ovviamente, non lavoro nel food and beverage. Di quella storia ho tenuto il nome, aggiungendo un po' del mio carattere e di attualità. È il mio tributo a Carlo e al cognome che porto.
 
