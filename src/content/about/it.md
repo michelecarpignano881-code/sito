@@ -20,7 +20,7 @@ Viviamo in un mondo globalizzato, che vuole avere tutto e subito. Carpi Lab vuol
 
 ## Cosa trovi qui
 
-**Progetti.** Bomboniere, trofei, ciondoli e pezzi di ricambio. Ogni scheda ha le foto, i dati tecnici e i passaggi principali del lavoro. I file di alcuni progetti sono su MakerWorld, con il link nella loro pagina.
+**Progetti.** Sono tutti progettati interamente da me. Vanno dalla bomboniera per una laurea a veri e propri prodotti di artigianato. Ogni scheda ha le foto, i dati tecnici e i passaggi principali del lavoro. I file di alcuni progetti sono su MakerWorld, con il link nella loro pagina.
 
 **Laboratorio.** La stampante e i filamenti che uso, da esplorare in una stanza in 3D.
 

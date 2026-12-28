@@ -20,7 +20,7 @@ We live in a globalised world that wants everything, right now. Carpi Lab wants 
 
 ## What you'll find here
 
-**Projects.** Party favors, trophies, pendants and spare parts. Each page has the photos, the technical data and the main steps of the work. The files for some projects are on MakerWorld, linked from their page.
+**Projects.** All of them are designed entirely by me. They range from a graduation party favor to true handcrafted products. Each page has the photos, the technical data and the main steps of the work. The files for some projects are on MakerWorld, linked from their page.
 
 **Lab.** The printer and the filaments I use, to explore in a 3D room.
 
