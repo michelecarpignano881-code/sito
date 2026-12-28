@@ -34,7 +34,10 @@ const links = [
           links.map((l) => (
             <li>
               {l.off ? (
-                <a class="nav-off" role="link" aria-disabled="true">{l.label}</a>
+                <>
+                  <a class="nav-off" role="link" aria-disabled="true">{l.label}</a>
+                  <span class="nav-sticker" lang="en">{t(lang, 'nav.soon')}</span>
+                </>
               ) : (
                 <a href={localePath(lang, l.href)} aria-current={path.startsWith(l.href) ? 'page' : undefined}>
                   {l.label}
