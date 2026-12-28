@@ -26,6 +26,10 @@ Viviamo in un mondo globalizzato, che vuole avere tutto e subito. Carpi Lab vuol
 
 **In arrivo.** Presto si aggiungeranno nuove sezioni, come Riparazioni e Shop.
 
-## Chi c'è dietro
+## Chi sono
 
-Sono Michele Carpignano, tecnico meccanico e meccatronico specializzato in additive manufacturing. Mi piace ideare e progettare prodotti che rispondano a una necessità umana o sociale, partendo da un problema e usando la stampa 3D per i prototipi.
+Ciao, sono Michele! Sono un tecnico meccanico e meccatronico, specializzato in additive manufacturing. In pratica: parto da un problema, lo disegno in CAD e lo trasformo in un oggetto vero con la stampa 3D.
+
+Mi piace progettare cose che servano davvero a qualcuno, che rispondano a una necessità umana o sociale. Curo molto i dettagli, lavoro volentieri in squadra e credo nel "learning by doing": le cose si imparano facendole.
+
+Fuori dal laboratorio mi trovi tra design, tecnologia e set LEGO Ideas e Technic. Se vuoi conoscere il mio percorso, dai un'occhiata al [CV](#cv). Se invece ti va di fare due chiacchiere, scrivimi!

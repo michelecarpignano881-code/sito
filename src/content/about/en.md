@@ -26,6 +26,10 @@ We live in a globalised world that wants everything, right now. Carpi Lab wants 
 
 **Coming soon.** New sections are on the way, such as Repairs and Shop.
 
-## Who is behind it
+## Who I am
 
-I'm Michele Carpignano, a mechanical and mechatronics technician specialised in additive manufacturing. I like to come up with and design products that meet a human or social need, starting from a problem and using 3D printing for the prototypes.
+Hi, I'm Michele! I'm a mechanical and mechatronics technician, specialised in additive manufacturing. In practice: I start from a problem, draw it in CAD and turn it into a real object with 3D printing.
+
+I like designing things that are really useful to someone, that meet a human or social need. I care a lot about details, I enjoy working in a team and I believe in "learning by doing": you learn things by making them.
+
+Outside the lab you'll find me among design, technology and LEGO Ideas and Technic sets. If you'd like to know my background, have a look at my [CV](#cv). And if you just fancy a chat, write to me!
