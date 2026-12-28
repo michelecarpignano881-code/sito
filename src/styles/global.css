@@ -104,6 +104,19 @@ nav a:hover, nav a[aria-current='page'] { color: var(--text); }
 /* voce di menu disattivata (SITE.shopOpen = false) */
 nav a.nav-off, nav a.nav-off:hover { color: var(--muted); opacity: 0.5; cursor: not-allowed; }
 nav a.nav-off:not(.lang-switch)::after { display: none; }
+/* adesivo da cantiere sulle voci disattivate: sparisce da solo quando la sezione apre */
+nav li { position: relative; }
+.nav-sticker {
+  position: absolute; left: 50%; bottom: calc(50% + 0.42rem); z-index: 1;
+  transform: translateX(-50%) rotate(-4deg); pointer-events: none; white-space: nowrap;
+  padding: 0.2rem 0.7rem; color: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  font: 700 0.58rem/1.2 var(--mono); text-transform: uppercase;
+  /* strisce da cantiere alle due estremità, fondo rosso pieno sotto la scritta */
+  background:
+    linear-gradient(#d2412f, #d2412f) center / calc(100% - 1rem) 100% no-repeat,
+    repeating-linear-gradient(-45deg, #d2412f 0 3px, #fff 3px 6px);
+}
+@media (max-width: 860px) { .nav-sticker { font-size: 0.52rem; padding: 0.15rem 0.5rem; background-size: calc(100% - 0.7rem) 100%, auto; } }
 .lang-switch { border: 1px solid var(--border); border-radius: 999px; padding: 0.15rem 0.7rem; font-size: 0.9rem; }
 
 /* Footer */
