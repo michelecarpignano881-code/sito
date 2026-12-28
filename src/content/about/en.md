@@ -20,9 +20,9 @@ We live in a globalised world that wants everything, right now. Carpi Lab wants 
 
 ## What you'll find here
 
-**Projects.** All of them are designed entirely by me. They range from a graduation party favor to true handcrafted products. Each page has the photos, the technical data and the main steps of the work. The files for some projects are on MakerWorld, linked from their page.
+**Projects.** Here you'll find the finished projects, all designed entirely by me: from a graduation party favor to true handcrafted products. Each page has the photos, the technical data and the main steps of the work. The ones I publish on MakerWorld are linked from their page: if you have a 3D printer, take a look and try printing something.
 
-**Lab.** The printer and the filaments I use, to explore in a 3D room.
+**Lab.** Here you'll find a tour of my lab, in a 3D room you can explore, with the machines and filaments I use.
 
 ## Who is behind it
 

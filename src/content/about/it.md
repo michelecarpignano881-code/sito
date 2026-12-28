@@ -20,9 +20,9 @@ Viviamo in un mondo globalizzato, che vuole avere tutto e subito. Carpi Lab vuol
 
 ## Cosa trovi qui
 
-**Progetti.** Sono tutti progettati interamente da me. Vanno dalla bomboniera per una laurea a veri e propri prodotti di artigianato. Ogni scheda ha le foto, i dati tecnici e i passaggi principali del lavoro. I file di alcuni progetti sono su MakerWorld, con il link nella loro pagina.
+**Progetti.** Qui trovi i progetti finiti, tutti progettati interamente da me: dalla bomboniera per una laurea a veri e propri prodotti di artigianato. Ogni scheda ha le foto, i dati tecnici e i passaggi principali del lavoro. Quelli che pubblico su MakerWorld hanno il link nella loro pagina: se hai una stampante 3D, vai a dare uno sguardo e prova a stampare qualcosa.
 
-**Laboratorio.** La stampante e i filamenti che uso, da esplorare in una stanza in 3D.
+**Laboratorio.** Qui trovi un tour del mio laboratorio, in una stanza in 3D da esplorare, con i macchinari e i filamenti che uso.
 
 ## Chi c'è dietro
 
