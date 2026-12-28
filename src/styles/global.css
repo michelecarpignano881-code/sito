@@ -228,6 +228,30 @@ nav li { position: relative; }
 }
 .stamp-photo { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: 50% 35%; }
 .stamp-name { font-family: var(--mono); font-size: 0.72rem; font-weight: 700; line-height: 1; letter-spacing: 0.12em; text-align: center; text-transform: uppercase; color: #2350A8; }
+/* Sticker delle vecchie etichette: un collage da toccare per ingrandire. Con spazio a destra del testo, stanno lì */
+.stickers { list-style: none; margin: 1.6rem auto 2rem; padding: 0; width: 330px; max-width: 100%; display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; }
+.stickers li { margin: 0; grid-column: span 6; position: relative; }
+.stickers a { display: block; filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.35)); transition: transform 0.25s ease; }
+.stickers img { display: block; width: 100%; height: auto; }
+.stickers li:nth-child(1) { grid-area: 1 / 1 / auto / span 5; margin-right: 16px; z-index: 2; }
+.stickers li:nth-child(1) a { transform: rotate(-8deg); }
+.stickers li:nth-child(2) { grid-area: 1 / 5 / auto / span 8; margin-left: 4px; }
+.stickers li:nth-child(2) a { transform: rotate(4deg); }
+.stickers li:nth-child(3) { grid-area: 2 / 1 / auto / span 6; margin-top: -10px; }
+.stickers li:nth-child(3) a { transform: rotate(-4deg); }
+.stickers li:nth-child(4) { grid-area: 2 / 7 / auto / span 6; z-index: 1; margin: 6px 0 0 -8px; }
+.stickers li:nth-child(4) a { transform: rotate(5deg); }
+.stickers li:nth-child(5) { grid-area: 3 / 1 / auto / span 5; margin-top: -12px; z-index: 2; }
+.stickers li:nth-child(5) a { transform: rotate(6deg); }
+.stickers li:nth-child(6) { grid-area: 3 / 5 / auto / span 8; margin-top: -4px; }
+.stickers li:nth-child(6) a { transform: rotate(-3deg); }
+.stickers li:hover, .stickers li:focus-within { z-index: 3; }
+.stickers a:hover, .stickers a:focus-visible { transform: rotate(0) scale(1.06); }
+@media (prefers-reduced-motion: reduce) { .stickers a { transition: none; } }
+@media (min-width: 1160px) {
+  .about .prose { position: relative; }
+  .stickers { position: absolute; left: calc(100% + 24px); width: 330px; max-width: none; margin: -230px 0 0; }
+}
 @media (min-width: 760px) { .about-head { flex-wrap: nowrap; } .about-head .stamp { order: 1; margin: 0 2rem 0 auto; } }
 
 /* =====================================================================

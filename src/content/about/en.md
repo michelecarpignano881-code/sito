@@ -2,6 +2,19 @@
 title: "Meet Carpi Lab"
 headline: "My 3D printing projects, told from the first idea to the finished part."
 photo: ./foto-michele.jpg
+stickers: # etichette della vecchia azienda, mostrate dove nel testo c'è <!-- stickers -->
+  - image: ./stickers/marchio-carpi.webp
+    alt: "Carpi trademark: a red and blue seal with the word Carpi in script"
+  - image: ./stickers/firma-carlo-carpignano.webp
+    alt: "Label with the Carpi seal and the signature C. Carpignano"
+  - image: ./stickers/crema-cacao.webp
+    alt: "Crema Cacao label, C. Carpignano, Turin"
+  - image: ./stickers/menta-glaciale.webp
+    alt: "Menta Glaciale label, Carpignano, Turin"
+  - image: ./stickers/crema-mandarino.webp
+    alt: "Crema Mandarino label, C. Carpignano, Turin"
+  - image: ./stickers/liquore-tre-stelle.webp
+    alt: "Liquore Secco Tre Stelle label, C. Carpignano, Turin"
 ---
 
 ## How it started
@@ -10,9 +23,11 @@ Carpi Lab is the dream I had kept since I was a child. It comes from a great pas
 
 ## Where the name comes from
 
-Carpi comes from my surname, Carpignano, and from my great-grandfather's old company. It made amari (Italian herbal liqueurs), coffee and sweet spreads, and its flagship product was Amaro Carpi.
+Carpi comes from my surname, Carpignano, and from the old company of my great-grandfather Carlo, in Turin, later carried on by my grandfather Giuseppe. It made amari (Italian herbal liqueurs), coffee and sweet spreads, and its flagship product was Amaro Carpi.
 
-Obviously, I don't work in food and beverage. I kept the name from that story, adding a bit of my own character and of the present day. It's my tribute to him and to the surname I carry.
+Obviously, I don't work in food and beverage. I kept the name from that story, adding a bit of my own character and of the present day. It's my tribute to Carlo and to the surname I carry.
+
+<!-- stickers -->
 
 ## The mission
 
