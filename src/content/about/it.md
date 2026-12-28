@@ -18,6 +18,8 @@ Io, ovviamente, non mi occupo di food and beverage: di quella storia ho tenuto i
 
 Viviamo in un mondo globalizzato, che vuole avere tutto e subito. Carpi Lab vuole essere un cuore pulsante in cui le creazioni, e il processo creativo da cui nascono, siano liberi da questa preoccupazione e possano cambiare e svilupparsi senza fretta.
 
+Il prossimo passo a cui punto è stampare solo con plastica riciclata: recuperare materiale che finirebbe tra i rifiuti, lavorarlo e dargli una seconda vita in un nuovo oggetto.
+
 ## Cosa trovi qui
 
 **Progetti.** Qui trovi i progetti finiti, tutti progettati interamente da me: dalla bomboniera per una laurea a veri e propri prodotti di artigianato. Ogni scheda ha le foto, i dati tecnici e i passaggi principali del lavoro. Quelli che pubblico su MakerWorld hanno il link nella loro pagina: se hai una stampante 3D, vai a dare uno sguardo e prova a stampare qualcosa.
