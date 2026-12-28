@@ -6,7 +6,7 @@ headline: "Il sito dove raccolgo i miei progetti di stampa 3D e racconto come na
 
 ## Com'è nato
 
-Carpi Lab è un sogno che avevo nel cassetto fin da piccolo. Avevo una gran voglia di creare oggetti e di raccontarli, unendo l'artigianato e la manifattura italiana all'industria e alle nuove tecnologie.
+Carpi Lab è un sogno che avevo nel cassetto fin da piccolo. Nasce da una grande passione per il costruire e il mettere le mani in pasta, e dalla voglia di creare oggetti e di raccontarli, unendo l'artigianato e la manifattura italiana all'industria e alle nuove tecnologie.
 
 ## Da dove viene il nome
 

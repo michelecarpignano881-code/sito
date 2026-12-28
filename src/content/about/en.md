@@ -6,7 +6,7 @@ headline: "The site where I collect my 3D printing projects and show how they ar
 
 ## How it started
 
-Carpi Lab is a dream I had kept since I was a child. I really wanted to create objects and tell their stories, bringing Italian craftsmanship and manufacturing together with industry and new technologies.
+Carpi Lab is a dream I had kept since I was a child. It comes from a great passion for building and getting my hands dirty, and from the desire to create objects and tell their stories, bringing Italian craftsmanship and manufacturing together with industry and new technologies.
 
 ## Where the name comes from
 
