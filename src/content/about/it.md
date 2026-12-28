@@ -1,62 +1,35 @@
 ---
-title: "Ciao, sono Michele"
-headline: "Tecnico meccanico e meccatronico specializzato in additive manufacturing per la prototipazione rapida."
-# photo: ./foto-michele.jpg      # metti la foto in questa cartella
-skills:
-  - "Progettazione CAD"
-  - "Additive manufacturing"
-  - "Prototipazione rapida"
-  - "Benchmarking e value optimization"
-  - "Workshop di generazione di idee"
-  - "Lavoro in team multidisciplinari"
-  - "Didattica pratica (learning by doing)"
-tools:
-  - "Autodesk Fusion 360"
-  - "SolidWorks"
-  - "CATIA V5"
-  - "Siemens NX"
-  - "Inspire"
-  - "Ultimaker Cura"
-  - "Bambu Studio"
-  - "Excel / Google Sheets"
-  - "Power BI"
-  - "Canva"
+title: "Ti presento Carpi Lab"
+headline: "I miei progetti di stampa 3D, raccontati dalla prima idea al pezzo finito."
+photo: ./foto-michele.jpg
 ---
 
-Mi piace ideare e progettare prodotti che aiutino a soddisfare una necessità umana o sociale, e applico la mia creatività nel risolvere problemi. Mi interessa sviluppare e mettere in pratica soluzioni partendo da un problema, usando l'additive manufacturing per la prototipazione rapida.
+## Com'è nato
 
-Ho un'ottima cura del dettaglio in ogni mansione e buone capacità di lavorare in team. Mi interessa anche formare persone e formarmi con la metodologia "learning by doing".
+Carpi Lab è il sogno che avevo nel cassetto fin da piccolo. Nasce da una grande passione: costruire, mettere le mani in pasta, creare oggetti e raccontarne la storia. Qui la manifattura artigianale italiana incontra l'industria e le nuove tecnologie.
 
-## Esperienze
+## Da dove viene il nome
 
-**Membro della cabina di regia — "La cassettiera dei sé", Bella Storia**\
-*Oratorio Salesiano Michele Rua, Torino · marzo 2026 – oggi*\
-Rapporti con gli enti della comunicazione di progetto e organizzazione di eventi; interviste qualitative a giovani tra i 14 e i 25 anni e lavoro sulle narrazioni del quartiere Barriera di Milano; progettazione di attività per i giovani del quartiere; comunicazione e content creation, con l'ideazione dei materiali grafici per gli eventi e la gestione della pagina web "Bella Storia – la cassettiera dei sé".
+Carpi viene dal mio cognome, Carpignano, e dalla vecchia azienda del mio bisnonno. Produceva amari, caffè e creme spalmabili, e il suo prodotto di punta era l'Amaro Carpi.
 
-**Value Optimization per la riduzione dei costi dei veicoli**\
-*MEC S.r.l. · giugno 2023 – luglio 2024 · apprendistato di alta formazione*\
-Ho organizzato workshop di generazione di idee per la riduzione dei costi nel settore automotive, monitorato le idee a livello globale per Stellantis e svolto analisi di benchmarking automotive.
+Io, ovviamente, non lavoro nel food and beverage. Di quella storia ho tenuto il nome, aggiungendo un po' del mio carattere e di attualità. È il mio tributo a lui e al cognome che porto.
 
-**Progettista CAD — tirocinio**\
-*Collins Aerospace · novembre 2019 – marzo 2020*\
-Ho sviluppato sistemi di copertura per componenti militari, realizzati con tecnologie di stampa 3D, per evitare la contaminazione da agenti chimici durante il processo di verniciatura dei pezzi.
+## La missione
 
-**Formatore assistente — MakerLab (volontariato)**\
-*Oratorio Salesiano Michele Rua, Torino · settembre 2022 – luglio 2023*\
-Ho supportato la formazione digitale di studenti della scuola primaria e secondaria di primo grado, contribuito a progettare e condurre laboratori pratici e assistito i partecipanti nell'uso di strumenti e attrezzature del MakerLab.
+In un mondo globalizzato che vuole tutto e subito, Carpi Lab vuole essere un cuore pulsante libero da questa preoccupazione. Qui le creazioni, e il processo creativo che le fa nascere, possono cambiare e crescere senza fretta.
 
-## Formazione
+## Cosa trovi qui
 
-**Diploma di alta specializzazione tecnica in Additive Manufacturing e Prototipazione** (innovazione di processi e prodotti meccanici) — Fondazione ITS per la Mobilità sostenibile Aerospazio / Meccatronica del Piemonte · ottobre 2022 – luglio 2024\
-Project work finale: generazione di idee per ridurre il costo dei prodotti aziendali.
+**Progetti.** I lavori finiti, tutti progettati interamente da me: dalla bomboniera per una laurea a veri e propri prodotti di artigianato. In ogni scheda ci sono le foto, i dati tecnici e i passaggi principali. Alcuni sono anche su MakerWorld, con il link nella loro pagina: se hai una stampante 3D, dai uno sguardo e prova a stampare qualcosa.
 
-**Master in Benchmarking competitivo e ottimizzazione dei costi di produzione** — con MEC S.r.l. · gennaio – maggio 2023\
-Analisi di benchmarking e value optimization su macchine da caffè.
+**Laboratorio.** Un tour in 3D del mio laboratorio, con i macchinari e i filamenti che uso.
 
-**Corso di didattica "Learning by doing"** — Oratorio Salesiano Michele Rua, Torino · settembre 2022 – giugno 2023
+**In arrivo.** Presto ci saranno nuove sezioni, come Riparazioni e Shop.
 
-**Diploma di scuola superiore indirizzo Meccanico, Meccatronico ed Energia** — Istituto Tecnico Salesiano Edoardo Agnelli, Torino · luglio 2022
+## Chi sono
 
-## Fuori dal laboratorio
+Ciao! Sono Michele, tecnico meccanico e meccatronico specializzato in additive manufacturing. In pratica: parto da un problema, disegno la soluzione in CAD e la trasformo in un oggetto vero con la stampa 3D.
 
-Appassionato di design, tecnologia e set LEGO Ideas e Technic.
+Mi piace progettare cose che servano davvero a qualcuno, che rispondano a una necessità umana o sociale. Curo molto i dettagli, lavoro volentieri in squadra e credo nel "learning by doing": le cose si imparano facendole.
+
+Fuori dal laboratorio mi appassionano il design, la tecnologia e i set LEGO Ideas e Technic. Se vuoi conoscere il mio percorso, dai un'occhiata al [CV](#cv). Se invece ti va di fare due chiacchiere, scrivimi!

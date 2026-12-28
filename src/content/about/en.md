@@ -1,62 +1,35 @@
 ---
-title: "Hi, I'm Michele"
-headline: "Mechanical and mechatronics technician specialised in additive manufacturing for rapid prototyping."
-# photo: ./foto-michele.jpg      # metti la foto in questa cartella
-skills:
-  - "CAD design"
-  - "Additive manufacturing"
-  - "Rapid prototyping"
-  - "Benchmarking and value optimization"
-  - "Idea-generation workshops"
-  - "Teamwork in multidisciplinary teams"
-  - "Hands-on teaching (learning by doing)"
-tools:
-  - "Autodesk Fusion 360"
-  - "SolidWorks"
-  - "CATIA V5"
-  - "Siemens NX"
-  - "Inspire"
-  - "Ultimaker Cura"
-  - "Bambu Studio"
-  - "Excel / Google Sheets"
-  - "Power BI"
-  - "Canva"
+title: "Meet Carpi Lab"
+headline: "My 3D printing projects, told from the first idea to the finished part."
+photo: ./foto-michele.jpg
 ---
 
-I like to come up with and design products that meet a human or social need, and I apply my creativity to solving problems. I'm interested in developing solutions starting from a problem and putting them into practice, using additive manufacturing for rapid prototyping.
+## How it started
 
-I pay great attention to detail in every task and work well in a team. I'm also interested in training others and learning myself through the "learning by doing" method.
+Carpi Lab is the dream I had kept since I was a child. It comes from a great passion: building, getting my hands dirty, creating objects and telling their stories. Here Italian craft manufacturing meets industry and new technologies.
 
-## Experience
+## Where the name comes from
 
-**Coordination team member ("cabina di regia") — "La cassettiera dei sé", Bella Storia**\
-*Oratorio Salesiano Michele Rua, Turin · March 2026 – present*\
-Relations with communication partners and event organisation; qualitative interviews with young people aged 14–25 and work on the narratives of the Barriera di Milano neighbourhood; design of activities for local youth; communication and content creation, including graphic materials for events and management of the "Bella Storia – la cassettiera dei sé" web page.
+Carpi comes from my surname, Carpignano, and from my great-grandfather's old company. It made amari (Italian herbal liqueurs), coffee and sweet spreads, and its flagship product was Amaro Carpi.
 
-**Value Optimization for vehicles cost reduction**\
-*MEC S.r.l. · June 2023 – July 2024 · higher-education apprenticeship*\
-Organised idea-generation workshops for cost reduction in the automotive sector, monitored ideas globally for Stellantis, and carried out automotive benchmarking analyses.
+Obviously, I don't work in food and beverage. I kept the name from that story, adding a bit of my own character and of the present day. It's my tribute to him and to the surname I carry.
 
-**CAD designer — internship**\
-*Collins Aerospace · November 2019 – March 2020*\
-Developed covering systems for military components, using 3D printing technologies, to prevent chemical contamination of the parts during the painting process.
+## The mission
 
-**Assistant trainer — MakerLab (volunteer)**\
-*Oratorio Salesiano Michele Rua, Turin · September 2022 – July 2023*\
-Supported digital training for primary and lower-secondary school students, helped design and run hands-on workshops, and assisted participants with MakerLab tools and equipment.
+In a globalised world that wants everything right now, Carpi Lab wants to be a beating heart free from that worry. Here creations, and the creative process that brings them to life, can change and grow without hurry.
 
-## Education
+## What you'll find here
 
-**Higher technical diploma in Additive Manufacturing and Prototyping** (innovation of mechanical processes and products) — Fondazione ITS per la Mobilità sostenibile Aerospazio / Meccatronica del Piemonte · October 2022 – July 2024\
-Final project work: idea generation for reducing the cost of company products.
+**Projects.** The finished work, all designed entirely by me: from a graduation party favor to true handcrafted products. Each page has the photos, the technical data and the main steps. Some are on MakerWorld too, linked from their page: if you have a 3D printer, take a look and try printing something.
 
-**Master in Competitive Benchmarking and Production Cost Optimization** — with MEC S.r.l. · January – May 2023\
-Benchmarking and value optimization analysis on coffee machines.
+**Lab.** A 3D tour of my lab, with the machines and filaments I use.
 
-**"Learning by doing" teaching course** — Oratorio Salesiano Michele Rua, Turin · September 2022 – June 2023
+**Coming soon.** New sections are on the way, such as Repairs and Shop.
 
-**High-school diploma in Mechanics, Mechatronics and Energy** — Istituto Tecnico Salesiano Edoardo Agnelli, Turin · July 2022
+## Who I am
 
-## Outside the workshop
+Hi! I'm Michele, a mechanical and mechatronics technician specialised in additive manufacturing. In practice: I start from a problem, design the solution in CAD and turn it into a real object with 3D printing.
 
-Passionate about design, technology and LEGO Ideas and Technic sets.
+I like designing things that are really useful to someone, that meet a human or social need. I care a lot about details, I enjoy working in a team and I believe in "learning by doing": you learn things by making them.
+
+Outside the lab, I'm passionate about design, technology and LEGO Ideas and Technic sets. If you'd like to know my background, have a look at my [CV](#cv). And if you just fancy a chat, write to me!

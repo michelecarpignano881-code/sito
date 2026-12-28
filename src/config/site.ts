@@ -14,16 +14,13 @@ export const SITE = {
   // Link Satispay per pagare i pezzi stampati. Se vuoto, il pulsante non compare.
   satispayUrl: 'https://web.satispay.com/download/qrcode/S6Y-SVN--0182E9AE-6764-7A73-BA02-A312914281A5',
 
-  // Profilo MakerWorld (pagina con tutti i tuoi modelli). DA COMPLETARE
-  makerworldProfile: '',
+  // Profilo MakerWorld (pagina con tutti i tuoi modelli)
+  makerworldProfile: 'https://makerworld.com/it/@michelecarpi',
 
   // Altri profili (facoltativi)
   instagram: 'https://www.instagram.com/michele_carpignano.zip/',
   linkedin: 'https://www.linkedin.com/in/michele-carpignano',
   github: '',
-
-  // CV in PDF per i colloqui: metti il file in public/cv.pdf e scrivi '/cv.pdf'
-  cvPath: '',
 
   // true = il sito è online ma "solo con il link": i motori di ricerca non lo indicizzano
   // (meta robots + public/robots.txt). Metti false quando vuoi che compaia su Google.

@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import Val from '../components/Val.astro';
 import CopyEmail from '../components/CopyEmail.astro';
 import { SITE } from '../config/site';
-import { t, type Lang } from '../i18n/ui';
+import { localePath, t, type Lang } from '../i18n/ui';
 import { assertComplete } from '../lib/projects';
 
 interface Props {
@@ -17,6 +17,13 @@ if (!entry) throw new Error('Manca src/content/about/en.md');
 assertComplete(`src/content/about/${entry.id}.md`, { ...entry.data, body: entry.body });
 const { Content } = await render(entry);
 const a = entry.data;
+
+// CV: sezione nascosta che si apre dal bottone (#cv, vedi .cv in global.css)
+const cvEntry = (await getEntry('cv', lang)) ?? (await getEntry('cv', 'en'));
+if (!cvEntry) throw new Error('Manca src/content/cv/en.md');
+assertComplete(`src/content/cv/${cvEntry.id}.md`, { ...cvEntry.data, body: cvEntry.body });
+const { Content: CvContent } = await render(cvEntry);
+const cv = cvEntry.data;
 
 // Certificazioni dei corsi, dalla più recente: online solo quelle con draft: false
 const certs = await Promise.all(
@@ -33,13 +40,23 @@ const certs = await Promise.all(
 
 <Base lang={lang} path="/about/" title={t(lang, 'about.title')} description={a.headline}>
   <section class="container section about">
-    <div class="about-head">
-      {a.photo && <Image src={a.photo} alt={SITE.author} width={320} class="about-photo" />}
+    <div class="about-head" id="intro">
+      {
+        a.photo && (
+          <div class="stamp">
+            <div class="stamp-paper">
+              <Image src={a.photo} alt={SITE.author} width={480} class="stamp-photo" />
+              <span class="stamp-name" aria-hidden="true">{SITE.name}</span>
+            </div>
+          </div>
+        )
+      }
       <div>
         <h1><Val v={a.title} /></h1>
         <p class="lead"><Val v={a.headline} /></p>
         <div class="actions">
-          {SITE.cvPath && <a class="btn btn-primary" href={SITE.cvPath} download>{t(lang, 'about.cv')}</a>}
+          <a class="btn btn-primary" href={localePath(lang, '/projects/')}>{t(lang, 'home.cta.projects')}</a>
+          <a class="btn btn-secondary" href="#cv">{t(lang, 'about.cv')}</a>
           {
             SITE.contactEmail && (
               <a class="btn btn-secondary" href={`mailto:${SITE.contactEmail}`}>
@@ -50,8 +67,13 @@ const certs = await Promise.all(
         </div>
         <CopyEmail lang={lang} />
         {
-          (SITE.linkedin || SITE.instagram) && (
+          (SITE.makerworldProfile || SITE.linkedin || SITE.instagram) && (
             <ul class="about-socials">
+              {SITE.makerworldProfile && (
+                <li>
+                  <a href={SITE.makerworldProfile} target="_blank" rel="noopener">MakerWorld ↗</a>
+                </li>
+              )}
               {SITE.linkedin && (
                 <li>
                   <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -96,21 +118,27 @@ const certs = await Promise.all(
       )
     }
 
-    {
-      a.skills.length > 0 && (
-        <>
-          <h2>{t(lang, 'about.skills')}</h2>
-          <ul class="chips">{a.skills.map((s) => <li><Val v={s} /></li>)}</ul>
-        </>
-      )
-    }
-    {
-      a.tools.length > 0 && (
-        <>
-          <h2>{t(lang, 'about.software')}</h2>
-          <ul class="chips">{a.tools.map((s) => <li><Val v={s} /></li>)}</ul>
-        </>
-      )
-    }
+    <section class="cv" id="cv" aria-labelledby="cv-title">
+      <h2 id="cv-title">{t(lang, 'about.cv')}</h2>
+      <p class="lead"><Val v={cv.headline} /></p>
+      <div class="prose"><CvContent /></div>
+      {
+        cv.skills.length > 0 && (
+          <>
+            <h3>{t(lang, 'about.skills')}</h3>
+            <ul class="chips">{cv.skills.map((s) => <li><Val v={s} /></li>)}</ul>
+          </>
+        )
+      }
+      {
+        cv.tools.length > 0 && (
+          <>
+            <h3>{t(lang, 'about.software')}</h3>
+            <ul class="chips">{cv.tools.map((s) => <li><Val v={s} /></li>)}</ul>
+          </>
+        )
+      }
+      <p class="actions"><a class="btn btn-secondary" href="#intro">{t(lang, 'about.cvClose')}</a></p>
+    </section>
   </section>
 </Base>
