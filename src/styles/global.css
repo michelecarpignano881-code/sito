@@ -229,7 +229,7 @@ nav li { position: relative; }
 .stamp-photo { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: 50% 35%; }
 .stamp-name { font-family: var(--mono); font-size: 0.72rem; font-weight: 700; line-height: 1; letter-spacing: 0.12em; text-align: center; text-transform: uppercase; color: #2350A8; }
 /* Sticker delle vecchie etichette: un collage da toccare per ingrandire. Con spazio a destra del testo, stanno lì */
-.stickers { list-style: none; margin: 1.6rem auto 2rem; padding: 0; width: 330px; max-width: 100%; display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; }
+.stickers { list-style: none; margin: 1.6rem auto 2rem; padding: 0; width: 230px; max-width: 100%; display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; }
 .stickers li { margin: 0; grid-column: span 6; position: relative; }
 .stickers a { display: block; filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.35)); transition: transform 0.25s ease; }
 .stickers img { display: block; width: 100%; height: auto; }
@@ -250,7 +250,7 @@ nav li { position: relative; }
 @media (prefers-reduced-motion: reduce) { .stickers a { transition: none; } }
 @media (min-width: 1160px) {
   .about .prose { position: relative; }
-  .stickers { position: absolute; left: calc(100% + 24px); width: 330px; max-width: none; margin: -230px 0 0; }
+  .stickers { position: absolute; left: calc(100% + 110px); max-width: none; margin: -230px 0 0; }
 }
 @media (min-width: 760px) { .about-head { flex-wrap: nowrap; } .about-head .stamp { order: 1; margin: 0 2rem 0 auto; } }
 
