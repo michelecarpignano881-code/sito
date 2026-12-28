@@ -18,8 +18,6 @@ Obviously, I'm not in the food and beverage business: I kept the name from that 
 
 We live in a globalised world that wants everything, right now. Carpi Lab wants to be a beating heart where creations, and the creative process behind them, are free from this worry and can change and grow without hurry.
 
-The next step I'm aiming for is to print only with recycled plastic: recovering material that would end up as waste, processing it and giving it a second life in a new object.
-
 ## What you'll find here
 
 **Projects.** Here you'll find the finished projects, all designed entirely by me: from a graduation party favor to true handcrafted products. Each page has the photos, the technical data and the main steps of the work. The ones I publish on MakerWorld are linked from their page: if you have a 3D printer, take a look and try printing something.
