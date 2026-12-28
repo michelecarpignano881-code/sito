@@ -6,21 +6,21 @@ headline: "The site where I collect my 3D printing projects and show how they ar
 
 ## How it started
 
-Carpi Lab comes from the wish to make a dream come true, one I had kept since I was a child. I really wanted to tell stories and create handcrafted objects, mixing Italian craftsmanship with industrial production and new technologies.
+Carpi Lab is a dream I had kept since I was a child. I really wanted to create objects and tell their stories, bringing Italian craftsmanship and manufacturing together with industry and new technologies.
 
 ## Where the name comes from
 
-The name Carpi Lab comes from my surname, Carpignano, and is inspired by my great-grandfather's old company, which made amari (Italian herbal liqueurs), coffee and sweet spreads. Its flagship product was Amaro Carpi. This place is meant as a tribute to him and to the surname I carry.
+Carpi comes from Carpignano, my surname, and from my great-grandfather's old company. It made amari (Italian herbal liqueurs), coffee and sweet spreads, and its flagship product was Amaro Carpi. Carpi Lab is my tribute to him and to the surname I carry.
+
+## The mission
+
+We live in a globalised world that wants everything, right now. Carpi Lab wants to be a beating heart where creations, and the creative process behind them, are free to change and grow without hurry.
 
 ## What you'll find here
 
 **Projects.** Party favors, trophies, pendants and spare parts. Each page has the photos, the technical data and the main steps of the work. The files for some projects are on MakerWorld, linked from their page.
 
 **Lab.** The printer and the filaments I use, to explore in a 3D room.
-
-## Not just the finished part
-
-The finished part is the last step of the work. Before it come the idea, the design, the prototypes and the printing: here I show those steps too, not just the result.
 
 ## Who is behind it
 

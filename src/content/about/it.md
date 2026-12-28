@@ -6,21 +6,21 @@ headline: "Il sito dove raccolgo i miei progetti di stampa 3D e racconto come na
 
 ## Com'è nato
 
-Carpi Lab nasce dall'intenzione di realizzare un sogno che avevo nel cassetto fin da piccolo. Avevo molta voglia di raccontare e creare oggetti di artigianato, mescolando la manifattura italiana con l'industrializzazione e le nuove tecnologie.
+Carpi Lab è un sogno che avevo nel cassetto fin da piccolo. Avevo una gran voglia di creare oggetti e di raccontarli, unendo l'artigianato e la manifattura italiana all'industria e alle nuove tecnologie.
 
 ## Da dove viene il nome
 
-Il nome Carpi Lab deriva dal mio cognome, Carpignano, e prende spunto dalla vecchia azienda del mio bisnonno, che produceva amari, caffè e creme spalmabili. Il suo prodotto di punta era l'Amaro Carpi. Questo posto vuole essere un tributo a lui e al cognome che porto.
+Carpi viene da Carpignano, il mio cognome, e dalla vecchia azienda del mio bisnonno. Produceva amari, caffè e creme spalmabili, e il suo prodotto di punta era l'Amaro Carpi. Carpi Lab è il mio tributo a lui e al cognome che porto.
+
+## La missione
+
+Viviamo in un mondo globalizzato, che vuole avere tutto e subito. Carpi Lab vuole essere un cuore pulsante in cui le creazioni, e il processo creativo da cui nascono, siano liberi di cambiare e di svilupparsi senza fretta.
 
 ## Cosa trovi qui
 
 **Progetti.** Bomboniere, trofei, ciondoli e pezzi di ricambio. Ogni scheda ha le foto, i dati tecnici e i passaggi principali del lavoro. I file di alcuni progetti sono su MakerWorld, con il link nella loro pagina.
 
 **Laboratorio.** La stampante e i filamenti che uso, da esplorare in una stanza in 3D.
-
-## Non solo il pezzo finito
-
-Il pezzo finito è l'ultima parte del lavoro. Prima ci sono l'idea, la progettazione, i prototipi e la stampa: qui racconto anche questi passaggi, non solo il risultato.
 
 ## Chi c'è dietro
 
