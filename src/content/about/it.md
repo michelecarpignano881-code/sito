@@ -1,7 +1,7 @@
 ---
 title: "Ti presento Carpi Lab"
 headline: "I miei progetti di stampa 3D, raccontati dalla prima idea al pezzo finito."
-# photo: ./foto-michele.jpg      # metti la foto in questa cartella
+photo: ./foto-michele.jpg
 ---
 
 ## Com'è nato

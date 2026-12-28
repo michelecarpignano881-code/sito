@@ -1,7 +1,7 @@
 ---
 title: "Meet Carpi Lab"
 headline: "My 3D printing projects, told from the first idea to the finished part."
-# photo: ./foto-michele.jpg      # metti la foto in questa cartella
+photo: ./foto-michele.jpg
 ---
 
 ## How it started

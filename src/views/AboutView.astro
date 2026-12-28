@@ -41,7 +41,16 @@ const certs = await Promise.all(
 <Base lang={lang} path="/about/" title={t(lang, 'about.title')} description={a.headline}>
   <section class="container section about">
     <div class="about-head" id="intro">
-      {a.photo && <Image src={a.photo} alt={SITE.author} width={320} class="about-photo" />}
+      {
+        a.photo && (
+          <div class="stamp">
+            <div class="stamp-paper">
+              <Image src={a.photo} alt={SITE.author} width={480} class="stamp-photo" />
+              <span class="stamp-name" aria-hidden="true">{SITE.name}</span>
+            </div>
+          </div>
+        )
+      }
       <div>
         <h1><Val v={a.title} /></h1>
         <p class="lead"><Val v={a.headline} /></p>

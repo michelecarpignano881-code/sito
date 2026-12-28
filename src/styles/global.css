@@ -213,7 +213,22 @@ nav li { position: relative; }
 .machine { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; text-align: center; }
 .machine img { margin: 0 auto 0.6rem; max-height: 260px; width: auto; }
 .machine figcaption { display: grid; gap: 0.2rem; }
-.about-photo { border-radius: 50%; width: 180px; height: 180px; object-fit: cover; }
+/* Foto come un francobollo: carta bianca con i bordi dentellati. Larghezza e altezza devono essere multipli di --tooth */
+.stamp { flex: none; transform: rotate(3deg); filter: drop-shadow(0 2px 5px rgb(0 0 0 / 0.3)); }
+.stamp-paper {
+  --tooth: 12px; --hole: 4px;
+  box-sizing: border-box; width: 192px; height: 252px; padding: 14px 14px 10px; background: #fff;
+  display: flex; flex-direction: column; gap: 7px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--hole)) calc(100% - 2 * var(--hole)) no-repeat,
+    radial-gradient(circle, transparent var(--hole), #000 calc(var(--hole) + 0.5px)) calc(var(--tooth) / -2) calc(var(--tooth) / -2) / var(--tooth) var(--tooth);
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--hole)) calc(100% - 2 * var(--hole)) no-repeat,
+    radial-gradient(circle, transparent var(--hole), #000 calc(var(--hole) + 0.5px)) calc(var(--tooth) / -2) calc(var(--tooth) / -2) / var(--tooth) var(--tooth);
+}
+.stamp-photo { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: 50% 35%; }
+.stamp-name { font-family: var(--mono); font-size: 0.72rem; font-weight: 700; line-height: 1; letter-spacing: 0.12em; text-align: center; text-transform: uppercase; color: #2350A8; }
+@media (min-width: 760px) { .about-head { flex-wrap: nowrap; } .about-head .stamp { order: 1; margin: 0 2rem 0 auto; } }
 
 /* =====================================================================
    Interattività e animazioni
