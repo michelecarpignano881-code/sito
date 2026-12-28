@@ -6,13 +6,13 @@ headline: "My 3D printing projects, told from the first idea to the finished par
 
 ## How it started
 
-Carpi Lab is the dream I had kept since I was a child. It comes from a great passion for building and getting my hands dirty, and from the desire to create objects and tell their stories. The idea is to bring Italian craftsmanship and manufacturing together with industry and new technologies.
+Carpi Lab is the dream I had kept since I was a child. It comes from a great passion: building, getting my hands dirty, creating objects and telling their stories. Here Italian craft manufacturing meets industry and new technologies.
 
 ## Where the name comes from
 
 Carpi comes from my surname, Carpignano, and from my great-grandfather's old company. It made amari (Italian herbal liqueurs), coffee and sweet spreads, and its flagship product was Amaro Carpi.
 
-Obviously, I don't work in food and beverage. I kept the name from that story, and added a bit of my own character and a bit of the present day. It's my tribute to him and to the surname I carry.
+Obviously, I don't work in food and beverage. I kept the name from that story, adding a bit of my own character and of the present day. It's my tribute to him and to the surname I carry.
 
 ## The mission
 

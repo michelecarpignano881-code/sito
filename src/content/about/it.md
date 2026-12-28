@@ -6,13 +6,13 @@ headline: "I miei progetti di stampa 3D, raccontati dalla prima idea al pezzo fi
 
 ## Com'è nato
 
-Carpi Lab è il sogno che avevo nel cassetto fin da piccolo. Nasce da una grande passione per costruire e mettere le mani in pasta, e dalla voglia di creare oggetti e raccontarne la storia. L'idea è unire l'artigianato e la manifattura italiana all'industria e alle nuove tecnologie.
+Carpi Lab è il sogno che avevo nel cassetto fin da piccolo. Nasce da una grande passione: costruire, mettere le mani in pasta, creare oggetti e raccontarne la storia. Qui la manifattura artigianale italiana incontra l'industria e le nuove tecnologie.
 
 ## Da dove viene il nome
 
 Carpi viene dal mio cognome, Carpignano, e dalla vecchia azienda del mio bisnonno. Produceva amari, caffè e creme spalmabili, e il suo prodotto di punta era l'Amaro Carpi.
 
-Io, ovviamente, non lavoro nel food and beverage. Di quella storia ho tenuto il nome, e ci ho aggiunto un po' del mio carattere e un po' di attualità. È il mio tributo a lui e al cognome che porto.
+Io, ovviamente, non lavoro nel food and beverage. Di quella storia ho tenuto il nome, aggiungendo un po' del mio carattere e di attualità. È il mio tributo a lui e al cognome che porto.
 
 ## La missione
 
