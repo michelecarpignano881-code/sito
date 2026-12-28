@@ -28,7 +28,7 @@ We live in a globalised world that wants everything, right now. Carpi Lab wants 
 
 ## Who I am
 
-Hi, I'm Michele! I'm a mechanical and mechatronics technician, specialised in additive manufacturing. In practice: I start from a problem, draw it in CAD and turn it into a real object with 3D printing.
+Hi! I'm Michele, a mechanical and mechatronics technician specialised in additive manufacturing. In practice: I start from a problem, draw it in CAD and turn it into a real object with 3D printing.
 
 I like designing things that are really useful to someone, that meet a human or social need. I care a lot about details, I enjoy working in a team and I believe in "learning by doing": you learn things by making them.
 
