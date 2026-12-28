@@ -24,4 +24,4 @@ We live in a globalised world that wants everything, right now. Carpi Lab wants 
 
 ## Who is behind it
 
-I'm Michele Carpignano, a mechanical and mechatronics technician specialised in additive manufacturing. I like to come up with and design products that meet a human or social need, starting from a problem and using 3D printing to get to a prototype quickly.
+I'm Michele Carpignano, a mechanical and mechatronics technician specialised in additive manufacturing. I like to come up with and design products that meet a human or social need, starting from a problem and using 3D printing for the prototypes.
