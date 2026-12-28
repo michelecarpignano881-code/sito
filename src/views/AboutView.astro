@@ -15,7 +15,8 @@ const { lang } = Astro.props;
 const entry = (await getEntry('about', lang)) ?? (await getEntry('about', 'en'));
 if (!entry) throw new Error('Manca src/content/about/en.md');
 assertComplete(`src/content/about/${entry.id}.md`, { ...entry.data, body: entry.body });
-const { Content } = await render(entry);
+// Il testo si divide nel punto <!-- stickers -->, dove vanno gli sticker
+const [textBefore, textAfter = ''] = (entry.rendered?.html ?? '').split('<!-- stickers -->');
 const a = entry.data;
 
 // CV: sezione nascosta che si apre dal bottone (#cv, vedi .cv in global.css)
@@ -90,7 +91,23 @@ const certs = await Promise.all(
       </div>
     </div>
 
-    <div class="prose"><Content /></div>
+    <div class="prose">
+      <Fragment set:html={textBefore} />
+      {
+        a.stickers.length > 0 && (
+          <ul class="stickers">
+            {a.stickers.map((s) => (
+              <li>
+                <a href={s.image.src} data-lightbox>
+                  <Image src={s.image} alt={s.alt} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <Fragment set:html={textAfter} />
+    </div>
 
     {
       certs.length > 0 && (

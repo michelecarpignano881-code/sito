@@ -2,6 +2,19 @@
 title: "Ti presento Carpi Lab"
 headline: "I miei progetti di stampa 3D, raccontati dalla prima idea al pezzo finito."
 photo: ./foto-michele.jpg
+stickers: # etichette della vecchia azienda, mostrate dove nel testo c'è <!-- stickers -->
+  - image: ./stickers/marchio-carpi.webp
+    alt: "Marchio Carpi: un sigillo rosso e blu con la scritta corsiva Carpi"
+  - image: ./stickers/firma-carlo-carpignano.webp
+    alt: "Etichetta con il sigillo Carpi e la firma C. Carpignano"
+  - image: ./stickers/crema-cacao.webp
+    alt: "Etichetta Crema Cacao, C. Carpignano, Torino"
+  - image: ./stickers/menta-glaciale.webp
+    alt: "Etichetta Menta Glaciale, Carpignano, Torino"
+  - image: ./stickers/crema-mandarino.webp
+    alt: "Etichetta Crema Mandarino, C. Carpignano, Torino"
+  - image: ./stickers/liquore-tre-stelle.webp
+    alt: "Etichetta Liquore Secco Tre Stelle, C. Carpignano, Torino"
 ---
 
 ## Com'è nato
@@ -10,9 +23,11 @@ Carpi Lab è il sogno che avevo nel cassetto fin da piccolo. Nasce da una grande
 
 ## Da dove viene il nome
 
-Carpi viene dal mio cognome, Carpignano, e dalla vecchia azienda del mio bisnonno. Produceva amari, caffè e creme spalmabili, e il suo prodotto di punta era l'Amaro Carpi.
+Carpi viene dal mio cognome, Carpignano, e dalla vecchia azienda del mio bisnonno Carlo, a Torino, portata avanti da mio nonno Giuseppe. Produceva amari, caffè e creme spalmabili, e il suo prodotto di punta era l'Amaro Carpi.
 
-Io, ovviamente, non lavoro nel food and beverage. Di quella storia ho tenuto il nome, aggiungendo un po' del mio carattere e di attualità. È il mio tributo a lui e al cognome che porto.
+Io, ovviamente, non lavoro nel food and beverage. Di quella storia ho tenuto il nome, aggiungendo un po' del mio carattere e di attualità. È il mio tributo a Carlo e al cognome che porto.
+
+<!-- stickers -->
 
 ## La missione
 
