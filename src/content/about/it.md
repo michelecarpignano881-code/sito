@@ -28,7 +28,7 @@ Viviamo in un mondo globalizzato, che vuole avere tutto e subito. Carpi Lab vuol
 
 ## Chi sono
 
-Ciao! Sono Michele, tecnico meccanico e meccatronico specializzato in additive manufacturing. In pratica: parto da un problema, lo disegno in CAD e lo trasformo in un oggetto vero con la stampa 3D.
+Ciao! Sono Michele, tecnico meccanico e meccatronico specializzato in additive manufacturing. In pratica: parto da un problema, disegno la soluzione in CAD e la trasformo in un oggetto vero con la stampa 3D.
 
 Mi piace progettare cose che servano davvero a qualcuno, che rispondano a una necessità umana o sociale. Curo molto i dettagli, lavoro volentieri in squadra e credo nel "learning by doing": le cose si imparano facendole.
 
