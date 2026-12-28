@@ -24,6 +24,8 @@ We live in a globalised world that wants everything, right now. Carpi Lab wants 
 
 **Lab.** Here you'll find a tour of my lab, in a 3D room you can explore, with the machines and filaments I use.
 
+**Coming soon.** New sections are on the way, such as Repairs and Shop.
+
 ## Who is behind it
 
 I'm Michele Carpignano, a mechanical and mechatronics technician specialised in additive manufacturing. I like to come up with and design products that meet a human or social need, starting from a problem and using 3D printing for the prototypes.

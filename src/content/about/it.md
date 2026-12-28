@@ -24,6 +24,8 @@ Viviamo in un mondo globalizzato, che vuole avere tutto e subito. Carpi Lab vuol
 
 **Laboratorio.** Qui trovi un tour del mio laboratorio, in una stanza in 3D da esplorare, con i macchinari e i filamenti che uso.
 
+**In arrivo.** Presto si aggiungeranno nuove sezioni, come Riparazioni e Shop.
+
 ## Chi c'è dietro
 
 Sono Michele Carpignano, tecnico meccanico e meccatronico specializzato in additive manufacturing. Mi piace ideare e progettare prodotti che rispondano a una necessità umana o sociale, partendo da un problema e usando la stampa 3D per i prototipi.
