@@ -58,8 +58,13 @@ const certs = await Promise.all(
         </div>
         <CopyEmail lang={lang} />
         {
-          (SITE.linkedin || SITE.instagram) && (
+          (SITE.makerworldProfile || SITE.linkedin || SITE.instagram) && (
             <ul class="about-socials">
+              {SITE.makerworldProfile && (
+                <li>
+                  <a href={SITE.makerworldProfile} target="_blank" rel="noopener">MakerWorld ↗</a>
+                </li>
+              )}
               {SITE.linkedin && (
                 <li>
                   <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
