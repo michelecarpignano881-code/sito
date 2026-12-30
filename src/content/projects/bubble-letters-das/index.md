@@ -1,0 +1,106 @@
+---
+# --- IDENTITY ---
+title: "Bubble Letter Cutters for DAS Clay (A–Z and 0–9)"
+summary: "A set of 36 3D printed cutters, 26 bubble letters and 10 numbers, to cut letters out of DAS air-dry clay, plus a spiked grid that holds a letter while you paint both sides."
+date: "2026-12-30"
+status: completed
+category: "crafts"
+tags: [DAS, air-dry clay, cookie cutter, bubble letters, alphabet, numbers, Christmas, painting, PLA]
+featured: false
+draft: true
+
+# --- IMAGES ---
+cover: ./images/cover-letters-finished.jpg
+coverAlt: "Painted DAS clay letters laid out on a linen cloth: bubble letters in red, white, green and blue with Christmas patterns such as candy-cane stripes, snowflakes and holly."
+gallery:
+  - src: ./images/cutters-1.jpg
+    alt: "Printed letter cutters in red and white PLA on a wooden table, with the letters C, D, J, E, P, Q, X, U and K visible."
+  - src: ./images/cutters-2.jpg
+    alt: "More red and white letter cutters on a wooden table, including L, H, N, T, B, M, I and R."
+  - src: ./images/cutter-m.jpg
+    alt: "Close-up of the M cutter from above: a thin blade with a wider rim along the top edge."
+  - src: ./images/cutter-a.jpg
+    alt: "The red A cutter seen from above: the inner ring that cuts the hole of the A is held to the outer blade by a small bridge."
+  - src: ./images/cutters-detail.jpg
+    alt: "Letter cutters seen at an angle, showing the height of the blades."
+  - src: ./images/cutters-numbers.jpg
+    alt: "The ten number cutters, 0 to 9, printed in green PLA and laid out on a wooden table."
+  - src: ./images/letter-g-candy-cane.jpg
+    alt: "A DAS clay G painted with red and white candy-cane stripes, with a small hanging hole at the top."
+  - src: ./images/letter-g-holly.jpg
+    alt: "A DAS clay G painted red with a yellow tartan pattern and holly leaves with berries."
+  - src: ./images/letter-g-stars.jpg
+    alt: "A DAS clay G painted deep blue with yellow stars and a shooting star."
+  - src: ./images/letter-e-lights.jpg
+    alt: "A DAS clay E painted red with a string of coloured Christmas lights."
+  - src: ./images/letters-g-a.jpg
+    alt: "Two small DAS clay letters, G and A, painted red with snowflakes and holly."
+  - src: ./images/grid-top.jpg
+    alt: "The black printed painting grid seen from above: a square plate with 36 small spikes."
+  - src: ./images/grid-angle.jpg
+    alt: "The painting grid seen at an angle, with its conical spikes and the ribs between them."
+  - src: ./images/grid-with-letter.jpg
+    alt: "A DAS clay F painted with red, white and green candy-cane stripes, resting on the spikes of the black painting grid."
+  - src: ./images/grid-with-letter-angle.jpg
+    alt: "The same painted F on the painting grid, seen at an angle: the letter touches only the tips of the spikes."
+
+# --- DESIGN ---
+design:
+  software: ["CadQuery (Python)", "Bambu Studio"]
+  designTime: "DA COMPLETARE"
+  original: true
+
+# --- PRINT ---
+print:
+  printer: "Bambu Lab X1 Carbon, 0.4 mm nozzle"
+  materials:
+    - type: "PLA"
+      brand: "Bambu Lab"
+      color: "Red and white (letters)"
+    - type: "PLA"
+      brand: "Bambu Lab"
+      color: "Green (numbers)"
+    - type: "PLA"
+      brand: "Bambu Lab"
+      color: "Black (grid)"
+  filamentUsed: "About 271 g for the 26 letters, 89 g for the 10 numbers, 152 g for 4 grids (Bambu Studio estimates)"
+  parts: "36 cutters (26 letters, 10 numbers) and 1 painting grid"
+  dimensions: "Letters 65 mm tall; cutters up to about 101 × 75 × 18 mm (W); grid 110 × 110 × 15 mm"
+postProcessing: "None on the prints. The clay letters are dried, painted with tempera, detailed with acrylic markers and finished with DAS Vernidas gloss varnish."
+
+# --- PROCESS ---
+process:
+  - phase: idea
+    title: "Bubble letters in air-dry clay"
+    text: "The goal was simple: cut chunky, rounded letters out of DAS air-dry clay, then paint them with Christmas patterns. The set grew in steps: first four letters (F, R, M and P), then G, A, C and E, then the rest of the alphabet. The numbers 0 to 9 came last."
+    image: ./images/cover-letters-finished.jpg
+    imageAlt: "Painted DAS clay bubble letters with Christmas patterns on a linen cloth."
+  - phase: design
+    title: "From a font to a cutter"
+    text: "Each cutter starts from the Inter Black typeface. The letter is inflated and every corner is rounded to get the bubble look; for G, A, S, W and 4 the inflation is lighter, otherwise the G closed up, the A lost its hole and the S turned into an 8. The cutter is a 1.2 mm blade, 18 mm high, with a 4 × 2.5 mm rim on top to press with the palm. Letters and numbers with holes (A, B, D, O, P, Q, R, 0, 4, 6, 8, 9) have an inner ring that cuts the hole, held by a small bridge. The cutters are mirrored: they print rim down and are used upside down, so the clay letter comes out the right way round."
+    image: ./images/cutter-m.jpg
+    imageAlt: "The M cutter seen from above, with the thin blade and the wider rim."
+  - phase: print
+    title: "Printing the cutters"
+    text: "All cutters print flat on the rim, with no supports, in PLA on a Bambu Lab X1 Carbon: 0.20 mm Standard profile, 3 walls, 15% infill. The 26 letters fit on 3 plates (about 271 g, 6 h 45 min in Bambu Studio), the 10 numbers on one plate (about 89 g, 2 h 22 min)."
+    image: ./images/cutters-1.jpg
+    imageAlt: "Red and white printed letter cutters on a wooden table."
+  - phase: post
+    title: "Cutting, drying, painting"
+    text: "The clay is rolled out 10 mm thick and cut with the cutter. A 2–3 mm hanging hole is made by hand, since it is not part of the cutter. The letters dry for about a day. Then a base coat of tempera, details with acrylic markers and a coat of DAS Vernidas gloss varnish, which dries in about 3.5 hours."
+    image: ./images/letter-g-candy-cane.jpg
+    imageAlt: "A DAS clay G painted with red and white candy-cane stripes."
+  - phase: prototype
+    title: "A grid to paint both sides"
+    text: "To paint both faces without waiting, I designed accessories: a comb-style rack to hang the letters and a plate of spikes to rest them on. The first versions failed in printing: the edges lifted off the plate and the thin spikes and pegs bent during the print. A brim did not fix it. The rack was dropped. The spike plate was redesigned: smaller (110 × 110 mm), with a solid 1 mm base, ribs and a rim to keep it flat, and 36 conical spikes from 8 mm at the base to 2 mm at the tip."
+    image: ./images/grid-angle.jpg
+    imageAlt: "The black painting grid seen at an angle, with its 36 conical spikes."
+  - phase: final
+    title: "Final set"
+    text: "The final set is 36 cutters and the painting grid. You paint one face and the sides, rest the letter face down on the spikes, and paint the other face. The spikes only touch in a few small points."
+    image: ./images/grid-with-letter.jpg
+    imageAlt: "A painted DAS clay F resting on the spikes of the painting grid."
+
+# --- SALE ---
+printedOnRequest: false
+---
