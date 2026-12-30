@@ -11,7 +11,7 @@ draft: true
 
 # --- IMAGES ---
 cover: ./images/cover-letters-finished.jpg
-coverAlt: "Painted DAS clay letters laid out on a linen cloth: bubble letters in red, white, green and blue with Christmas patterns such as candy-cane stripes, snowflakes and holly."
+coverAlt: "Painted DAS clay letters laid out on a linen cloth, most of them cut with another designer's cutters: bubble letters in red, white, green and blue with Christmas patterns such as candy-cane stripes, snowflakes and holly."
 gallery:
   - src: ./images/cutters-1.jpg
     alt: "Printed letter cutters in red and white PLA on a wooden table, with the letters C, D, J, E, P, Q, X, U and K visible."
@@ -26,15 +26,15 @@ gallery:
   - src: ./images/cutters-numbers.jpg
     alt: "The ten number cutters, 0 to 9, printed in green PLA and laid out on a wooden table."
   - src: ./images/letter-g-candy-cane.jpg
-    alt: "A DAS clay G painted with red and white candy-cane stripes, with a small hanging hole at the top."
+    alt: "A DAS clay G painted with red and white candy-cane stripes, with a small hanging hole at the top (cut with another designer's cutter)."
   - src: ./images/letter-g-holly.jpg
-    alt: "A DAS clay G painted red with a yellow tartan pattern and holly leaves with berries."
+    alt: "A DAS clay G painted red with a yellow tartan pattern and holly leaves with berries (cut with another designer's cutter)."
   - src: ./images/letter-g-stars.jpg
-    alt: "A DAS clay G painted deep blue with yellow stars and a shooting star."
+    alt: "A DAS clay G painted deep blue with yellow stars and a shooting star (cut with another designer's cutter)."
   - src: ./images/letter-e-lights.jpg
-    alt: "A DAS clay E painted red with a string of coloured Christmas lights."
+    alt: "A DAS clay E painted red with a string of coloured Christmas lights (cut with another designer's cutter)."
   - src: ./images/letters-g-a.jpg
-    alt: "Two small DAS clay letters, G and A, painted red with snowflakes and holly."
+    alt: "Two small DAS clay letters, G and A, painted red with snowflakes and holly (cut with another designer's cutter)."
   - src: ./images/grid-top.jpg
     alt: "The black printed painting grid seen from above: a square plate with 36 small spikes."
   - src: ./images/grid-angle.jpg
@@ -72,9 +72,9 @@ postProcessing: "None on the prints. The clay letters are dried, painted with te
 process:
   - phase: idea
     title: "Bubble letters in air-dry clay"
-    text: "The goal was simple: cut chunky, rounded letters out of DAS air-dry clay, then paint them with Christmas patterns. The set grew in steps: first four letters (F, R, M and P), then G, A, C and E, then the rest of the alphabet. The numbers 0 to 9 came last."
+    text: "The goal was simple: cut chunky, rounded letters out of DAS air-dry clay, then paint them with Christmas patterns. The set grew in steps: first four letters (F, R, M and P), then G, A, C and E, then the rest of the alphabet. The numbers 0 to 9 came last. The first letters I painted were cut with cutters by another designer; for F, P, N, C, R and M I then used my own cutters."
     image: ./images/cover-letters-finished.jpg
-    imageAlt: "Painted DAS clay bubble letters with Christmas patterns on a linen cloth."
+    imageAlt: "Painted DAS clay bubble letters with Christmas patterns on a linen cloth, most of them cut with another designer's cutters."
   - phase: design
     title: "From a font to a cutter"
     text: "Each cutter starts from the Inter Black typeface. The letter is inflated and every corner is rounded to get the bubble look; for G, A, S, W and 4 the inflation is lighter, otherwise the G closed up, the A lost its hole and the S turned into an 8. The cutter is a 1.2 mm blade, 18 mm high, with a 4 × 2.5 mm rim on top to press with the palm. Letters and numbers with holes (A, B, D, O, P, Q, R, 0, 4, 6, 8, 9) have an inner ring that cuts the hole, held by a small bridge. The cutters are mirrored: they print rim down and are used upside down, so the clay letter comes out the right way round."
@@ -89,7 +89,7 @@ process:
     title: "Cutting, drying, painting"
     text: "The clay is rolled out 10 mm thick and cut with the cutter. A 2–3 mm hanging hole is made by hand, since it is not part of the cutter. The letters dry for about a day. Then a base coat of tempera, details with acrylic markers and a coat of DAS Vernidas gloss varnish, which dries in about 3.5 hours."
     image: ./images/letter-g-candy-cane.jpg
-    imageAlt: "A DAS clay G painted with red and white candy-cane stripes."
+    imageAlt: "A DAS clay G painted with red and white candy-cane stripes (cut with another designer's cutter)."
   - phase: prototype
     title: "A grid to paint both sides"
     text: "To paint both faces without waiting, I designed accessories: a comb-style rack to hang the letters and a plate of spikes to rest them on. The first versions failed in printing: the edges lifted off the plate and the thin spikes and pegs bent during the print. A brim did not fix it. The rack was dropped. The spike plate was redesigned: smaller (110 × 110 mm), with a solid 1 mm base, ribs and a rim to keep it flat, and 36 conical spikes from 8 mm at the base to 2 mm at the tip."
