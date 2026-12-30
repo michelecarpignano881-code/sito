@@ -47,7 +47,7 @@ gallery:
 # --- DESIGN ---
 design:
   software: ["CadQuery (Python)", "Bambu Studio"]
-  designTime: "DA COMPLETARE"
+  designTime: "4 days, including drying time for the tempera and the Vernidas"
   original: true
 
 # --- PRINT ---

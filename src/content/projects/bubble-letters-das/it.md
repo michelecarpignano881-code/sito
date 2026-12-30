@@ -39,6 +39,7 @@ process:
   - title: "Il set finale"
     text: "Il set finale è fatto di 36 formine e della griglia. Si dipinge una faccia e i fianchi, si appoggia la lettera a faccia in giù sulle punte e si dipinge l'altra faccia. Le punte toccano solo in pochi punti piccoli."
     imageAlt: "Una F in DAS dipinta appoggiata sulle punte della griglia."
+designTime: "4 giorni, compresa l'asciugatura delle tempere e del Vernidas"
 postProcessing: "Nessuna sulle stampe. Le lettere in DAS vengono asciugate, dipinte a tempera, rifinite con i pennarelli acrilici e verniciate con DAS Vernidas lucido."
 # Dati mostrati in pagina, tradotti (i valori tecnici sono quelli di index.md)
 category: "creatività"
