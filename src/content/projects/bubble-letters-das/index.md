@@ -13,6 +13,10 @@ draft: true
 cover: ./images/cover-letters-finished.jpg
 coverAlt: "Painted DAS clay letters laid out on a linen cloth, most of them cut with Luna 3D's cutters: bubble letters in red, white, green and blue with Christmas patterns such as candy-cane stripes, snowflakes and holly."
 gallery:
+  - src: ./images/first-tries-cutter-b.jpg
+    alt: "First tries: an orange B cutter by Luna 3D pressed into a sheet of DAS clay on cling film, with more of her cutters behind (not my cutters)."
+  - src: ./images/first-tries-drying.jpg
+    alt: "First tries: letters cut with Luna 3D's cutters drying on baking paper in a tray (not my cutters)."
   - src: ./images/cutters-1.jpg
     alt: "Printed letter cutters in red and white PLA on a wooden table, with the letters C, D, J, E, P, Q, X, U and K visible."
   - src: ./images/cutters-2.jpg
@@ -75,6 +79,11 @@ process:
     text: "The goal was simple: cut chunky, rounded letters out of DAS air-dry clay, then paint them with Christmas patterns. The set grew in steps: first four letters (F, R, M and P), then G, A, C and E, then the rest of the alphabet. The numbers 0 to 9 came last. The first letters I painted were cut with cutters by the designer Luna 3D: using them gave me the idea of making a set of cutters entirely my own. For F, P, N, C, R and M I then used my own cutters."
     image: ./images/cover-letters-finished.jpg
     imageAlt: "Painted DAS clay bubble letters with Christmas patterns on a linen cloth, most of them cut with Luna 3D's cutters."
+  - phase: idea
+    title: "First tries with Luna 3D's cutters"
+    text: "These photos are from the first session, in November, before I designed my own cutters. The orange and pink cutters are by Luna 3D, not mine. Working with them gave me the idea of making a set of cutters entirely my own."
+    image: ./images/first-tries-table.jpg
+    imageAlt: "A table with a Christmas tablecloth: orange and pink cutters by Luna 3D, DAS clay, freshly cut white letters and painting supplies."
   - phase: design
     title: "From a font to a cutter"
     text: "Each cutter starts from the Inter Black typeface. The letter is inflated and every corner is rounded to get the bubble look; for G, A, S, W and 4 the inflation is lighter, otherwise the G closed up, the A lost its hole and the S turned into an 8. The cutter is a 1.2 mm blade, 18 mm high, with a 4 × 2.5 mm rim on top to press with the palm. Letters and numbers with holes (A, B, D, O, P, Q, R, 0, 4, 6, 8, 9) have an inner ring that cuts the hole, held by a small bridge. The cutters are mirrored: they print rim down and are used upside down, so the clay letter comes out the right way round."
