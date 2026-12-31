@@ -336,10 +336,13 @@ nav ul { align-items: center; }
 .card-more span { display: inline-block; transition: transform 0.25s var(--ease); }
 .card:hover .card-more span { transform: translateX(4px); }
 
-/* Comparsa allo scroll */
-.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); transition-delay: var(--delay, 0s); }
-.js .reveal.visible { opacity: 1; transform: none; }
-.js .card.reveal.visible:hover { transform: translateY(-4px); }
+/* Animazione legata allo scorrimento (scripts/scrollfx.ts): "scale" è separata da "transform",
+   così gli effetti al passaggio del mouse restano liberi. :where = specificità zero */
+:where(.scroll-fx) { opacity: var(--fx-opacity, 1); scale: var(--fx-scale, none); }
+:where(.scroll-fx:not(.card)) { transform-origin: 50% 0; }
+.stickers.scroll-fx { scale: none; } /* le etichette si trascinano: solo luce, niente scala */
+.scroll-fx:has(:focus-visible) { opacity: 1; }
+@media print { .scroll-fx { opacity: 1; scale: none; } }
 
 /* Linea del processo che si riempie */
 .timeline { position: relative; }
@@ -420,7 +423,6 @@ nav ul { align-items: center; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001s !important; animation-delay: 0s !important; transition-duration: 0.001s !important; }
-  .js .reveal { opacity: 1; transform: none; }
 }
 .step .zoomable { margin-top: 0.8rem; }
 .step .zoomable img { margin-top: 0; transition: transform 0.5s var(--ease); }
@@ -533,7 +535,7 @@ nav a:not(.lang-switch)::after { border-radius: 0; height: 2px; }
 }
 .card-media { border-bottom: 1.5px solid var(--ink); border-radius: 2px 2px 0 0; }
 .card:hover { box-shadow: 6px 6px 0 var(--accent); border-color: var(--ink); }
-.js .card.reveal.visible:hover, .card:hover { transform: translate(-3px, -3px); }
+.card:hover { transform: translate(-3px, -3px); }
 .card-meta {
   display: flex; justify-content: space-between; gap: 0.6rem;
   text-transform: uppercase; letter-spacing: 0.06em; padding-bottom: 0.5rem; margin-bottom: 0.5rem;
@@ -705,7 +707,7 @@ nav a:not(.lang-switch)::after { border-radius: 0; height: 2px; }
 .card { border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--soft); overflow: hidden; }
 .card-media { border-bottom: 1px solid var(--border); border-radius: 0; }
 .card:hover { box-shadow: var(--soft-hover); border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
-.js .card.reveal.visible:hover, .card:hover { transform: translateY(-4px) scale(1.01); }
+.card:hover { transform: translateY(-4px) scale(1.01); }
 .card-meta { border-bottom-style: solid; }
 .badge { border-radius: 980px; border: 0; padding: 0.2rem 0.65rem; font-family: var(--font); text-transform: none; letter-spacing: 0; font-weight: 600; box-shadow: 0 2px 8px rgb(0 0 0 / 0.18); }
 
@@ -1297,7 +1299,7 @@ h1 { font-size: clamp(1.9rem, 4.6vw, 3.2rem); }
 }
 .card, .specs, .buybox, .machine, .material, .no-results { border: 1.5px solid var(--border); box-shadow: none; }
 .card:hover, .material:hover { box-shadow: var(--soft-hover); border-color: var(--border); }
-.js .card.reveal.visible:hover, .card:hover { transform: translate(-3px, -3px); }
+.card:hover { transform: translate(-3px, -3px); }
 .card-media { border-bottom: 1.5px solid var(--border); }
 .card-code { color: var(--red); }
 .project-cover-link { border: 1.5px solid var(--border); box-shadow: 6px 6px 0 var(--accent); }
@@ -1574,7 +1576,7 @@ h1 { overflow-wrap: break-word; }
 }
 /* Senza mouse il "passaggio sopra" resterebbe acceso dopo il tocco */
 @media (hover: none) {
-  .js .card.reveal.visible:hover, .card:hover, .material:hover, .btn:hover, .btn-primary:hover, .hero.blueprint .btn:hover { transform: none; box-shadow: none; }
+  .card:hover, .material:hover, .btn:hover, .btn-primary:hover, .hero.blueprint .btn:hover { transform: none; box-shadow: none; }
   .card:hover .card-media img { transform: none; }
 }
 
