@@ -72,6 +72,10 @@ const stepBig = await Promise.all(text.process.map((s) => (s.image ? big(s.image
 // #t=0.001: senza, iPhone e iPad mostrano un riquadro nero al posto del primo fotogramma
 const videoUrl = (file: string) =>
   `${import.meta.env.BASE_URL.replace(/\/$/, '')}/videos/${project.id}/${file}${import.meta.env.DEV ? '/' : ''}#t=0.001`;
+// Copertine facoltative dei video in fondo alla pagina (campo poster)
+const videoPosters = await Promise.all(
+  text.videos.map((v) => (v.poster ? getImage({ src: v.poster, width: 1280, format: 'jpg' }).then((r) => r.src) : Promise.resolve(undefined))),
+);
 // Fase con immagine e video: affiancati se l'immagine non è troppo larga (i video sono 3:4, verticali)
 const VIDEO_AR = 3 / 4;
 const sideBySide = (s: { image?: { width: number; height: number }; video?: string }) =>
@@ -210,9 +214,9 @@ const visible = (rows: [UIKey, string | undefined][]) => rows.filter(([, v]) => 
             <section>
               <h2>{t(lang, 'project.videos')}</h2>
               <div class="video-grid">
-                {text.videos.map((v) => (
-                  <figure>
-                    <video src={videoUrl(v.src)} controls muted playsinline preload="metadata" aria-label={v.title} />
+                {text.videos.map((v, i) => (
+                  <figure class={v.wide ? 'wide' : undefined}>
+                    <video src={videoUrl(v.src)} poster={videoPosters[i]} controls muted playsinline preload="metadata" aria-label={v.title} />
                     <figcaption>{v.title}</figcaption>
                   </figure>
                 ))}

@@ -1479,6 +1479,8 @@ nav a { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.0
 .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 1rem; }
 .video-grid figure { margin: 0; }
 .video-grid video { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: #000; border: 1.5px solid var(--brand-ink); box-shadow: 4px 4px 0 var(--brand-blue); }
+.video-grid figure.wide { grid-column: 1 / -1; }
+.video-grid figure.wide video { aspect-ratio: 16 / 9; object-fit: contain; }
 .video-grid figcaption { margin-top: 0.5rem; font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.4; }
 
 /* Copertina: mai più alta di circa l'80% dello schermo (le immagini verticali restano centrate) */

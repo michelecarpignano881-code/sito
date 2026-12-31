@@ -11,7 +11,7 @@ export const SITE = {
   contactEmail: 'michelecarpignano881@gmail.com',
 
   // Profilo MakerWorld (pagina con tutti i tuoi modelli)
-  makerworldProfile: 'https://makerworld.com/it/@michelecarpi',
+  makerworldProfile: 'https://makerworld.com/it/@Carpi_lab',
 
   // Altri profili (facoltativi)
   instagram: 'https://www.instagram.com/michele_carpignano.zip/',
