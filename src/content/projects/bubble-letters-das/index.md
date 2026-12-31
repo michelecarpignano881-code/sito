@@ -110,6 +110,16 @@ process:
     image: ./images/grid-with-letter.jpg
     imageAlt: "A painted DAS clay F resting on the spikes of the painting grid."
 
+videos:
+  - src: bubble-letters-das-set.mp4
+    title: "3D animation: the full set of 36 cutters, the C cut through cling film, and CARPI in puffy clay letters"
+    poster: ./images/set-video-poster.jpg
+    wide: true
+  - src: bubble-letters-das-short.mp4
+    title: "3D animation, short version: the C cut through cling film, painted on both faces on the grid, tartan with acrylic markers, Vernidas gloss"
+    poster: ./images/short-video-poster.jpg
+    wide: true
+
 # --- SALE ---
 makerworld: "https://makerworld.com/it/models/3982874-bubble-letter-cutters-a-z-0-9-for-air-dry-clay"
 printedOnRequest: false
