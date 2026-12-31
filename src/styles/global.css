@@ -230,11 +230,10 @@ nav a:hover, nav a[aria-current='page'] { color: var(--text); }
 @media (max-width: 599px) { .stickers { --w: min(220px, (100vw - 36px) / 1.42); } .deck-list { grid-template-columns: auto auto; column-gap: 1.2rem; } }
 @media (scripting: none) { .deck-list { display: none; } }
 @media (prefers-reduced-motion: reduce) { .deck li, .deck-list button::before { transition: none; } }
-/* Con spazio a destra del testo, stanno lì */
+/* Con spazio a destra del testo, stanno lì: mazzo e, alla sua destra, l'elenco */
 @media (min-width: 1160px) {
-  .about .prose { position: relative; }
-  .stickers { position: absolute; --w: 210px; left: calc(100% + 72px); width: 300px; margin: -240px 0 0; display: block; }
-  .deck-list { grid-template-columns: auto auto; justify-content: space-between; margin: 0.6rem 12px 0; }
+  .about > .prose { position: relative; max-width: 616px; }
+  .stickers { position: absolute; --w: 210px; left: calc(100% + 26px); width: 458px; margin: -250px 0 0; justify-content: flex-start; flex-wrap: nowrap; gap: 10px; }
 }
 @media (min-width: 760px) { .about-head { flex-wrap: nowrap; } .about-head .stamp { order: 1; margin: 0 2rem 0 auto; } }
 
