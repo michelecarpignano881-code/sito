@@ -4,42 +4,34 @@ headline: "I miei progetti di stampa 3D, raccontati dalla prima idea al pezzo fi
 photo: ./foto-michele.jpg
 stickers: # etichette della vecchia azienda, mostrate dove nel testo c'è <!-- stickers -->
   - image: ./stickers/cordial.webp
-    bottle: ./bottles/cordial.webp
     name: "Cordial"
     color: "#b3161a"
     alt: "Etichetta Cordial, Carpignano, Torino: un cameriere stilizzato a forma di C con un bicchiere sul vassoio"
   - image: ./stickers/menta-glaciale.webp
-    bottle: ./bottles/menta-glaciale.webp
     name: "Menta Glaciale"
     color: "#a9ceb2"
     alt: "Etichetta Menta Glaciale, Carpignano, Torino"
   - image: ./stickers/liquore-tre-stelle.webp
-    bottle: ./bottles/liquore-tre-stelle.webp
     name: "Tre Stelle"
     color: "#45466b"
     alt: "Etichetta Liquore Secco Tre Stelle, C. Carpignano, Torino"
   - image: ./stickers/crema-mandarino.webp
-    bottle: ./bottles/crema-mandarino.webp
     name: "Crema Mandarino"
     color: "#efe5b4"
     alt: "Etichetta Crema Mandarino, C. Carpignano, Torino"
   - image: ./stickers/crema-cacao.webp
-    bottle: ./bottles/crema-cacao.webp
     name: "Crema Cacao"
     color: "#2c56a3"
     alt: "Etichetta Crema Cacao, C. Carpignano, Torino"
   - image: ./stickers/barolo-chinato.webp
-    bottle: ./bottles/barolo-chinato.webp
     name: "Barolo Chinato"
     color: "#4e7a60"
     alt: "Etichetta Vino Barolo Chinato Carpi, Carlo Carpignano, Torino: un grappolo d'uva bianca con il sigillo Carpi"
   - image: ./stickers/firma-carlo-carpignano.webp
-    bottle: ./bottles/firma-carlo-carpignano.webp
     name: "La firma"
     color: "#d8ccb8"
     alt: "Etichetta con il sigillo Carpi e la firma C. Carpignano"
   - image: ./stickers/marchio-carpi.webp
-    bottle: ./bottles/marchio-carpi.webp
     name: "Il marchio"
     color: "#d9431f"
     alt: "Marchio Carpi: un sigillo rosso e blu con la scritta corsiva Carpi"

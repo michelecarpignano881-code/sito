@@ -100,7 +100,7 @@ const certs = await Promise.all(
               {a.stickers.map((s, i) => (
                 <li style={`--d:${i};--card:${s.color};z-index:${a.stickers.length - i}`}>
                   <a href={s.image.src} data-lightbox draggable="false">
-                    <Image src={s.bottle} alt={s.alt} width={280} densities={[1, 2, 3]} draggable="false" />
+                    <Image src={s.image} alt={s.alt} draggable="false" />
                   </a>
                 </li>
               ))}
@@ -110,7 +110,6 @@ const certs = await Promise.all(
                 <li><button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{s.name}</button></li>
               ))}
             </ul>
-            <p class="deck-note">{t(lang, 'about.labelsNote')}</p>
           </div>
         )
       }
