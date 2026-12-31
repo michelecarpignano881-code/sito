@@ -23,6 +23,7 @@ category: ""
 tags: []
 print:
   printer: ""
+  types: []         # solo se il nome del materiale va tradotto (es. "Legno, 10 mm"), stesso ordine di index.md
   colors: []        # stesso ordine dei materiali in index.md
   filamentUsed: ""
   parts: ""
