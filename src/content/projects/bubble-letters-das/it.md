@@ -55,6 +55,4 @@ print:
   filamentUsed: "Circa 271 g per le 26 lettere, 89 g per i 10 numeri, 152 g per 4 griglie (stime di Bambu Studio)"
   parts: "36 formine (26 lettere, 10 numeri) e 1 griglia per dipingere"
   dimensions: "Lettere alte 65 mm; formine fino a circa 101 × 75 × 18 mm (W); griglia 110 × 110 × 15 mm"
-videos:
-  - title: "Animazione 3D: taglio della C e del 2 attraverso la pellicola, poi pittura sulla griglia (tempera, pennarelli acrilici, Vernidas)"
 ---

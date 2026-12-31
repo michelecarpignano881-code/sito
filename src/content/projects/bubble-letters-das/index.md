@@ -110,12 +110,6 @@ process:
     image: ./images/grid-with-letter.jpg
     imageAlt: "A painted DAS clay F resting on the spikes of the painting grid."
 
-videos:
-  - src: bubble-letters-das-process.mp4
-    title: "3D animation: cutting the C and the 2 through cling film, then painting them on the grid (tempera, acrylic markers, Vernidas)"
-    poster: ./images/process-video-poster.jpg
-    wide: true
-
 # --- SALE ---
 makerworld: "https://makerworld.com/it/models/3982874-bubble-letter-cutters-a-z-0-9-for-air-dry-clay"
 printedOnRequest: false
