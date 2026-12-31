@@ -50,7 +50,7 @@ gallery:
 
 # --- DESIGN ---
 design:
-  software: ["CadQuery (Python)", "Bambu Studio"]
+  software: ["Fusion 360", "Bambu Studio"]
   designTime: "4 days, including drying time for the tempera and the Vernidas"
   original: true
 
@@ -96,12 +96,12 @@ process:
     imageAlt: "Red and white printed letter cutters on a wooden table."
   - phase: post
     title: "Cutting, drying, painting"
-    text: "The clay is rolled out 10 mm thick and cut with the cutter. A 2–3 mm hanging hole is made by hand, since it is not part of the cutter. The letters dry for about a day. Then a base coat of tempera, details with acrylic markers and a coat of DAS Vernidas gloss varnish, which dries in about 3.5 hours."
+    text: "The clay is rolled out 10 mm thick and cut with the cutter. To get the puffy, rounded edges I lay a sheet of plastic cling film between the clay and the cutter. A 2–3 mm hanging hole is made by hand, since it is not part of the cutter. The letters dry for about a day. Then a base coat of tempera, details with acrylic markers and a coat of DAS Vernidas gloss varnish, which dries in about 3.5 hours."
     image: ./images/letter-g-candy-cane.jpg
     imageAlt: "A DAS clay G painted with red and white candy-cane stripes (cut with a Luna 3D cutter)."
   - phase: prototype
-    title: "A grid to paint both sides"
-    text: "To paint both faces without waiting, I designed accessories: a comb-style rack to hang the letters and a plate of spikes to rest them on. The first versions failed in printing: the edges lifted off the plate and the thin spikes and pegs bent during the print. A brim did not fix it. The rack was dropped. The spike plate was redesigned: smaller (110 × 110 mm), with a solid 1 mm base, ribs and a rim to keep it flat, and 36 conical spikes from 8 mm at the base to 2 mm at the tip."
+    title: "A grid to help with drying"
+    text: "To paint both faces without waiting, I designed a plate of spikes to rest the letters on: 110 × 110 mm, with a solid 1 mm base, ribs and a rim to keep it flat, and 36 conical spikes from 8 mm at the base to 2 mm at the tip."
     image: ./images/grid-angle.jpg
     imageAlt: "The black painting grid seen at an angle, with its 36 conical spikes."
   - phase: final
