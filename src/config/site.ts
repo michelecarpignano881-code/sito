@@ -15,7 +15,7 @@ export const SITE = {
   satispayUrl: 'https://web.satispay.com/download/qrcode/S6Y-SVN--0182E9AE-6764-7A73-BA02-A312914281A5',
 
   // Profilo MakerWorld (pagina con tutti i tuoi modelli)
-  makerworldProfile: 'https://makerworld.com/it/@michelecarpi',
+  makerworldProfile: 'https://makerworld.com/it/@Carpi_lab',
 
   // Altri profili (facoltativi)
   instagram: 'https://www.instagram.com/michele_carpignano.zip/',
