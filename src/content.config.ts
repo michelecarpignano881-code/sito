@@ -152,7 +152,10 @@ const about = defineCollection({
       headline: z.string(),
       photo: image().optional(),
       // immagini già ritagliate (sfondo trasparente e bordo bianco), nel punto del testo con <!-- stickers -->
-      stickers: z.array(z.object({ image: image(), alt: z.string() })).default([]),
+      // name = voce nell'elenco accanto al mazzo, color = colore della carta dietro l'etichetta
+      stickers: z
+        .array(z.object({ image: image(), alt: z.string(), name: z.string(), color: z.string().regex(/^#[0-9a-f]{6}$/i) }))
+        .default([]),
     }),
 });
 
