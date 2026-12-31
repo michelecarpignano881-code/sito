@@ -95,15 +95,22 @@ const certs = await Promise.all(
       <Fragment set:html={textBefore} />
       {
         a.stickers.length > 0 && (
-          <ul class="stickers">
-            {a.stickers.map((s) => (
-              <li>
-                <a href={s.image.src} data-lightbox>
-                  <Image src={s.image} alt={s.alt} />
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div class="stickers" data-deck role="group" aria-label={t(lang, 'about.labels')}>
+            <ul class="deck">
+              {a.stickers.map((s, i) => (
+                <li style={`--d:${i};--card:${s.color};z-index:${a.stickers.length - i}`}>
+                  <a href={s.image.src} data-lightbox draggable="false">
+                    <Image src={s.image} alt={s.alt} draggable="false" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <ul class="deck-list">
+              {a.stickers.map((s, i) => (
+                <li><button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{s.name}</button></li>
+              ))}
+            </ul>
+          </div>
         )
       }
       <Fragment set:html={textAfter} />
@@ -159,3 +166,7 @@ const certs = await Promise.all(
     </section>
   </section>
 </Base>
+
+<script>
+  import '../scripts/deck';
+</script>
