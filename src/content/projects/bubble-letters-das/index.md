@@ -6,7 +6,7 @@ date: "2026-12-30"
 status: completed
 category: "crafts"
 tags: [DAS, air-dry clay, cookie cutter, bubble letters, alphabet, numbers, Christmas, painting, PLA]
-featured: false
+featured: true
 draft: false
 
 # --- IMAGES ---

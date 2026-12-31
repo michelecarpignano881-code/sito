@@ -12,7 +12,8 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const projects = await getProjects();
+// in home prima il più recente (getProjects parte dal più vecchio; i codici MC non cambiano)
+const projects = (await getProjects()).sort((a, b) => b.data.date.localeCompare(a.data.date));
 const translations = await getCollection('projectsIt');
 const featured = projects.filter((p) => p.data.featured).slice(0, 6);
 const shown = featured.length > 0 ? featured : projects.slice(0, 6);
