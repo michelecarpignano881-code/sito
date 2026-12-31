@@ -4,34 +4,42 @@ headline: "My 3D printing projects, told from the first idea to the finished par
 photo: ./foto-michele.jpg
 stickers: # etichette della vecchia azienda, mostrate dove nel testo c'è <!-- stickers -->
   - image: ./stickers/cordial.webp
+    bottle: ./bottles/cordial.webp
     name: "Cordial"
     color: "#b3161a"
     alt: "Cordial label, Carpignano, Turin: a stylised waiter shaped like a C, with a glass on a tray"
   - image: ./stickers/menta-glaciale.webp
+    bottle: ./bottles/menta-glaciale.webp
     name: "Menta Glaciale"
     color: "#a9ceb2"
     alt: "Menta Glaciale label, Carpignano, Turin"
   - image: ./stickers/liquore-tre-stelle.webp
+    bottle: ./bottles/liquore-tre-stelle.webp
     name: "Tre Stelle"
     color: "#45466b"
     alt: "Liquore Secco Tre Stelle label, C. Carpignano, Turin"
   - image: ./stickers/crema-mandarino.webp
+    bottle: ./bottles/crema-mandarino.webp
     name: "Crema Mandarino"
     color: "#efe5b4"
     alt: "Crema Mandarino label, C. Carpignano, Turin"
   - image: ./stickers/crema-cacao.webp
+    bottle: ./bottles/crema-cacao.webp
     name: "Crema Cacao"
     color: "#2c56a3"
     alt: "Crema Cacao label, C. Carpignano, Turin"
   - image: ./stickers/barolo-chinato.webp
+    bottle: ./bottles/barolo-chinato.webp
     name: "Barolo Chinato"
     color: "#4e7a60"
     alt: "Vino Barolo Chinato Carpi label, Carlo Carpignano, Turin: a bunch of white grapes with the Carpi seal"
   - image: ./stickers/firma-carlo-carpignano.webp
+    bottle: ./bottles/firma-carlo-carpignano.webp
     name: "The signature"
     color: "#d8ccb8"
     alt: "Label with the Carpi seal and the signature C. Carpignano"
   - image: ./stickers/marchio-carpi.webp
+    bottle: ./bottles/marchio-carpi.webp
     name: "The trademark"
     color: "#d9431f"
     alt: "Carpi trademark: a red and blue seal with the word Carpi in script"
