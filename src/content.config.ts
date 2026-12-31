@@ -133,6 +133,7 @@ const projectsIt = defineCollection({
     print: z
       .object({
         printer: z.string().optional(),
+        types: z.array(z.string()).optional(), // nomi dei materiali da tradurre (es. legno), stesso ordine di index.md
         colors: z.array(z.string()).optional(), // stesso ordine dei materiali in index.md
         filamentUsed: z.string().optional(),
         parts: z.string().optional(),

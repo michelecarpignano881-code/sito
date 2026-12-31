@@ -16,6 +16,7 @@ category: "premi"
 tags: [trofeo, premio, taglio laser, incisione laser, legno, materiali misti, oratorio, maker lab]
 print:
   printer: "Bambu Lab H2C (cornici), Bambu Lab P1S (basi ed etichette), laser xTool S1 (stelle in legno)"
+  types: ["", "", "", "", "", "", "Legno, 10 mm"]
   colors: ["Oro (1° posto)", "Argento (2° posto)", "Bronzo (3° posto)", "Nero (basi)", "Rosso bordeaux (etichette)", "Bianco (nomi sulle etichette)"]
   parts: "5 per trofeo (2 metà della cornice, stella in legno, base, etichetta col nome)"
   dimensions: "1° posto: circa 285 × 112 × 276 mm (cornice 285 × 271 mm, base 240 × 112 × 25 mm)"

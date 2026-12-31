@@ -90,7 +90,7 @@ export function localize(p: Project, it: ProjectIt | undefined, lang: Lang) {
       filamentUsed: pick(tr?.print?.filamentUsed, p.data.print.filamentUsed),
       parts: pick(tr?.print?.parts, p.data.print.parts),
       dimensions: pick(tr?.print?.dimensions, p.data.print.dimensions),
-      materials: p.data.print.materials.map((m, i) => ({ ...m, color: pick(tr?.print?.colors?.[i], m.color) })),
+      materials: p.data.print.materials.map((m, i) => ({ ...m, type: pick(tr?.print?.types?.[i], m.type), color: pick(tr?.print?.colors?.[i], m.color) })),
     },
   };
 }
@@ -102,8 +102,10 @@ export function assertComplete(label: string, value: unknown) {
   }
 }
 
-export function materialsOf(p: Project): string[] {
-  return [...new Set(p.data.print.materials.map((m) => m.type).filter((t) => !isMissing(t)))];
+/** Materiali del progetto senza ripetizioni: nomi originali, o tradotti se si passa il risultato di localize(). */
+export function materialsOf(p: Project | ReturnType<typeof localize>): string[] {
+  const { materials } = 'data' in p ? p.data.print : p.print;
+  return [...new Set(materials.map((m) => m.type).filter((t) => !isMissing(t)))];
 }
 
 /**
