@@ -7,7 +7,7 @@ status: completed
 category: "crafts"
 tags: [DAS, air-dry clay, cookie cutter, bubble letters, alphabet, numbers, Christmas, painting, PLA]
 featured: false
-draft: true
+draft: false
 
 # --- IMAGES ---
 cover: ./images/cover-letters-finished.jpg
@@ -114,6 +114,10 @@ videos:
   - src: bubble-letters-das-set.mp4
     title: "3D animation: the full set of 36 cutters, the C cut through cling film, and CARPI in puffy clay letters"
     poster: ./images/set-video-poster.jpg
+    wide: true
+  - src: bubble-letters-das-cut.mp4
+    title: "3D animation: the C cut in the clay through cling film, which rounds the edges, then the film comes off and the puffy letter is lifted"
+    poster: ./images/cut-video-poster.jpg
     wide: true
   - src: bubble-letters-das-short.mp4
     title: "3D animation, short version: the C cut through cling film, painted on both faces on the grid, tartan with acrylic markers, Vernidas gloss"

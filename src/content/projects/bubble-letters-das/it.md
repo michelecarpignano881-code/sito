@@ -57,5 +57,6 @@ print:
   dimensions: "Lettere alte 65 mm; formine fino a circa 101 × 75 × 18 mm (W); griglia 110 × 110 × 15 mm"
 videos:
   - title: "Animazione 3D: il set completo di 36 formine, il taglio della C attraverso la pellicola e la scritta CARPI in DAS bombato"
+  - title: "Animazione 3D: la C tagliata nel DAS attraverso la pellicola, che arrotonda i bordi, poi la pellicola si toglie e la lettera bombata si solleva"
   - title: "Animazione 3D, versione corta: la C tagliata attraverso la pellicola, dipinta sulle due facce sulla griglia, tartan a pennarelli acrilici, Vernidas lucido"
 ---
