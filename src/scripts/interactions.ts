@@ -1,5 +1,6 @@
-// Interazioni del sito: tema, header, comparsa allo scroll, inclinazione delle card,
+// Interazioni del sito: tema, header, inclinazione delle card,
 // barra di lettura, torna su, fasi animate in home, galleria a schermo intero.
+// L'animazione allo scorrimento è in scrollfx.ts.
 // Tutto funziona anche senza JavaScript: lo script aggiunge solo effetti.
 import { numbered, type Label } from '../lib/callouts';
 
@@ -72,36 +73,6 @@ function updateTimeline() {
   const r = timeline.getBoundingClientRect();
   const seen = window.innerHeight * 0.7 - r.top;
   fill.style.height = `${Math.max(0, Math.min(r.height, seen))}px`;
-}
-
-/* ---------- Comparsa allo scroll ---------- */
-const revealTargets = document.querySelectorAll<HTMLElement>(
-  'main .card, main .step, .specs, .buybox, .gallery a, .machine, .material, .section > h2, .project-main > section > h2, .about .prose > *, .lab > h2',
-);
-if (!reduceMotion && 'IntersectionObserver' in window) {
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          io.unobserve(e.target);
-        }
-      });
-    },
-    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
-  );
-  // Ritardo a scaletta per gli elementi dello stesso gruppo (card in griglia, foto)
-  const groupIndex = new Map<Element, number>();
-  revealTargets.forEach((el) => {
-    const parent = el.parentElement!;
-    const i = groupIndex.get(parent) ?? 0;
-    groupIndex.set(parent, i + 1);
-    el.style.setProperty('--delay', `${Math.min(i, 6) * 70}ms`);
-    el.classList.add('reveal');
-    io.observe(el);
-  });
-} else {
-  revealTargets.forEach((el) => el.classList.add('visible'));
 }
 
 /* ---------- Inclinazione 3D delle card ---------- */
