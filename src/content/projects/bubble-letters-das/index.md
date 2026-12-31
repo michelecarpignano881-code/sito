@@ -10,8 +10,8 @@ featured: true
 draft: false
 
 # --- IMAGES ---
-cover: ./images/cover-cutters.jpg
-coverAlt: "3D printed bubble letter cutters in red and white PLA on a wooden table: C, D and J in the top row, E, P and Q below."
+cover: ./images/cover-letters-finished.jpg
+coverAlt: "Painted DAS clay letters laid out on a linen cloth, most of them cut with Luna 3D's cutters: bubble letters in red, white, green and blue with Christmas patterns such as candy-cane stripes, snowflakes and holly."
 gallery:
   - src: ./images/first-tries-cutter-b.jpg
     alt: "First tries: an orange B cutter by Luna 3D pressed into a sheet of DAS clay on cling film, with more of her cutters behind (not my cutters)."
