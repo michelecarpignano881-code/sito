@@ -1,17 +1,43 @@
 // Mazzo di carte a ventaglio (vecchie etichette in "Chi sono").
+// Le carte si prendono con il cursore o il dito: quella davanti segue la mano, le altre avanzano,
+// e al rilascio esce di lato e scivola sotto il mazzo.
 // Senza JavaScript resta un ventaglio fermo con i link alle immagini.
 const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+const POSE = 'translate(calc(var(--d) * 2%), calc(var(--d) * 0.8%)) rotate(calc(var(--d) * 1.6deg - 3deg))'; // come .deck li in global.css
+const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+
+type Hold = {
+  i: number; id: number; // carta e puntatore
+  x0: number; y0: number; // dove è iniziata la presa
+  gx: number; gy: number; // punto afferrato, rispetto al perno della carta (metà del lato in basso)
+  x: number; y: number; vx: number; t: number;
+  w: number;
+};
 
 document.querySelectorAll<HTMLElement>('[data-deck]').forEach((root) => {
   const deck = root.querySelector<HTMLElement>('.deck')!;
   const cards = Array.from(deck.children) as HTMLElement[];
-  const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('.deck-list button'));
+  const list = root.querySelector<HTMLElement>('.deck-list')!;
+  const buttons = Array.from(list.querySelectorAll('button'));
+  const count = root.querySelector<HTMLElement>('.deck-count')!;
   const n = cards.length;
   let active = 0;
+  let hold: Hold | null = null;
+  let dragged = false;
 
-  const depth = (i: number, front: number) => (i - front + n) % n;
+  const depth = (i: number, front = active) => (i - front + n) % n;
+  const stop = (c: HTMLElement) => c.getAnimations().forEach((a) => a instanceof CSSTransition || a.cancel());
+  const place = (c: HTMLElement, d: number) => {
+    c.style.setProperty('--d', String(d));
+    c.style.zIndex = String(n - d);
+  };
 
-  // Solo la carta davanti è raggiungibile da tastiera: le altre si scelgono dall'elenco
+  const moveDot = () => {
+    const b = buttons[active];
+    list.style.setProperty('--dot-x', `${b.offsetLeft}px`);
+    list.style.setProperty('--dot-y', `${b.offsetTop + b.offsetHeight / 2}px`);
+  };
+  // Solo la carta davanti è raggiungibile da tastiera: le altre si scelgono dall'elenco o con le frecce
   const sync = () => {
     cards.forEach((c, i) => {
       const front = i === active;
@@ -20,104 +46,91 @@ document.querySelectorAll<HTMLElement>('[data-deck]').forEach((root) => {
       c.querySelector('a')!.tabIndex = front ? 0 : -1;
     });
     buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === active)));
+    count.textContent = count.dataset.text!.replace('%', String(active + 1));
+    moveDot();
   };
 
-  const show = (to: number) => {
+  // Fuori dal mazzo, di lato, inclinata nella direzione in cui va
+  const aside = (side: number, y = 0) => `translate(${side * 115}%, ${y}px) rotate(${side * 13}deg)`;
+  // Esce di lato, indugia un attimo, poi passa sotto
+  const tuck = (c: HTMLElement, from: string, side: number, y: number, delay: number) => {
+    const under = c.style.zIndex;
+    const top = String(n + 1);
+    c.animate(
+      [
+        { transform: from, zIndex: top, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)' },
+        { transform: aside(side, y), zIndex: top, offset: 0.55 },
+        { transform: aside(side, y), zIndex: under, offset: 0.5501, easing: 'cubic-bezier(0.5, 0, 0.3, 1)' },
+        { transform: `${POSE} scale(0.94)`, zIndex: under, offset: 0.9 },
+        { transform: `${POSE} scale(1)`, zIndex: under },
+      ],
+      { duration: 720, delay, fill: 'backwards' },
+    );
+  };
+
+  // hand: da dove, da che lato e a che altezza la mano ha lasciato la carta davanti
+  const show = (to: number, hand?: { from: string; side: number; y: number }) => {
     const next = (to + n) % n;
     if (next === active) return;
-    const before = cards.map((c) => getComputedStyle(c).transform);
-    const prev = active;
+    const from = cards.map((c) => getComputedStyle(c).transform);
+    const was = cards.map((_, i) => depth(i));
+    const back = !hand && (active - next + n) % n === 1 && to < active;
     active = next;
     cards.forEach((c, i) => {
-      const was = depth(i, prev);
-      const now = depth(i, next);
-      const oldZ = c.style.zIndex;
-      c.getAnimations().forEach((a) => a instanceof CSSTransition || a.cancel());
-      c.style.setProperty('--d', String(now));
-      c.style.zIndex = String(n - now);
-      // Le carte che passano in fondo escono di lato, e solo allora vanno dietro
-      if (now > was && !still.matches) {
+      stop(c);
+      const now = depth(i);
+      place(c, now);
+      if (still.matches) return;
+      if (back && now === 0) {
+        // freccia indietro: l'ultima carta esce da sotto e torna sopra
+        const under = '0';
+        const top = String(n);
         c.animate(
-          // stessa formula di .deck li in global.css
           [
-            { transform: before[i], zIndex: oldZ, easing: 'ease-in' },
-            { transform: 'translate(-38%, -4%) rotate(-13deg)', zIndex: oldZ, offset: 0.45 },
-            { transform: 'translate(-38%, -4%) rotate(-13deg)', zIndex: String(n - now), offset: 0.451, easing: 'ease-out' },
-            { transform: `translate(${now * 2}%, ${now * 0.8}%) rotate(${now * 1.6 - 3}deg)`, zIndex: String(n - now) },
+            { transform: from[i], zIndex: under, easing: 'cubic-bezier(0.5, 0, 0.3, 1)' },
+            { transform: aside(-1), zIndex: under, offset: 0.45 },
+            { transform: aside(-1), zIndex: top, offset: 0.4501, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)' },
+            { transform: POSE, zIndex: top },
           ],
-          { duration: 560, delay: Math.min(was, 5) * 45, fill: 'backwards' },
+          { duration: 720 },
         );
+      } else if (!back && now > was[i]) {
+        tuck(c, hand?.from ?? from[i], hand?.side ?? -1, hand?.y ?? 0, hand ? 0 : Math.min(was[i], 5) * 60);
       }
     });
     sync();
   };
 
   buttons.forEach((b, i) => b.addEventListener('click', () => show(i)));
-
-  // Le carte si prendono con il cursore (o il dito) e seguono la mano.
-  // Lasciata lontano: quella davanti finisce in fondo al mazzo, una presa da dietro passa davanti.
-  // Lasciata vicino: torna al suo posto.
-  const BASE = 'translate(calc(var(--d) * 2%), calc(var(--d) * 0.8%)) rotate(calc(var(--d) * 1.6deg - 3deg))'; // come .deck li
-  type Hold = { i: number; id: number; x0: number; y0: number; gx: number; gy: number; tx: number; ty: number; x: number; y: number; vx: number; vy: number; tilt: number; t: number; w: number; frame: number };
-  let hold: Hold | null = null;
-  let dragged = false;
+  root.querySelector('.deck-prev')!.addEventListener('click', () => show(active - 1));
+  root.querySelector('.deck-next')!.addEventListener('click', () => show(active + 1));
 
   const draw = (h: Hold) => {
     const c = cards[h.i];
-    c.style.transform = `translate(${h.x + h.gx}px, ${h.y + h.gy}px) rotate(${h.tilt}deg) scale(1.03) translate(${-h.gx}px, ${-h.gy}px) ${BASE}`;
-    // una carta presa da dietro resta sotto le altre finché non è uscita dal mazzo
-    if (h.i === active || Math.hypot(h.x, h.y) > h.w * 0.5) c.style.zIndex = String(n + 1);
-  };
-  const follow = () => {
-    const h = hold;
-    if (!h) return;
-    const k = still.matches ? 1 : 0.35; // un po' di ritardo, come se la carta avesse un peso
-    const px = h.x;
-    h.x += (h.tx - h.x) * k;
-    h.y += (h.ty - h.y) * k;
-    if (!still.matches) h.tilt += (Math.max(-12, Math.min(12, (h.x - px) * 0.7)) - h.tilt) * 0.18;
-    draw(h);
-    h.frame = requestAnimationFrame(follow);
+    const tilt = still.matches ? 0 : clamp((h.x / h.w) * 10, -16, 16);
+    c.style.transform = `translate(${h.x + h.gx}px, ${h.y + h.gy}px) rotate(${tilt}deg) translate(${-h.gx}px, ${-h.gy}px) ${POSE}`;
+    const out = Math.min(1, Math.hypot(h.x, h.y) / h.w);
+    if (h.i === active) {
+      c.style.zIndex = String(n + 1);
+      // man mano che la carta si allontana, le altre avanzano di un posto
+      cards.forEach((o, i) => i !== h.i && o.style.setProperty('--d', String(depth(i) - out)));
+    } else if (out > 0.5) c.style.zIndex = String(n + 1); // presa da dietro: sta sotto finché non è uscita
   };
   const release = (cancelled: boolean) => {
     const h = hold;
     hold = null;
     if (!h || !dragged) return;
-    cancelAnimationFrame(h.frame);
     const c = cards[h.i];
     // conta anche lo slancio: un colpetto veloce basta
-    const fresh = performance.now() - h.t < 80;
-    const dx = h.tx + (fresh ? h.vx * 120 : 0);
-    const dy = h.ty + (fresh ? h.vy * 120 : 0);
-    const dist = Math.hypot(dx, dy);
-    const far = !cancelled && dist > h.w * 0.42;
+    const dx = h.x + (performance.now() - h.t < 80 ? h.vx * 150 : 0);
+    const far = !cancelled && Math.hypot(dx, h.y) > h.w * 0.35;
     const from = getComputedStyle(c).transform;
+    deck.classList.remove('dragging');
     c.classList.remove('held');
     c.style.transform = '';
-    if (!far) {
-      c.style.zIndex = String(n - depth(h.i, active));
-      return;
-    }
-    if (h.i !== active) {
-      show(h.i);
-      return;
-    }
-    show(active + 1);
-    if (still.matches) return;
-    c.getAnimations().forEach((a) => a instanceof CSSTransition || a.cancel());
-    // esce del tutto dal mazzo nella direzione della mano, poi scivola sotto
-    const out = Math.max(h.w * 0.85, Math.hypot(h.x, h.y)) / dist;
-    const mid = `translate(${dx * out}px, ${dy * out}px) rotate(${(dx / h.w) * 9 - 3}deg)`;
-    const under = c.style.zIndex;
-    c.animate(
-      [
-        { transform: from, zIndex: String(n + 1), easing: 'ease-out' },
-        { transform: mid, zIndex: String(n + 1), offset: 0.35 },
-        { transform: mid, zIndex: under, offset: 0.351, easing: 'ease-in-out' },
-        { transform: BASE, zIndex: under },
-      ],
-      { duration: 620 },
-    );
+    if (far && h.i === active) show(active + 1, { from, side: dx < 0 ? -1 : 1, y: h.y });
+    else if (far) show(h.i);
+    else cards.forEach((o, i) => place(o, depth(i)));
   };
 
   deck.addEventListener('pointerdown', (ev) => {
@@ -125,37 +138,35 @@ document.querySelectorAll<HTMLElement>('[data-deck]').forEach((root) => {
     if (hold || !ev.isPrimary || ev.button !== 0) return;
     const i = cards.findIndex((c) => c.contains(ev.target as Node));
     if (i < 0) return;
-    const c = cards[i];
+    const w = cards[i].offsetWidth;
     const box = deck.getBoundingClientRect();
     const pad = getComputedStyle(deck);
     hold = {
       i, id: ev.pointerId, x0: ev.clientX, y0: ev.clientY,
-      // punto afferrato, rispetto al perno della carta (metà del lato in basso)
-      gx: ev.clientX - (box.left + parseFloat(pad.paddingLeft) + c.offsetWidth / 2),
-      gy: ev.clientY - (box.top + parseFloat(pad.paddingTop) + c.offsetHeight),
-      tx: 0, ty: 0, x: 0, y: 0, vx: 0, vy: 0, tilt: 0, t: performance.now(), w: c.offsetWidth, frame: 0,
+      gx: ev.clientX - (box.left + parseFloat(pad.paddingLeft) + w / 2),
+      gy: ev.clientY - (box.top + parseFloat(pad.paddingTop) + cards[i].offsetHeight),
+      x: 0, y: 0, vx: 0, t: performance.now(), w,
     };
   });
   deck.addEventListener('pointermove', (ev) => {
     const h = hold;
     if (!h || ev.pointerId !== h.id) return;
-    const tx = ev.clientX - h.x0;
-    const ty = ev.clientY - h.y0;
+    const x = ev.clientX - h.x0;
+    const y = ev.clientY - h.y0;
     if (!dragged) {
-      if (Math.hypot(tx, ty) < 5) return;
+      if (Math.hypot(x, y) < 5) return;
       dragged = true;
       deck.setPointerCapture(h.id);
-      cards[h.i].getAnimations().forEach((a) => a.cancel());
+      stop(cards[h.i]);
       cards[h.i].classList.add('held');
-      h.frame = requestAnimationFrame(follow);
+      deck.classList.add('dragging');
     }
     const now = performance.now();
-    const dt = Math.max(1, now - h.t);
-    h.vx = h.vx * 0.6 + ((tx - h.tx) / dt) * 0.4;
-    h.vy = h.vy * 0.6 + ((ty - h.ty) / dt) * 0.4;
-    h.tx = tx;
-    h.ty = ty;
+    h.vx = h.vx * 0.5 + ((x - h.x) / Math.max(1, now - h.t)) * 0.5;
     h.t = now;
+    h.x = x;
+    h.y = y;
+    draw(h);
   });
   deck.addEventListener('pointerup', (ev) => ev.pointerId === hold?.id && release(false));
   deck.addEventListener('pointercancel', (ev) => ev.pointerId === hold?.id && release(true));
@@ -179,4 +190,5 @@ document.querySelectorAll<HTMLElement>('[data-deck]').forEach((root) => {
   );
 
   sync();
+  new ResizeObserver(moveDot).observe(list);
 });

@@ -222,17 +222,21 @@ nav a:hover, nav a[aria-current='page'] { color: var(--text); }
 .deck .held a { box-shadow: 0 2px 4px rgb(0 0 0 / 0.2), 0 22px 40px rgb(0 0 0 / 0.32); }
 .deck:has(.held), .deck:has(.held) a { cursor: grabbing; }
 .deck img { width: 100%; height: 100%; min-height: 0; object-fit: contain; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.3)); }
-.deck-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.deck.dragging li { transition: none; }
+.deck-nav { display: flex; align-items: center; gap: 0.5rem; width: var(--w); margin: 0.4rem 0 0 calc(var(--w) * 0.07 + 8px); }
+.deck-count { flex: 1; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.deck-nav button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0 0 3px; border: 1.5px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text); font: inherit; font-size: 1.2rem; line-height: 1; cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+.deck-nav button:hover { border-color: var(--accent); color: var(--accent); }
+.deck-list { list-style: none; position: relative; margin: 0; padding: 0; display: grid; }
+.deck-list::before { content: ''; position: absolute; left: 0; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transform: translate(var(--dot-x, 0), var(--dot-y, 16px)); transition: transform 0.4s var(--ease); }
 .deck-list li { margin: 0; white-space: nowrap; }
-.deck-list button { display: flex; align-items: center; gap: 0.5em; width: 100%; min-height: 32px; padding: 0.15rem 0; border: 0; background: none; font: inherit; font-size: 0.95rem; text-align: left; color: var(--muted); cursor: pointer; transition: color 0.2s; }
-.deck-list button::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; transform: scale(0); transition: transform 0.25s var(--ease); }
+.deck-list button { display: block; width: 100%; min-height: 32px; padding: 0.15rem 16px 0.15rem 0; border: 0; background: none; font: inherit; font-size: 0.95rem; text-align: left; color: var(--muted); cursor: pointer; transition: color 0.2s, padding 0.4s var(--ease); }
 .deck-list button:hover { color: var(--text); }
-.deck-list button[aria-pressed='true'] { color: var(--accent); font-weight: 700; }
-.deck-list button[aria-pressed='true']::before { transform: scale(1); }
-@media (pointer: coarse) { .deck-list button { min-height: 44px; } }
+.deck-list button[aria-pressed='true'] { color: var(--accent); font-weight: 700; padding: 0.15rem 0 0.15rem 16px; }
+@media (pointer: coarse) { .deck-list button { min-height: 44px; } .deck-nav button { width: 44px; height: 44px; } }
 @media (max-width: 599px) { .stickers { --w: min(220px, (100vw - 36px) / 1.42); } .deck-list { grid-template-columns: auto auto; column-gap: 1.2rem; } }
-@media (scripting: none) { .deck-list { display: none; } }
-@media (prefers-reduced-motion: reduce) { .deck li, .deck-list button::before { transition: none; } }
+@media (scripting: none) { .deck-list, .deck-nav { display: none; } }
+@media (prefers-reduced-motion: reduce) { .deck li, .deck-list::before, .deck-list button { transition: none; } }
 /* Con spazio a destra del testo, stanno lì: mazzo e, alla sua destra, l'elenco */
 @media (min-width: 1160px) {
   .about > .prose { position: relative; max-width: 616px; }
