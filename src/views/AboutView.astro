@@ -96,6 +96,7 @@ const certs = await Promise.all(
       {
         a.stickers.length > 0 && (
           <div class="stickers" data-deck role="group" aria-label={t(lang, 'about.labels')}>
+            <div>
             <ul class="deck">
               {a.stickers.map((s, i) => (
                 <li style={`--d:${i};--card:${s.color};z-index:${a.stickers.length - i}`}>
@@ -105,6 +106,12 @@ const certs = await Promise.all(
                 </li>
               ))}
             </ul>
+            <div class="deck-nav">
+              <span class="deck-count" data-text={t(lang, 'deck.count').replace('#', String(a.stickers.length))}></span>
+              <button type="button" class="deck-prev" aria-label={t(lang, 'deck.prev')}>‹</button>
+              <button type="button" class="deck-next" aria-label={t(lang, 'deck.next')}>›</button>
+            </div>
+            </div>
             <ul class="deck-list">
               {a.stickers.map((s, i) => (
                 <li><button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{s.name}</button></li>
