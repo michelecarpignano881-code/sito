@@ -3,7 +3,7 @@
 # process e gallery: stesso ordine e stesso numero di voci di index.md.
 title: "Formine bubble letters per il DAS (A–Z e 0–9)"
 summary: "Un set di 36 formine stampate in 3D, 26 lettere bubble e 10 numeri, per ritagliare lettere nel DAS, più una griglia a punte che tiene la lettera mentre si dipingono tutte e due le facce."
-coverAlt: "Lettere in DAS dipinte appoggiate su una tela di lino, quasi tutte tagliate con le formine di Luna 3D: bubble letters rosse, bianche, verdi e blu con decori natalizi come strisce a bastoncino di zucchero, fiocchi di neve e agrifoglio."
+coverAlt: "Formine bubble letters stampate in 3D in PLA rosso e bianco su un tavolo di legno: C, D e J nella prima fila, E, P e Q sotto."
 gallery:
   - alt: "Prime prove: una formina arancione della B di Luna 3D premuta su una sfoglia di DAS sopra la pellicola, con altre sue formine dietro (non sono le mie formine)."
   - alt: "Prime prove: lettere tagliate con le formine di Luna 3D che asciugano su carta forno in un vassoio (non sono le mie formine)."
