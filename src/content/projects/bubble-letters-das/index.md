@@ -111,5 +111,6 @@ process:
     imageAlt: "A painted DAS clay F resting on the spikes of the painting grid."
 
 # --- SALE ---
+makerworld: "https://makerworld.com/it/models/3982874-bubble-letter-cutters-a-z-0-9-for-air-dry-clay"
 printedOnRequest: false
 ---
