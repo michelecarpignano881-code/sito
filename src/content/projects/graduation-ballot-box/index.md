@@ -74,7 +74,7 @@ process:
     title: "The finished favor"
     text: "The model is made of two printed pieces, a box and a lid, that fit together to form the ballot box. Both are printed in red. The box has the slot on top. The lid is the panel carrying the white quote, with a finger tab; it slides out along guides."
 
-# --- SALES ---
+# --- MAKERWORLD ---
 makerworld: "https://makerworld.com/en/models/2300669-graduation-favor-ballot-box"
 ---
 

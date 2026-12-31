@@ -124,7 +124,6 @@ videos:
     poster: ./images/short-video-poster.jpg
     wide: true
 
-# --- SALE ---
+# --- MAKERWORLD ---
 makerworld: "https://makerworld.com/it/models/3982874-bubble-letter-cutters-a-z-0-9-for-air-dry-clay"
-printedOnRequest: false
 ---

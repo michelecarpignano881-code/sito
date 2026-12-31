@@ -123,5 +123,5 @@ videos:
   - src: printing-frame-top.mp4
     title: "H2C: the star frame seen from above"
 
-# --- SALES ---
+# --- MAKERWORLD ---
 ---
