@@ -214,7 +214,7 @@ nav a:hover, nav a[aria-current='page'] { color: var(--text); }
 .stamp-name { font-family: var(--mono); font-size: 0.72rem; font-weight: 700; line-height: 1; letter-spacing: 0.12em; text-align: center; text-transform: uppercase; color: #2350A8; }
 /* Vecchie etichette: un mazzo di carte a ventaglio, --d = posizione nel mazzo (0 = davanti).
    L'elenco dei nomi porta davanti la carta scelta (src/scripts/deck.ts); toccando quella davanti si ingrandisce. */
-.stickers { --w: 250px; margin: 2rem 0 2.4rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.6rem 3rem; }
+.stickers { --w: 220px; margin: 2rem 0 2.4rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.6rem 3rem; }
 .deck { list-style: none; margin: 0; padding: 0 calc(var(--w) * 0.33) calc(var(--w) * 0.12) calc(var(--w) * 0.07); isolation: isolate; display: grid; touch-action: pan-y; }
 .deck li { grid-area: 1 / 1; margin: 0; width: var(--w); height: calc(var(--w) * 1.36); transform-origin: 50% 100%; transform: translate(calc(var(--d) * 2%), calc(var(--d) * 0.8%)) rotate(calc(var(--d) * 1.6deg - 3deg)); transition: transform 0.5s var(--ease); }
 .deck a { display: grid; place-items: center; height: 100%; padding: 14px; border-radius: 16px; background: linear-gradient(115deg, rgb(255 255 255 / 0.16), transparent 45%, rgb(0 0 0 / 0.12)) var(--card); box-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 8px 18px rgb(0 0 0 / 0.16); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -227,13 +227,13 @@ nav a:hover, nav a[aria-current='page'] { color: var(--text); }
 .deck-list button[aria-pressed='true'] { color: var(--accent); font-weight: 700; }
 .deck-list button[aria-pressed='true']::before { transform: scale(1); }
 @media (pointer: coarse) { .deck-list button { min-height: 44px; } }
-@media (max-width: 599px) { .stickers { --w: min(250px, (100vw - 36px) / 1.42); } .deck-list { grid-template-columns: auto auto; column-gap: 1.2rem; } }
+@media (max-width: 599px) { .stickers { --w: min(220px, (100vw - 36px) / 1.42); } .deck-list { grid-template-columns: auto auto; column-gap: 1.2rem; } }
 @media (scripting: none) { .deck-list { display: none; } }
 @media (prefers-reduced-motion: reduce) { .deck li, .deck-list button::before { transition: none; } }
 /* Con spazio a destra del testo, stanno lì */
 @media (min-width: 1160px) {
   .about .prose { position: relative; }
-  .stickers { position: absolute; --w: 240px; left: calc(100% + 34px); width: 338px; margin: -250px 0 0; display: block; }
+  .stickers { position: absolute; --w: 210px; left: calc(100% + 72px); width: 300px; margin: -240px 0 0; display: block; }
   .deck-list { grid-template-columns: auto auto; justify-content: space-between; margin: 0.6rem 12px 0; }
 }
 @media (min-width: 760px) { .about-head { flex-wrap: nowrap; } .about-head .stamp { order: 1; margin: 0 2rem 0 auto; } }
