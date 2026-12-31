@@ -76,7 +76,6 @@ process:
 
 # --- SALES ---
 makerworld: "https://makerworld.com/en/models/2300669-graduation-favor-ballot-box"
-printedOnRequest: false
 ---
 
 The model is published on MakerWorld as "Graduation favor ballot box" (January 2026).

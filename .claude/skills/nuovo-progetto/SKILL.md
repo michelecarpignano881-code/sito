@@ -11,7 +11,6 @@ Sei il coordinatore. Non scrivi tu la scheda: deleghi agli agenti in ordine e pa
 Se Michele non l'ha già dato, chiedi in un solo messaggio:
 - appunti (anche disordinati) e percorso delle foto/render;
 - se il progetto va collegato a **MakerWorld** (e il link) — chiedilo sempre, non presumere;
-- se vuole offrire il **pezzo stampato su richiesta**;
 - se deve essere **in evidenza** in home.
 
 ## 2. Bozza → agente `scheda-progetto`

@@ -124,5 +124,4 @@ videos:
     title: "H2C: the star frame seen from above"
 
 # --- SALES ---
-printedOnRequest: false
 ---

@@ -39,8 +39,6 @@ In a globalised world that wants everything right now, Carpi Lab wants to be a b
 
 **Lab.** A 3D tour of my lab, with the machines and filaments I use.
 
-**Coming soon.** New sections are on the way, such as Repairs and Shop.
-
 ## Who I am
 
 Hi! I'm Michele, a mechanical and mechatronics technician specialised in additive manufacturing. In practice: I start from a problem, design the solution in CAD and turn it into a real object with 3D printing.

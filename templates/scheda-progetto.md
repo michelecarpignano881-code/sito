@@ -67,10 +67,9 @@ process:
     text: "DA COMPLETARE"
 
 
-# --- VENDITA ---
+# --- MAKERWORLD ---
 # makerworld: SOLO se Michele dice esplicitamente che questo progetto è su MakerWorld.
 # makerworld: https://makerworld.com/en/models/...
-printedOnRequest: false              # true = mostra "Request a printed piece"
 ---
 
 <!-- Testo libero facoltativo (in inglese): la storia del progetto, dettagli in più.
