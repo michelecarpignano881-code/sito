@@ -89,7 +89,9 @@ const projects = defineCollection({
         .default([]),
 
       // Video in fondo alla pagina, dopo la galleria: file nella cartella videos/ del progetto (mp4)
-      videos: z.array(z.object({ src: z.string(), title: z.string() })).default([]),
+      // poster: immagine di copertina facoltativa (in images/), mostrata prima che il video parta
+      // wide: true per i video orizzontali 16:9 (occupano tutta la riga, senza tagli)
+      videos: z.array(z.object({ src: z.string(), title: z.string(), poster: image().optional(), wide: z.boolean().default(false) })).default([]),
 
 
       // --- Vendita ---
