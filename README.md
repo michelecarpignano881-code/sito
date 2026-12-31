@@ -1,6 +1,6 @@
 # Michele Carpignano Lab
 
-Portfolio + shop dei progetti di stampa 3D. Sito statico con [Astro](https://astro.build), in inglese con traduzione italiana (`/it/`).
+Portfolio dei progetti di stampa 3D. Sito statico con [Astro](https://astro.build), in inglese con traduzione italiana (`/it/`).
 
 ## Avvio in locale
 Serve **Node.js 20 o più recente** (installer ufficiale: nodejs.org, versione LTS).

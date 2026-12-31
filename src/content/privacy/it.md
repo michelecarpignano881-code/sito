@@ -1,7 +1,7 @@
 ---
 title: "Informativa privacy"
 intro: "Quali dati passano da questo sito, chi li riceve e quali diritti hai. In breve: niente pubblicità, niente statistiche, nessun cookie di profilazione."
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 Informativa ai sensi dell'articolo 13 del Regolamento (UE) 2016/679 (GDPR).
@@ -19,18 +19,14 @@ Il sito è ospitato su **GitHub Pages**. Quando apri una pagina, GitHub registra
 
 ## Quando mi scrivi
 
-Il modulo dello Shop **non invia e non salva nulla**: prepara un'email nel tuo browser. Ricevo i tuoi dati solo se la invii tu. Se scegli "Apri in Gmail", il testo della richiesta passa a Google nel momento in cui apri il collegamento.
+Sul sito **non ci sono moduli**: trovi solo il mio indirizzo email. Ricevo i tuoi dati solo se mi scrivi tu.
 
 - **Quali dati:** il tuo indirizzo email, il nome se lo scrivi e quello che scegli di raccontarmi.
-- **Finalità e base giuridica:** risponderti e, se decidiamo di procedere, realizzare e consegnare il progetto (misure precontrattuali o contratto richiesti da te, art. 6, par. 1, lett. b). Per i messaggi di altro tipo, il legittimo interesse a rispondere a chi mi scrive (lett. f).
-- **Sei libero di non darli:** senza un indirizzo a cui rispondere, però, non posso gestire la richiesta.
+- **Finalità e base giuridica:** risponderti (legittimo interesse a rispondere a chi mi scrive, art. 6, par. 1, lett. f).
+- **Sei libero di non darli:** senza un indirizzo a cui rispondere, però, non posso risponderti.
 - **Conservazione:** cancello i messaggi entro 12 mesi dall'ultimo scambio, salvo quelli che devo conservare più a lungo per obbligo di legge o per tutelare un diritto.
 
-Non inviarmi dati delicati, come quelli sulla salute. Se il progetto contiene il nome o la foto di un'altra persona, chiedile prima se è d'accordo.
-
-## Quando paghi con Satispay
-
-Il pulsante apre il sito o l'app di **Satispay**, che tratta i tuoi dati per conto proprio secondo la sua [informativa](https://www.satispay.com/it-it/legal-hub/privacy/generale/). Io ricevo i dati del pagamento che Satispay mi mostra e li uso solo per collegarlo alla tua richiesta (art. 6, par. 1, lett. b) e per gli eventuali obblighi di legge (lett. c).
+Non inviarmi dati delicati, come quelli sulla salute.
 
 ## Cookie e memoria del browser
 
@@ -45,11 +41,11 @@ Restano sul tuo dispositivo e io non le ricevo. Sono strumenti tecnici: secondo 
 
 ## Collegamenti ad altri siti
 
-I collegamenti a MakerWorld, Instagram, LinkedIn, Gmail e Satispay portano fuori da questo sito. Nessuno di questi servizi viene caricato nelle mie pagine: ricevono i tuoi dati solo se apri il collegamento, e valgono le loro regole.
+I collegamenti a MakerWorld, Instagram e LinkedIn portano fuori da questo sito. Nessuno di questi servizi viene caricato nelle mie pagine: ricevono i tuoi dati solo se apri il collegamento, e valgono le loro regole.
 
 ## Chi riceve i dati e dove
 
-Non vendo e non cedo i tuoi dati. Oltre a me li trattano i servizi che uso: GitHub (il sito), Google (la mia posta) e Satispay (i pagamenti).
+Non vendo e non cedo i tuoi dati. Oltre a me li trattano i servizi che uso: GitHub (il sito) e Google (la mia posta).
 
 GitHub e Google possono trattare dati negli Stati Uniti. Entrambi dichiarano di aderire al [Data Privacy Framework](https://policies.google.com/privacy/frameworks?hl=it) UE-USA, per cui la Commissione europea ha adottato una decisione di adeguatezza (decisione (UE) 2023/1795).
 

@@ -1,44 +1,23 @@
 ---
-import { SITE } from '../config/site';
-import CopyEmail from './CopyEmail.astro';
-import RequestForm from './RequestForm.astro';
+// Riquadro con il link ai file su MakerWorld: compare solo se la scheda ha il campo makerworld.
 import { t, type Lang } from '../i18n/ui';
 import type { Project } from '../lib/projects';
 
 interface Props {
   project: Project;
-  title: string;
   lang: Lang;
 }
-const { project, title, lang } = Astro.props;
-const { makerworld, printedOnRequest } = project.data;
-const showPrinted = printedOnRequest && SITE.contactEmail;
-const subject = `${t(lang, 'buy.subject')}: ${title}`;
-const mailto = showPrinted ? `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(subject)}` : '';
+const { project, lang } = Astro.props;
+const { makerworld } = project.data;
 ---
 
 {
-  (makerworld || showPrinted) && (
+  makerworld && (
     <aside class="buybox">
       <h2>{t(lang, 'buy.title')}</h2>
-      {makerworld && (
-        <a class="btn btn-primary" href={makerworld} target="_blank" rel="noopener">
-          {t(lang, 'buy.files')} ↗
-        </a>
-      )}
-      {showPrinted && (
-        <>
-          <details class="request">
-            <summary class="btn btn-secondary">{t(lang, 'req.open')}</summary>
-            <RequestForm lang={lang} title={title} />
-          </details>
-          <noscript>
-            <a class="btn btn-secondary" href={mailto}>{t(lang, 'buy.printed')}</a>
-          </noscript>
-          <p class="muted small">{t(lang, 'buy.printed.note')}</p>
-          <CopyEmail lang={lang} />
-        </>
-      )}
+      <a class="btn btn-primary" href={makerworld} target="_blank" rel="noopener">
+        {t(lang, 'buy.files')} ↗
+      </a>
     </aside>
   )
 }

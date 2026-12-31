@@ -1,11 +1,17 @@
 ---
+// GitHub Pages usa questa sola pagina per tutti gli indirizzi che non esistono, in entrambe le lingue.
+// path="/" fa puntare il pulsante della lingua alla home: /it/404/ non esiste.
 import Base from '../layouts/Base.astro';
-import { localePath, t } from '../i18n/ui';
+import { LANGS, localePath, t } from '../i18n/ui';
 ---
 
-<Base lang="en" path="/404/" title={t('en', '404.title')}>
+<Base lang="en" path="/" title={t('en', '404.title')}>
   <section class="container section">
-    <h1>{t('en', '404.title')}</h1>
-    <p><a class="btn btn-primary" href={localePath('en', '/')}>{t('en', '404.back')}</a></p>
+    {LANGS.map((lang) => (
+      <div lang={lang}>
+        <h1>{t(lang, '404.title')}</h1>
+        <p><a class="btn btn-primary" href={localePath(lang, '/')}>{t(lang, '404.back')}</a></p>
+      </div>
+    ))}
   </section>
 </Base>

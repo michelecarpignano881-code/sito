@@ -54,9 +54,8 @@ process:
     imageAlt: "The finished white pendant with black lettering on a black and gold beaded necklace."
 
 
-# --- VENDITA ---
+# --- MAKERWORLD ---
 makerworld: "https://makerworld.com/en/models/2303921-sanremo-2026-pendant-necklace"
-printedOnRequest: false
 ---
 
 The pendant can be printed in PLA or PETG. The published MakerWorld print profile uses two PLA colors on two plates.

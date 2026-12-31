@@ -1,7 +1,7 @@
 ---
 title: "Privacy notice"
 intro: "What data passes through this site, who receives it and what rights you have. In short: no ads, no analytics, no profiling cookies."
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 Notice under Article 13 of Regulation (EU) 2016/679 (GDPR).
@@ -19,18 +19,14 @@ The site is hosted on **GitHub Pages**. When you open a page, GitHub logs and st
 
 ## When you write to me
 
-The Shop form **does not send or store anything**: it prepares an email in your browser. I receive your data only if you send it. If you choose "Open in Gmail", the text of your request goes to Google when you open the link.
+There are **no forms** on this site: you will only find my email address. I receive your data only if you write to me.
 
 - **Which data:** your email address, your name if you write it, and whatever you choose to tell me.
-- **Purpose and legal basis:** replying to you and, if we go ahead, making and handing over the project (pre-contractual steps or a contract you asked for, Art. 6(1)(b)). For other messages, my legitimate interest in replying to people who write to me (Art. 6(1)(f)).
-- **You are free not to provide it:** without an address to reply to, however, I cannot handle your request.
+- **Purpose and legal basis:** replying to you (my legitimate interest in replying to people who write to me, Art. 6(1)(f)).
+- **You are free not to provide it:** without an address to reply to, however, I cannot reply to you.
 - **Retention:** I delete messages within 12 months of our last exchange, except those I have to keep longer because of a legal obligation or to protect a legal right.
 
-Please don't send me sensitive data, such as health information. If your project includes another person's name or photo, ask them first.
-
-## When you pay with Satispay
-
-The button opens the **Satispay** site or app, which handles your data on its own account under its [privacy notice](https://www.satispay.com/it-it/legal-hub/privacy/generale/) (in Italian). I receive the payment details Satispay shows me and use them only to match the payment to your request (Art. 6(1)(b)) and to meet any legal obligations (Art. 6(1)(c)).
+Please don't send me sensitive data, such as health information.
 
 ## Cookies and browser storage
 
@@ -45,11 +41,11 @@ They stay on your device and I never receive them. They are technical tools: und
 
 ## Links to other sites
 
-Links to MakerWorld, Instagram, LinkedIn, Gmail and Satispay take you away from this site. None of these services is loaded inside my pages: they receive your data only if you open the link, and their own rules apply.
+Links to MakerWorld, Instagram and LinkedIn take you away from this site. None of these services is loaded inside my pages: they receive your data only if you open the link, and their own rules apply.
 
 ## Who receives the data and where
 
-I don't sell or pass on your data. Besides me, it is handled by the services I use: GitHub (the site), Google (my email) and Satispay (payments).
+I don't sell or pass on your data. Besides me, it is handled by the services I use: GitHub (the site) and Google (my email).
 
 GitHub and Google may process data in the United States. Both state that they adhere to the EU-US [Data Privacy Framework](https://policies.google.com/privacy/frameworks?hl=en), for which the European Commission has adopted an adequacy decision (Decision (EU) 2023/1795).
 

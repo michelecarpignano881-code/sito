@@ -39,8 +39,6 @@ In un mondo globalizzato che vuole tutto e subito, Carpi Lab vuole essere un cuo
 
 **Laboratorio.** Un tour in 3D del mio laboratorio, con i macchinari e i filamenti che uso.
 
-**In arrivo.** Presto ci saranno nuove sezioni, come Riparazioni e Shop.
-
 ## Chi sono
 
 Ciao! Sono Michele, tecnico meccanico e meccatronico specializzato in additive manufacturing. In pratica: parto da un problema, disegno la soluzione in CAD e la trasformo in un oggetto vero con la stampa 3D.
