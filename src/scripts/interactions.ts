@@ -3,6 +3,8 @@
 // L'animazione allo scorrimento è in scrollfx.ts.
 // Tutto funziona anche senza JavaScript: lo script aggiunge solo effetti.
 import { numbered, type Label } from '../lib/callouts';
+import pressUrl from '../assets/sounds/click-press.wav?url';
+import releaseUrl from '../assets/sounds/click-release.wav?url';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(pointer: fine)').matches;
@@ -265,8 +267,9 @@ document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((btn) => {
 });
 
 /* ---------- Suono del clic, come quello di un mouse ----------
-   Generato al volo con Web Audio (nessun file da scaricare):
-   uno scatto secco quando premi, uno più leggero quando rilasci.
+   Due campioni ricavati dalla registrazione della pagina "House of 3D printing"
+   di Michele, ripuliti e con più corpo sui bassi: uno quando premi,
+   uno più leggero quando rilasci.
    Si può spegnere con il pulsante nell'intestazione; la scelta resta salvata. */
 let soundOn = true;
 try {
@@ -274,45 +277,56 @@ try {
 } catch {
   /* archivio non disponibile: suono attivo */
 }
+type ClickName = 'press' | 'release';
+// Volume da 0 a 1. Nell'originale il rilascio è circa metà della pressione.
+const clickVolume: Record<ClickName, number> = { press: 0.55, release: 0.28 };
+const fetchSound = (url: string) =>
+  fetch(url)
+    .then((r) => (r.ok ? r.arrayBuffer() : null))
+    .catch(() => null); // senza file il sito resta muto, ma funziona
+const clickFiles = { press: fetchSound(pressUrl), release: fetchSound(releaseUrl) };
 let audio: AudioContext | null = null;
-let clickBuffer: AudioBuffer | null = null;
+let clickBuffers: Record<ClickName, Promise<AudioBuffer | null>> | null = null;
 const getAudio = () => {
   if (!audio) {
     const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (!Ctx) return null;
-    audio = new Ctx();
-    // 18 ms di rumore che si spegne subito: è lo "scatto" del microinterruttore
-    const len = Math.floor(audio.sampleRate * 0.018);
-    clickBuffer = audio.createBuffer(1, len, audio.sampleRate);
-    const data = clickBuffer.getChannelData(0);
-    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 6);
+    const ctx = new Ctx();
+    const decode = (file: Promise<ArrayBuffer | null>) =>
+      file.then((data) => (data ? ctx.decodeAudioData(data) : null)).catch(() => null);
+    clickBuffers = { press: decode(clickFiles.press), release: decode(clickFiles.release) };
+    audio = ctx;
   }
-  if (audio.state === 'suspended') audio.resume();
   return audio;
 };
-const playClick = (strength: number, pitch: number) => {
+const playClick = async (name: ClickName) => {
   if (!soundOn) return;
+  const asked = performance.now();
   const ctx = getAudio();
-  if (!ctx || !clickBuffer) return;
-  const src = ctx.createBufferSource();
-  src.buffer = clickBuffer;
-  src.playbackRate.value = pitch;
-  const band = ctx.createBiquadFilter();
-  band.type = 'bandpass';
-  band.frequency.value = 3200 * pitch;
-  band.Q.value = 1.4;
-  const gain = ctx.createGain();
-  gain.gain.value = strength;
-  src.connect(band).connect(gain).connect(ctx.destination);
-  src.start();
+  if (!ctx || !clickBuffers) return;
+  try {
+    const ready = ctx.state === 'running' ? undefined : ctx.resume();
+    const buffer = await clickBuffers[name];
+    await ready;
+    // Un clic in ritardo è peggio di nessun clic (rete lenta, audio ancora bloccato dal browser)
+    if (!buffer || performance.now() - asked > 300) return;
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+    const gain = ctx.createGain();
+    gain.gain.value = clickVolume[name];
+    src.connect(gain).connect(ctx.destination);
+    src.start();
+  } catch {
+    /* audio non disponibile */
+  }
 };
 document.addEventListener('pointerdown', (ev) => {
   if (ev.button !== 0 && ev.pointerType === 'mouse') return;
-  playClick(0.55, 1);
+  playClick('press');
 }, { passive: true });
 document.addEventListener('pointerup', (ev) => {
   if (ev.button !== 0 && ev.pointerType === 'mouse') return;
-  playClick(0.3, 1.25);
+  playClick('release');
 }, { passive: true });
 
 document.querySelectorAll<HTMLButtonElement>('[data-sound-toggle]').forEach((btn) => {
@@ -329,7 +343,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-sound-toggle]').forEach((btn
       /* archivio non disponibile */
     }
     sync();
-    if (soundOn) playClick(0.55, 1); // conferma che il suono è tornato
+    if (soundOn) playClick('press'); // conferma che il suono è tornato
   });
 });
 
