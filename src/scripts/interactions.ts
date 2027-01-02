@@ -268,7 +268,8 @@ document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((btn) => {
 
 /* ---------- Suono del clic, come quello di un mouse ----------
    Due campioni ricavati dalla registrazione della pagina "House of 3D printing"
-   di Michele: uno quando premi, uno più leggero quando rilasci.
+   di Michele, ripuliti e con più corpo sui bassi: uno quando premi,
+   uno più leggero quando rilasci.
    Si può spegnere con il pulsante nell'intestazione; la scelta resta salvata. */
 let soundOn = true;
 try {
